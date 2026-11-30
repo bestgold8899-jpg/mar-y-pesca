@@ -60,6 +60,12 @@ return x.toFixed(kind==="pressure"?1:kind==="rain"?1:kind==="wave"?1:kind==="tem
 function readValue(id){const el=$(id);if(!el)return null;const m=el.textContent.match(/-?\d+(?:[.,]\d+)?/);return m?n(m[0].replace(",",".")):null}
 function renderExtra(){
  const host=$("mpExtraGrid");if(!host)return;
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const today=parts.find(p=>p.type==="year").value+"-"+parts.find(p=>p.type==="month").value+"-"+parts.find(p=>p.type==="day").value;
+ const showTodayOnly=Boolean(selectedDate)&&selectedDate===today;
+ host.hidden=!showTodayOnly;
+ host.style.display=showTodayOnly?"grid":"none";
+ if(!showTodayOnly)return;
  const windNote=$("visualWindNote");if(windNote)windNote.textContent=({kmh:"km/h",ms:"m/s",mph:"mph",kn:"kn"})[units.wind]||"km/h";
  let day=null,rows=[];
  try{day=(typeof forecast!=="undefined"?(forecast?.days||[]).find(d=>d.date===selectedDate):null)||null;rows=typeof forecast!=="undefined"?(forecast?.hours||[]).filter(h=>String(h.time||"").slice(0,10)===selectedDate):[]}catch(e){}
