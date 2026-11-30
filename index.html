@@ -927,6 +927,28 @@ function assistantNormalizeText(value){
  return String(value||"").normalize("NFKC").toLocaleLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").replace(/\s+/g," ").trim();
 }
+
+function assistantDetectQuestionLanguage(question){
+ const raw=String(question||"").normalize("NFKC").toLocaleLowerCase();
+ if(/[\\u0600-\\u06ff]/u.test(raw))return "ar";
+ const text=assistantNormalizeText(raw);
+ const words=new Set(text.split(" "));
+ const exact={
+  es:["hola","buenos dias","buenas tardes","buenas noches","gracias","por favor","que tal","como estas"],
+  en:["hello","hi","good morning","good afternoon","good evening","thank you","thanks","please","how are you"],
+  fr:["bonjour","bonsoir","salut","merci","s il vous plait","comment ca va"]
+ };
+ for(const language of ["es","en","fr"])if(exact[language].some(phrase=>text===phrase||text.startsWith(phrase+" ")))return language;
+ const vocabulary={
+  es:["como","cuando","donde","por","para","pesca","marea","mareas","viento","olas","oleaje","mar","manana","hoy","mejor","quiero","puedo","debo","esta","cual","necesito","dime","pronostico","clima","anzuelo","cebo","hay","puede","seria","tengo","hacer"],
+  en:["what","how","when","where","why","which","the","with","for","from","fishing","tide","tides","wind","waves","sea","tomorrow","today","best","want","can","could","should","need","tell","forecast","weather","hook","bait","fish","there","is","are","does","do","would"],
+  fr:["comment","quand","pourquoi","quel","quelle","quels","quelles","peche","maree","marees","vent","vagues","mer","demain","aujourd hui","meilleur","meilleure","veux","peux","dois","besoin","dites","prevision","meteo","hamecon","appat","poisson","avec","dans","vous","nous","est","sont","pour","sur"]
+ };
+ const scores={es:0,en:0,fr:0};
+ for(const language of Object.keys(vocabulary))for(const word of vocabulary[language])if(words.has(word))scores[language]++;
+ const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+ return ranked[0][1]>=2&&ranked[0][1]>ranked[1][1]?ranked[0][0]:lang;
+}
 function assistantResolveLocation(question){
  const text=" "+assistantNormalizeText(question)+" ";
  const aliases={
@@ -1067,7 +1089,8 @@ async function assistantSubmit(event){
   const contextChars=JSON.stringify(context).length;
   console.info("Mar & Pesca assistant context size:",contextChars);
   const history=assistantHistory.slice(-12);
-  const payload={question,language:lang,location:requestedLocation,date:requestedDate,context,history};
+  const responseLanguage=assistantDetectQuestionLanguage(question);
+  const payload={question,language:responseLanguage,location:requestedLocation,date:requestedDate,context,history};
   const response=await fetch(ASSISTANT_API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.ok!==true)throw new Error(result.error||"HTTP "+response.status);
