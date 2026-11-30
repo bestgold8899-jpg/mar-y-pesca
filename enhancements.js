@@ -28,7 +28,7 @@ const st=document.createElement("style");st.textContent=style;document.head.appe
 const shade=document.createElement("div");shade.id="mpShade";
 const drawer=document.createElement("aside");drawer.id="mpDrawer";drawer.setAttribute("aria-label","Menú principal");drawer.innerHTML=`
 <h3>Mar &amp; Pesca</h3>
-<a href="#visualDeck">☀️ Tiempo actual</a><a href="#hourlyTitle">🕒 Previsión por horas</a><a href="#tidesTitle">🌊 Mareas</a><a href="#moonCalendarTitle">🌙 Fase lunar</a><a href="#conditionsTitle">🐚 Oleaje y temperatura del mar</a><a href="#activityTitle">🎣 Actividad de pesca</a><a href="#guidesTitle">📘 Guías de pesca</a>
+<a href="#days">📅 Selector de días</a><a href="#visualDeck">☀️ Tiempo actual</a><a href="#hourlyTitle">🕒 Previsión por horas</a><a href="#tidesTitle">🌊 Mareas</a><a href="#moonCalendarTitle">🌙 Fase lunar</a><a href="#conditionsTitle">🐚 Oleaje y temperatura del mar</a><a href="#activityTitle">🎣 Actividad de pesca</a><a href="#guidesTitle">📘 Guías de pesca</a>
 <div class="mp-setting"><b>⚙️ Ajustes de unidades</b>
 <label for="mpTemp">Temperatura</label><select id="mpTemp"><option value="C">°C</option><option value="F">°F</option></select>
 <label for="mpWind">Viento</label><select id="mpWind"><option value="kmh">km/h</option><option value="ms">m/s</option><option value="mph">mph</option><option value="kn">nudos</option></select>
@@ -80,7 +80,9 @@ function renderExtra(){
  const probability=n(day?.rainProbability)??(probabilities.length?Math.max(...probabilities):null);
  const rainText=probability===null?"No disponible":Math.round(probability)+"%";
  const pressure=$("pressureValue")?.textContent||"No disponible",sst=$("seaTempValue")?.textContent||"No disponible",wave=$("waveValue")?.textContent||"No disponible";
+ let currentTemp=null;try{currentTemp=typeof forecast!=="undefined"?n(forecast?.current?.temperature_2m):null}catch(e){}
  const items=[
+ ["🌡️","Temperatura actual",currentTemp===null?"No disponible":convert(currentTemp,"temp")],
  ["weather","Estado del tiempo",conditionText,icon],
  ["💨","Viento medio",mean==null?"No disponible":convert(mean,"wind")],
  ["🌧️","Probabilidad de lluvia",rainText],
