@@ -146,6 +146,7 @@ function renderExtra(){
  ];
  host.innerHTML=items.map(x=>x[0]==="weather"?'<article class="mp-extra"><div class="k">'+x[1]+'</div><div class="mp-weatherline"><span class="mp-weather-icon">'+(x[3]||"🌡️")+'</span><span>'+x[2]+'</span></div></article>':'<article class="mp-extra"><div class="i">'+x[0]+'</div><div class="v">'+String(x[2])+'</div><div class="k">'+x[1]+'</div></article>').join("");
 }
+document.getElementById("language")?.addEventListener("change",renderExtra);
 const oldRender=window.renderAll;
 if(typeof oldRender==="function"){window.renderAll=function(){oldRender();renderExtra()}}
 const oldLoad=window.load;
