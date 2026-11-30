@@ -36,21 +36,36 @@ const st=document.createElement("style");st.textContent=style;document.head.appe
 const shade=document.createElement("div");shade.id="mpShade";
 const drawer=document.createElement("aside");drawer.id="mpDrawer";drawer.setAttribute("aria-label","Menú principal");drawer.innerHTML=`
 <h3>Mar &amp; Pesca</h3>
-<div class="mp-menu-group"><b>PRONÓSTICO</b><a href="#days">📅 Selector de días</a><a href="#visualDeck">☀️ Tiempo actual</a><a href="#hourlyTitle">🕒 Previsión meteorológica por horas</a></div>
-<div class="mp-menu-group"><b>MAR Y MAREAS</b><a href="#conditionsTitle">🌊 Condiciones del mar</a><a href="#tidesTitle">🌊 Mareas</a><a href="#moonCalendarTitle">🌙 Calendario lunar</a></div>
-<div class="mp-menu-group"><b>PESCA</b><a href="#mpActivitySection">🎣 Actividad diaria y por horas</a><a href="#fishingMapCard">🗺️ Mapa de condiciones</a><a href="#guidesTitle">📘 Guías de pesca</a></div>
-<div class="mp-setting"><b>⚙️ Ajustes de unidades</b>
-<label for="mpTemp">Temperatura</label><select id="mpTemp"><option value="C">°C</option><option value="F">°F</option></select>
-<label for="mpWind">Viento</label><select id="mpWind"><option value="kmh">km/h</option><option value="ms">m/s</option><option value="mph">mph</option><option value="kn">nudos</option></select>
-<label for="mpWave">Oleaje</label><select id="mpWave"><option value="m">m</option><option value="ft">ft</option></select>
-<label for="mpPressure">Presión</label><select id="mpPressure"><option value="hpa">hPa</option><option value="inhg">inHg</option></select>
-<label for="mpRain">Precipitación</label><select id="mpRain"><option value="mm">mm</option><option value="in">in</option></select>
-<p style="font-size:11px;color:#9bb9c9">Las preferencias se guardan en este dispositivo.</p></div>`;
+<div class="mp-menu-group"><b id="mpMenuForecast">PRONÓSTICO</b><a href="#days" id="mpMenuDays">📅 Selector de días</a><a href="#visualDeck" id="mpMenuCurrent">☀️ Tiempo actual</a><a href="#hourlyTitle" id="mpMenuHourly">🕒 Previsión meteorológica por horas</a></div>
+<div class="mp-menu-group"><b id="mpMenuSea">MAR Y MAREAS</b><a href="#conditionsTitle" id="mpMenuConditions">🌊 Condiciones del mar</a><a href="#tidesTitle" id="mpMenuTides">🌊 Mareas</a><a href="#moonCalendarTitle" id="mpMenuMoon">🌙 Calendario lunar</a></div>
+<div class="mp-menu-group"><b id="mpMenuFishing">PESCA</b><a href="#mpActivitySection" id="mpMenuActivity">🎣 Actividad diaria y por horas</a><a href="#fishingMapCard" id="mpMenuMap">🗺️ Mapa de condiciones</a><a href="#guidesTitle" id="mpMenuGuides">📘 Guías de pesca</a></div>
+<div class="mp-setting"><b id="mpMenuSettings">⚙️ Ajustes de unidades</b>
+<label for="mpTemp" id="mpMenuTemp">Temperatura</label><select id="mpTemp"><option value="C">°C</option><option value="F">°F</option></select>
+<label for="mpWind" id="mpMenuWind">Viento</label><select id="mpWind"><option value="kmh">km/h</option><option value="ms">m/s</option><option value="mph">mph</option><option value="kn">nudos</option></select>
+<label for="mpWave" id="mpMenuWaves">Oleaje</label><select id="mpWave"><option value="m">m</option><option value="ft">ft</option></select>
+<label for="mpPressure" id="mpMenuPressure">Presión</label><select id="mpPressure"><option value="hpa">hPa</option><option value="inhg">inHg</option></select>
+<label for="mpRain" id="mpMenuRain">Precipitación</label><select id="mpRain"><option value="mm">mm</option><option value="in">in</option></select>
+<p id="mpMenuSaved" style="font-size:11px;color:#9bb9c9">Las preferencias se guardan en este dispositivo.</p></div>`;
 document.body.append(shade,drawer);
 const btn=document.createElement("button");btn.id="mpMenuButton";btn.type="button";btn.textContent="☰";btn.setAttribute("aria-label","Abrir menú");document.body.appendChild(btn);
 function toggle(open){drawer.classList.toggle("open",open);shade.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open));}
 btn.addEventListener("click",()=>toggle(!drawer.classList.contains("open")));shade.addEventListener("click",()=>toggle(false));
 drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
+const MENU_I18N={
+ es:{label:"Menú principal",open:"Abrir menú",forecast:"PRONÓSTICO",days:"Selector de días",current:"Tiempo actual",hourly:"Previsión meteorológica por horas",sea:"MAR Y MAREAS",conditions:"Condiciones del mar",tides:"Mareas",moon:"Calendario lunar",fishing:"PESCA",activity:"Actividad diaria y por horas",map:"Mapa de condiciones",guides:"Guías de pesca",settings:"Ajustes de unidades",temp:"Temperatura",wind:"Viento",waves:"Oleaje",pressure:"Presión",rain:"Precipitación",saved:"Las preferencias se guardan en este dispositivo."},
+ en:{label:"Main menu",open:"Open menu",forecast:"FORECAST",days:"Day selector",current:"Current weather",hourly:"Hourly weather forecast",sea:"SEA & TIDES",conditions:"Sea conditions",tides:"Tides",moon:"Moon calendar",fishing:"FISHING",activity:"Daily and hourly activity",map:"Conditions map",guides:"Fishing guides",settings:"Unit settings",temp:"Temperature",wind:"Wind",waves:"Waves",pressure:"Pressure",rain:"Precipitation",saved:"Your preferences are saved on this device."},
+ fr:{label:"Menu principal",open:"Ouvrir le menu",forecast:"PRÉVISIONS",days:"Sélecteur de jours",current:"Météo actuelle",hourly:"Prévisions météo horaires",sea:"MER ET MARÉES",conditions:"Conditions de la mer",tides:"Marées",moon:"Calendrier lunaire",fishing:"PÊCHE",activity:"Activité quotidienne et horaire",map:"Carte des conditions",guides:"Guides de pêche",settings:"Réglages des unités",temp:"Température",wind:"Vent",waves:"Houle",pressure:"Pression",rain:"Précipitations",saved:"Vos préférences sont enregistrées sur cet appareil."},
+ ar:{label:"القائمة الرئيسية",open:"فتح القائمة",forecast:"التوقعات",days:"اختيار اليوم",current:"الطقس الحالي",hourly:"توقعات الطقس بالساعة",sea:"البحر والمد والجزر",conditions:"حالة البحر",tides:"المد والجزر",moon:"التقويم القمري",fishing:"الصيد",activity:"نشاط الصيد اليومي والساعي",map:"خريطة الظروف",guides:"أدلة الصيد",settings:"إعدادات الوحدات",temp:"درجة الحرارة",wind:"الرياح",waves:"الأمواج",pressure:"الضغط",rain:"التساقطات",saved:"يتم حفظ تفضيلاتك على هذا الجهاز."}
+};
+function applyMenuLanguage(){
+ const language=document.getElementById("language")?.value||"es",t=MENU_I18N[language]||MENU_I18N.es;
+ const ids={mpMenuForecast:"forecast",mpMenuDays:"days",mpMenuCurrent:"current",mpMenuHourly:"hourly",mpMenuSea:"sea",mpMenuConditions:"conditions",mpMenuTides:"tides",mpMenuMoon:"moon",mpMenuFishing:"fishing",mpMenuActivity:"activity",mpMenuMap:"map",mpMenuGuides:"guides",mpMenuSettings:"settings",mpMenuTemp:"temp",mpMenuWind:"wind",mpMenuWaves:"waves",mpMenuPressure:"pressure",mpMenuRain:"rain",mpMenuSaved:"saved"};
+ for(const [id,key] of Object.entries(ids)){const el=$(id);if(el)el.textContent=t[key];}
+ drawer.setAttribute("aria-label",t.label);drawer.dir=language==="ar"?"rtl":"ltr";
+ btn.setAttribute("aria-label",t.open);
+}
+document.getElementById("language")?.addEventListener("change",applyMenuLanguage);
+applyMenuLanguage();
 const defaults={temp:"C",wind:"kmh",wave:"m",pressure:"hpa",rain:"mm"};
 function prefs(){try{return {...defaults,...JSON.parse(localStorage.getItem("mp-units")||"{}")}}catch(e){return defaults}}
 let units=prefs();
