@@ -58,7 +58,7 @@ function readValue(id){const el=$(id);if(!el)return null;const m=el.textContent.
 function renderExtra(){
  const host=$("mpExtraGrid");if(!host)return;
  let day=null,rows=[];
- try{day=(window.forecast?.days||[]).find(d=>d.date===window.selectedDate)||null;rows=(window.forecast?.hours||[]).filter(h=>String(h.time||"").slice(0,10)===window.selectedDate)}catch(e){}
+ try{day=(typeof forecast!=="undefined"?(forecast?.days||[]).find(d=>d.date===selectedDate):null)||null;rows=typeof forecast!=="undefined"?(forecast?.hours||[]).filter(h=>String(h.time||"").slice(0,10)===selectedDate):[]}catch(e){}
  const avg=rows.map(h=>n(h.wind)).filter(x=>x!==null);const mean=avg.length?avg.reduce((a,b)=>a+b,0)/avg.length:null;
  const condition=day?.code!=null?(typeof window.weatherIcon==="function"?window.weatherIcon(day.code,day.rain,day.cloud):String(day.code)):"—";
  const pressure=readValue("pressureValue"),sst=readValue("seaTempValue"),wave=readValue("waveValue");
