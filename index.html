@@ -930,7 +930,7 @@ function assistantNormalizeText(value){
 
 function assistantDetectQuestionLanguage(question){
  const raw=String(question||"").normalize("NFKC").toLocaleLowerCase();
- if(/[\\u0600-\\u06ff]/u.test(raw))return "ar";
+ if(/[\u0600-\u06ff]/u.test(raw))return "ar";
  const text=assistantNormalizeText(raw);
  const words=new Set(text.split(" "));
  const exact={
