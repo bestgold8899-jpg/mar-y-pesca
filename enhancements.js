@@ -100,6 +100,14 @@ return x.toFixed(kind==="pressure"?1:kind==="rain"?1:kind==="wave"?1:kind==="tem
 function readValue(id){const el=$(id);if(!el)return null;const m=el.textContent.match(/-?\d+(?:[.,]\d+)?/);return m?n(m[0].replace(",",".")):null}
 function renderExtra(){
  const host=$("mpExtraGrid");if(!host)return;
+ const language=document.getElementById("language")?.value||"es";
+ const words={
+  es:{unavailable:"No disponible",storm:"Tormentas",snow:"Nieve",rain:"Lluvia",fog:"Niebla",cloudy:"Nublado",partly:"Parcialmente nublado",sunny:"Soleado",temperature:"Temperatura actual",condition:"Estado del tiempo",wind:"Viento medio",rainChance:"Probabilidad de lluvia",wave:"Altura del oleaje",pressure:"Presión atmosférica",seaTemp:"Temperatura del mar"},
+  en:{unavailable:"Unavailable",storm:"Storms",snow:"Snow",rain:"Rain",fog:"Fog",cloudy:"Cloudy",partly:"Partly cloudy",sunny:"Sunny",temperature:"Current temperature",condition:"Weather conditions",wind:"Average wind",rainChance:"Chance of rain",wave:"Wave height",pressure:"Atmospheric pressure",seaTemp:"Sea temperature"},
+  fr:{unavailable:"Indisponible",storm:"Orages",snow:"Neige",rain:"Pluie",fog:"Brouillard",cloudy:"Nuageux",partly:"Partiellement nuageux",sunny:"Ensoleillé",temperature:"Température actuelle",condition:"État du temps",wind:"Vent moyen",rainChance:"Probabilité de pluie",wave:"Hauteur des vagues",pressure:"Pression atmosphérique",seaTemp:"Température de la mer"},
+  ar:{unavailable:"غير متوفر",storm:"عواصف رعدية",snow:"ثلوج",rain:"أمطار",fog:"ضباب",cloudy:"غائم",partly:"غائم جزئياً",sunny:"مشمس",temperature:"درجة الحرارة الحالية",condition:"حالة الطقس",wind:"متوسط سرعة الرياح",rainChance:"احتمال هطول الأمطار",wave:"ارتفاع الأمواج",pressure:"الضغط الجوي",seaTemp:"درجة حرارة البحر"}
+ };
+ const t=words[language]||words.es;
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
  const today=parts.find(p=>p.type==="year").value+"-"+parts.find(p=>p.type==="month").value+"-"+parts.find(p=>p.type==="day").value;
  const showTodayOnly=Boolean(selectedDate)&&selectedDate===today;
@@ -113,28 +121,28 @@ function renderExtra(){
  const code=day?.code;
  const raw=String(code??"").toLowerCase();
  const icon=(code!=null&&typeof window.weatherIcon==="function")?window.weatherIcon(code,day?.rain,day?.cloud):"";
- let conditionText="No disponible";
- if(/thunder|storm|tormenta|orage|رعد/.test(raw)||[95,96,99].includes(Number(code)))conditionText="Tormentas";
- else if(/snow|sleet|hail|nieve|neige|ثلج/.test(raw)||[71,73,75,77,85,86].includes(Number(code)))conditionText="Nieve";
- else if(/rain|shower|drizzle|lluvia|llovizna|pluie|averse|مطر/.test(raw)||[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(Number(code)))conditionText="Lluvia";
- else if(/fog|mist|niebla|bruma|brouillard|brume|ضباب/.test(raw)||[45,48].includes(Number(code)))conditionText="Niebla";
- else if(/overcast|cloudy|nublado|nuboso|nuageux|couvert|غائم/.test(raw)||Number(code)===3)conditionText="Nublado";
- else if(/partly|scattered|parcial|intervalos|éclaircies|متفرق/.test(raw)||[1,2].includes(Number(code)))conditionText="Parcialmente nublado";
- else if(/clear|sunny|despejado|soleado|ensoleillé|صحو/.test(raw)||Number(code)===0)conditionText="Soleado";
- else if(day?.cloud!=null)conditionText=Number(day.cloud)>=85?"Nublado":Number(day.cloud)>=35?"Parcialmente nublado":"Soleado";
+ let conditionText=t.unavailable;
+ if(/thunder|storm|tormenta|orage|رعد/.test(raw)||[95,96,99].includes(Number(code)))conditionText=t.storm;
+ else if(/snow|sleet|hail|nieve|neige|ثلج/.test(raw)||[71,73,75,77,85,86].includes(Number(code)))conditionText=t.snow;
+ else if(/rain|shower|drizzle|lluvia|llovizna|pluie|averse|مطر/.test(raw)||[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(Number(code)))conditionText=t.rain;
+ else if(/fog|mist|niebla|bruma|brouillard|brume|ضباب/.test(raw)||[45,48].includes(Number(code)))conditionText=t.fog;
+ else if(/overcast|cloudy|nublado|nuboso|nuageux|couvert|غائم/.test(raw)||Number(code)===3)conditionText=t.cloudy;
+ else if(/partly|scattered|parcial|intervalos|éclaircies|متفرق/.test(raw)||[1,2].includes(Number(code)))conditionText=t.partly;
+ else if(/clear|sunny|despejado|soleado|ensoleillé|صحو/.test(raw)||Number(code)===0)conditionText=t.sunny;
+ else if(day?.cloud!=null)conditionText=Number(day.cloud)>=85?t.cloudy:Number(day.cloud)>=35?t.partly:t.sunny;
  const probabilities=rows.map(h=>n(h.rainProbability)).filter(v=>v!==null);
  const probability=n(day?.rainProbability)??(probabilities.length?Math.max(...probabilities):null);
- const rainText=probability===null?"No disponible":Math.round(probability)+"%";
- const pressure=$("pressureValue")?.textContent||"No disponible",sst=$("seaTempValue")?.textContent||"No disponible",wave=$("waveValue")?.textContent||"No disponible";
+ const rainText=probability===null?t.unavailable:Math.round(probability)+"%";
+ const pressure=$("pressureValue")?.textContent||t.unavailable,sst=$("seaTempValue")?.textContent||t.unavailable,wave=$("waveValue")?.textContent||t.unavailable;
  let currentTemp=null;try{currentTemp=typeof forecast!=="undefined"?n(forecast?.current?.temperature_2m):null}catch(e){}
  const items=[
- ["🌡️","Temperatura actual",currentTemp===null?"No disponible":convert(currentTemp,"temp")],
- ["weather","Estado del tiempo",conditionText,icon],
- ["💨","Viento medio",mean==null?"No disponible":convert(mean,"wind")],
- ["🌧️","Probabilidad de lluvia",rainText],
- ["🌊","Altura del oleaje",wave],
- ["🧭","Presión atmosférica",pressure],
- ["🌡️","Temperatura del mar",sst]
+ ["🌡️",t.temperature,currentTemp===null?t.unavailable:convert(currentTemp,"temp")],
+ ["weather",t.condition,conditionText,icon],
+ ["💨",t.wind,mean==null?t.unavailable:convert(mean,"wind")],
+ ["🌧️",t.rainChance,rainText],
+ ["🌊",t.wave,wave],
+ ["🧭",t.pressure,pressure],
+ ["🌡️",t.seaTemp,sst]
  ];
  host.innerHTML=items.map(x=>x[0]==="weather"?'<article class="mp-extra"><div class="k">'+x[1]+'</div><div class="mp-weatherline"><span class="mp-weather-icon">'+(x[3]||"🌡️")+'</span><span>'+x[2]+'</span></div></article>':'<article class="mp-extra"><div class="i">'+x[0]+'</div><div class="v">'+String(x[2])+'</div><div class="k">'+x[1]+'</div></article>').join("");
 }
