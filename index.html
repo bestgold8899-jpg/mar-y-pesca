@@ -513,7 +513,7 @@ function renderWeather(){
  const pressureMean=day?.pressure!=null?num(day.pressure):(pressureValues.length?pressureValues.reduce((a,b)=>a+b,0)/pressureValues.length:null);
  $("pressureValue").textContent=pressureMean===null?tr("noData"):`${mpUnit(pressureMean,"pressure",1)}`;
  const pressureRating=pressureMean===null?tr("noData"):(pressureMean>=1013?tr("pressureGood"):pressureMean>=1000?tr("pressureFair"):tr("pressureLow"));
- $("pressureNote").textContent=pressureMean===null?tr("hPa"):pressureRating+" · "+tr("hPa");
+ $("pressureNote").textContent=pressureMean===null?(mpUnitPrefs().pressure==="inhg"?"inHg":tr("hPa")):pressureRating+" · "+(mpUnitPrefs().pressure==="inhg"?"inHg":tr("hPa"));
  const sst=window.sstPayload;
  $("seaTempValue").textContent=sst?.temperature==null?tr("noData"):`${mpUnit(sst.temperature,"temp",1)}`;
  $("seaTempNote").textContent=sst?.date?`${tr("measured")}: ${sst.date}`:tr("measured")+": —";
