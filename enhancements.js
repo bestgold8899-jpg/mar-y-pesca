@@ -2,8 +2,9 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
 const style=`
-#mpMenuButton{position:fixed;z-index:1200;top:14px;left:14px;width:44px;height:44px;border:1px solid #28516d;border-radius:12px;background:#08283d;color:#eaf8ff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px #00152266}
+#mpMenuButton{position:fixed;z-index:1200;top:14px;left:10px;width:44px;height:44px;border:1px solid #28516d;border-radius:12px;background:#08283d;color:#eaf8ff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px #00152266}
 body{padding-top:0}
+header .brand{margin-left:54px}
 #mpDrawer{position:fixed;z-index:1199;inset:0 auto 0 0;width:min(310px,86vw);padding:76px 18px 24px;background:#071f32;color:#eaf8ff;box-shadow:12px 0 40px #00152288;transform:translateX(-110%);transition:transform .22s ease;overflow:auto}
 #mpDrawer.open{transform:translateX(0)}
 #mpDrawer a{display:block;padding:13px 12px;margin:5px 0;border-radius:10px;color:#eaf8ff;text-decoration:none;background:#10344b;border:1px solid #1d4a64}
@@ -19,7 +20,9 @@ body{padding-top:0}
 .mp-extra .v{font-size:20px;font-weight:800;color:#e9faff;margin:7px 0;overflow-wrap:anywhere}
 .mp-extra .k{font-size:12px;color:#9dc8dc}
 .mp-extra .i{font-size:20px}
-@media(min-width:700px){#mpMenuButton{top:18px;left:18px}}
+.mp-weatherline{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;color:#e9faff;margin:7px 0;min-height:28px}
+.mp-weatherline .mp-weather-icon{font-size:25px;line-height:1}
+@media(min-width:700px){#mpMenuButton{top:18px;left:10px}header .brand{margin-left:58px}}
 `;
 const st=document.createElement("style");st.textContent=style;document.head.appendChild(st);
 const shade=document.createElement("div");shade.id="mpShade";
@@ -53,24 +56,38 @@ if(kind==="wind"){const f={kmh:1,ms:1/3.6,mph:0.621371,kn:0.539957};x*=f[units.w
 if(kind==="wave"){if(units.wave==="ft")x*=3.28084;s=" "+units.wave}
 if(kind==="pressure"){if(units.pressure==="inhg")x*=0.029529983;s=units.pressure==="inhg"?" inHg":" hPa"}
 if(kind==="rain"){if(units.rain==="in")x/=25.4;s=units.rain==="in"?" in":" mm"}
-return x.toFixed(kind==="pressure"?1:kind==="rain"?1:kind==="wave"?2:kind==="temp"?1:1)+s}
+return x.toFixed(kind==="pressure"?1:kind==="rain"?1:kind==="wave"?1:kind==="temp"?1:1)+s}
 function readValue(id){const el=$(id);if(!el)return null;const m=el.textContent.match(/-?\d+(?:[.,]\d+)?/);return m?n(m[0].replace(",",".")):null}
 function renderExtra(){
  const host=$("mpExtraGrid");if(!host)return;
  let day=null,rows=[];
  try{day=(typeof forecast!=="undefined"?(forecast?.days||[]).find(d=>d.date===selectedDate):null)||null;rows=typeof forecast!=="undefined"?(forecast?.hours||[]).filter(h=>String(h.time||"").slice(0,10)===selectedDate):[]}catch(e){}
  const avg=rows.map(h=>n(h.wind)).filter(x=>x!==null);const mean=avg.length?avg.reduce((a,b)=>a+b,0)/avg.length:null;
- const condition=day?.code!=null?(typeof window.weatherIcon==="function"?window.weatherIcon(day.code,day.rain,day.cloud):String(day.code)):"—";
+ const code=day?.code;
+ const raw=String(code??"").toLowerCase();
+ const icon=(code!=null&&typeof window.weatherIcon==="function")?window.weatherIcon(code,day?.rain,day?.cloud):"";
+ let conditionText="No disponible";
+ if(/thunder|storm|tormenta|orage|رعد/.test(raw)||[95,96,99].includes(Number(code)))conditionText="Tormentas";
+ else if(/snow|sleet|hail|nieve|neige|ثلج/.test(raw)||[71,73,75,77,85,86].includes(Number(code)))conditionText="Nieve";
+ else if(/rain|shower|drizzle|lluvia|llovizna|pluie|averse|مطر/.test(raw)||[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(Number(code)))conditionText="Lluvia";
+ else if(/fog|mist|niebla|bruma|brouillard|brume|ضباب/.test(raw)||[45,48].includes(Number(code)))conditionText="Niebla";
+ else if(/overcast|cloudy|nublado|nuboso|nuageux|couvert|غائم/.test(raw)||Number(code)===3)conditionText="Nublado";
+ else if(/partly|scattered|parcial|intervalos|éclaircies|متفرق/.test(raw)||[1,2].includes(Number(code)))conditionText="Parcialmente nublado";
+ else if(/clear|sunny|despejado|soleado|ensoleillé|صحو/.test(raw)||Number(code)===0)conditionText="Soleado";
+ else if(day?.cloud!=null)conditionText=Number(day.cloud)>=85?"Nublado":Number(day.cloud)>=35?"Parcialmente nublado":"Soleado";
+ const probabilities=rows.map(h=>n(h.rainProbability)).filter(v=>v!==null);
+ const probability=n(day?.rainProbability)??(probabilities.length?Math.max(...probabilities):null);
+ const rainText=probability===null?"No disponible":Math.round(probability)+"%";
  const pressure=readValue("pressureValue"),sst=readValue("seaTempValue"),wave=readValue("waveValue");
  const items=[
- ["🌤️","Estado del tiempo",condition],
+ ["weather","Estado del tiempo",conditionText,icon],
  ["💨","Viento medio",mean==null?"No disponible":convert(mean,"wind")],
- ["🌧️","Probabilidad de lluvia","No disponible"],
+ ["🌧️","Probabilidad de lluvia",rainText],
  ["🌊","Altura del oleaje",wave==null?"No disponible":convert(wave,"wave")],
  ["🧭","Presión atmosférica",pressure==null?"No disponible":convert(pressure,"pressure")],
  ["🌡️","Temperatura del mar",sst==null?"No disponible":convert(sst,"temp")]
  ];
- host.innerHTML=items.map(x=>'<article class="mp-extra"><div class="i">'+x[0]+'</div><div class="v">'+String(x[2])+'</div><div class="k">'+x[1]+'</div></article>').join("");
+ host.innerHTML=items.map(x=>x[0]==="weather"?'<article class="mp-extra"><div class="k">'+x[1]+'</div><div class="mp-weatherline"><span class="mp-weather-icon">'+(x[3]||"🌡️")+'</span><span>'+x[2]+'</span></div></article>':'<article class="mp-extra"><div class="i">'+x[0]+'</div><div class="v">'+String(x[2])+'</div><div class="k">'+x[1]+'</div></article>').join("");
 }
 const oldRender=window.renderAll;
 if(typeof oldRender==="function"){window.renderAll=function(){oldRender();renderExtra()}}
