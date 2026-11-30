@@ -343,6 +343,16 @@ function first(obj,paths){for(const p of paths){let v=obj;for(const k of p.split
 function arr(v){return Array.isArray(v)?v:[]}
 function num(v){if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
 function fmt(v,d=0){const n=num(v);return n===null?tr("noData"):`${n.toFixed(d)}`}
+function mpUnitPrefs(){try{return {...{temp:"C",wind:"kmh",wave:"m",pressure:"hpa",rain:"mm"},...JSON.parse(localStorage.getItem("mp-units")||"{}")}}catch(e){return {temp:"C",wind:"kmh",wave:"m",pressure:"hpa",rain:"mm"}}}
+function mpUnit(v,kind,d=1){const n=num(v);if(n===null)return tr("noData");const u=mpUnitPrefs();let x=n,s="";
+ if(kind==="temp"){if(u.temp==="F")x=x*9/5+32;s="°"+u.temp}
+ if(kind==="wind"){const f={kmh:1,ms:1/3.6,mph:0.621371,kn:0.539957};x*=f[u.wind]??1;s={kmh:" km/h",ms:" m/s",mph:" mph",kn:" kn"}[u.wind]||" km/h"}
+ if(kind==="wave"){if(u.wave==="ft")x*=3.28084;s=u.wave==="ft"?" ft":" m"}
+ if(kind==="pressure"){if(u.pressure==="inhg")x*=0.029529983;s=u.pressure==="inhg"?" inHg":" hPa"}
+ if(kind==="rain"){if(u.rain==="in")x/=25.4;s=u.rain==="in"?" in":" mm"}
+ return x.toFixed(d)+s;
+}
+function mpUnitRange(a,b,kind,d=1){const x=mpUnit(a,kind,d),y=mpUnit(b,kind,d);if(x===tr("noData")&&y===tr("noData"))return tr("noData");return x+" / "+y}
 function dateOnly(v){if(!v)return "";if(v instanceof Date&&!Number.isNaN(v.getTime()))return v.toISOString().slice(0,10);return String(v).trim().slice(0,10)}
 function timeOnly(v){if(!v)return "—";const s=String(v).trim();const match=s.match(/(?:T|\s)(\d{2}:\d{2})(?::\d{2})?/);if(match)return match[1];const short=s.match(/^(\d{2}:\d{2})/);return short?short[1]:"—"}
 function hourlyPrecipitation(hour){
@@ -473,13 +483,13 @@ function renderDays(){
  if(!days.length){host.innerHTML=`<div class="empty">${tr("noData")}</div>`;return}
  days.forEach(d=>{
   const el=document.createElement("div");el.className="day"+(d.date===selectedDate?" active":"");
-  el.innerHTML=`<strong>${new Date(d.date+"T12:00:00").toLocaleDateString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{weekday:"short"})}</strong><small>${d.date}</small><span class="icon">${weatherIcon(d.code,d.rain,d.cloud)}</span><b>${d.tmin==null&&d.tmax==null?tr("noData"):`${fmt(d.tmin)}° / ${fmt(d.tmax)}°`}</b><small>${d.wind==null?tr("noData"):`${fmt(d.wind)} km/h`}</small><small>${d.rain==null?tr("noData"):`${fmt(d.rain,1)} mm`}</small>`;
+  el.innerHTML=`<strong>${new Date(d.date+"T12:00:00").toLocaleDateString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{weekday:"short"})}</strong><small>${d.date}</small><span class="icon">${weatherIcon(d.code,d.rain,d.cloud)}</span><b>${d.tmin==null&&d.tmax==null?tr("noData"):`${mpUnit(d.tmin,"temp",0)} / ${mpUnit(d.tmax,"temp",0)}`}</b><small>${d.wind==null?tr("noData"):`${mpUnit(d.wind,"wind",0)}`}</small><small>${d.rain==null?tr("noData"):`${mpUnit(d.rain,"rain",1)}`}</small>`;
   el.onclick=()=>{selectedDate=d.date;renderAll()};host.appendChild(el);
  });
 }
 function renderWeather(){
  const day=forecast?.days?.find(d=>d.date===selectedDate);
- $("tempValue").textContent=day&&(day.tmin!=null||day.tmax!=null)?`${fmt(day.tmin)}° / ${fmt(day.tmax)}°`:(forecast?.current?.temperature_2m!=null?`${fmt(forecast.current.temperature_2m)}°`:tr("noData"));
+ $("tempValue").textContent=day&&(day.tmin!=null||day.tmax!=null)?`${mpUnit(day.tmin,"temp",0)} / ${mpUnit(day.tmax,"temp",0)}`:(forecast?.current?.temperature_2m!=null?`${mpUnit(forecast.current.temperature_2m,"temp",0)}`:tr("noData"));
  const rows=(forecast?.hours||[]).filter(h=>dateOnly(h.time)===selectedDate);
  const extrema=values=>{const valid=values.map(num).filter(v=>v!==null);return valid.length?{min:Math.min(...valid),max:Math.max(...valid)}:null};
  const windRange=extrema(rows.map(h=>h.wind));
@@ -488,31 +498,31 @@ function renderWeather(){
  // Visual Crossing ofrece windgust diario como máximo, pero no siempre ofrece un mínimo diario.
  const gustMin=num(day?.gustMin)??hourlyGustRange?.min??null;
  const gustMax=num(day?.gustMax)??num(day?.gust)??hourlyGustRange?.max??null;
- $("windMinValue").textContent=windRange?`${fmt(windRange.min)} km/h`:tr("noData");
- $("windMaxValue").textContent=windRange?`${fmt(windRange.max)} km/h`:tr("noData");
- $("gustMinValue").textContent=gustMin!==null?`${fmt(gustMin)} km/h`:tr("noGust");
- $("gustMaxValue").textContent=gustMax!==null?`${fmt(gustMax)} km/h`:tr("noGust");
+ $("windMinValue").textContent=windRange?`${mpUnit(windRange.min,"wind",0)}`:tr("noData");
+ $("windMaxValue").textContent=windRange?`${mpUnit(windRange.max,"wind",0)}`:tr("noData");
+ $("gustMinValue").textContent=gustMin!==null?`${mpUnit(gustMin,"wind",0)}`:tr("noGust");
+ $("gustMaxValue").textContent=gustMax!==null?`${mpUnit(gustMax,"wind",0)}`:tr("noGust");
  const dayWaves=wavesForDate(selectedDate);
  if(dayWaves.length){
   const heights=dayWaves.map(w=>w.height).filter(Number.isFinite);
   const min=Math.min(...heights),max=Math.max(...heights);
-  $("waveValue").textContent=`${min.toFixed(1)}–${max.toFixed(1)} m`;
+  $("waveValue").textContent=`${mpUnit(min,"wave",1)} – ${mpUnit(max,"wave",1)}`;
  } else {$("waveValue").textContent=tr("noData");}
- $("rainDayValue").textContent=day?.rain==null?tr("noData"):`${fmt(day.rain,1)} mm`;
+ $("rainDayValue").textContent=day?.rain==null?tr("noData"):`${mpUnit(day.rain,"rain",1)}`;
  const pressureValues=rows.map(h=>num(h.pressure)).filter(v=>v!==null);
  const pressureMean=day?.pressure!=null?num(day.pressure):(pressureValues.length?pressureValues.reduce((a,b)=>a+b,0)/pressureValues.length:null);
- $("pressureValue").textContent=pressureMean===null?tr("noData"):`${fmt(pressureMean,1)} hPa`;
+ $("pressureValue").textContent=pressureMean===null?tr("noData"):`${mpUnit(pressureMean,"pressure",1)}`;
  const pressureRating=pressureMean===null?tr("noData"):(pressureMean>=1013?tr("pressureGood"):pressureMean>=1000?tr("pressureFair"):tr("pressureLow"));
  $("pressureNote").textContent=pressureMean===null?tr("hPa"):pressureRating+" · "+tr("hPa");
  const sst=window.sstPayload;
- $("seaTempValue").textContent=sst?.temperature==null?tr("noData"):`${fmt(sst.temperature,1)} °C`;
+ $("seaTempValue").textContent=sst?.temperature==null?tr("noData"):`${mpUnit(sst.temperature,"temp",1)}`;
  $("seaTempNote").textContent=sst?.date?`${tr("measured")}: ${sst.date}`:tr("measured")+": —";
  const tbody=$("hourly");tbody.innerHTML="";
  if(!rows.length){tbody.innerHTML=`<tr><td colspan="10" class="empty">${tr("noData")}</td></tr>`;return}
  rows.forEach(h=>{
   const direction=num(h.dir),toward=direction===null?null:(direction+180)%360,arrow=toward===null?"—":`<span style="display:inline-block;transform:rotate(${toward}deg)">↑</span>`;
   const wave=waveForHour(h.time);
-  const cells=[timeOnly(h.time),`${weatherIcon(h.code,hourlyPrecipitation(h),h.cloud)} ${h.temp==null?"—":fmt(h.temp)+"°"}`,hourlyRainLabel(h),h.wind==null?"—":fmt(h.wind)+" km/h",h.gust==null?tr("noGust"):fmt(h.gust)+" km/h",`${direction===null?"—":fmt(direction)+"°"}`,wave?`${fmt(wave.height,1)} m`:"—",wave?.period==null?"—":`${fmt(wave.period,1)} s`,wave?.direction==null?"—":`${fmt(wave.direction,0)}°`,h.pressure==null?"—":`${fmt(h.pressure,1)} hPa`];
+  const cells=[timeOnly(h.time),`${weatherIcon(h.code,hourlyPrecipitation(h),h.cloud)} ${h.temp==null?"—":fmt(h.temp)+"°"}`,hourlyRainLabel(h),h.wind==null?"—":fmt(h.wind)+" km/h",h.gust==null?tr("noGust"):fmt(h.gust)+" km/h",`${direction===null?"—":fmt(direction)+"°"}`,wave?`${mpUnit(wave.height,"wave",1)}`:"—",wave?.period==null?"—":`${fmt(wave.period,1)} s`,wave?.direction==null?"—":`${fmt(wave.direction,0)}°`,h.pressure==null?"—":`${mpUnit(h.pressure,"pressure",1)}`];
   const trEl=document.createElement("tr");cells.forEach((c,i)=>{const td=document.createElement("td");if(i===5&&direction!==null){const icon=document.createElement("span");icon.textContent="↑";icon.style.display="inline-block";icon.style.transform=`rotate(${toward}deg)`;td.append(icon,document.createTextNode(` ${fmt(direction)}°`));}else{td.textContent=String(c);}trEl.appendChild(td)});tbody.appendChild(trEl);
  });
 }
