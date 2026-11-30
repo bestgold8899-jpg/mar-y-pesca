@@ -522,7 +522,7 @@ function renderWeather(){
  rows.forEach(h=>{
   const direction=num(h.dir),toward=direction===null?null:(direction+180)%360,arrow=toward===null?"—":`<span style="display:inline-block;transform:rotate(${toward}deg)">↑</span>`;
   const wave=waveForHour(h.time);
-  const cells=[timeOnly(h.time),`${weatherIcon(h.code,hourlyPrecipitation(h),h.cloud)} ${h.temp==null?"—":fmt(h.temp)+"°"}`,hourlyRainLabel(h),h.wind==null?"—":fmt(h.wind)+" km/h",h.gust==null?tr("noGust"):fmt(h.gust)+" km/h",`${direction===null?"—":fmt(direction)+"°"}`,wave?`${mpUnit(wave.height,"wave",1)}`:"—",wave?.period==null?"—":`${fmt(wave.period,1)} s`,wave?.direction==null?"—":`${fmt(wave.direction,0)}°`,h.pressure==null?"—":`${mpUnit(h.pressure,"pressure",1)}`];
+  const cells=[timeOnly(h.time),`${weatherIcon(h.code,hourlyPrecipitation(h),h.cloud)} ${h.temp==null?"—":mpUnit(h.temp,"temp",0)}`,hourlyRainLabel(h),h.wind==null?"—":mpUnit(h.wind,"wind",0),h.gust==null?tr("noGust"):mpUnit(h.gust,"wind",0),`${direction===null?"—":fmt(direction)+"°"}`,wave?`${mpUnit(wave.height,"wave",1)}`:"—",wave?.period==null?"—":`${fmt(wave.period,1)} s`,wave?.direction==null?"—":`${fmt(wave.direction,0)}°`,h.pressure==null?"—":`${mpUnit(h.pressure,"pressure",1)}`];
   const trEl=document.createElement("tr");cells.forEach((c,i)=>{const td=document.createElement("td");if(i===5&&direction!==null){const icon=document.createElement("span");icon.textContent="↑";icon.style.display="inline-block";icon.style.transform=`rotate(${toward}deg)`;td.append(icon,document.createTextNode(` ${fmt(direction)}°`));}else{td.textContent=String(c);}trEl.appendChild(td)});tbody.appendChild(trEl);
  });
 }
