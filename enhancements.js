@@ -45,7 +45,7 @@ const defaults={temp:"C",wind:"kmh",wave:"m",pressure:"hpa",rain:"mm"};
 function prefs(){try{return {...defaults,...JSON.parse(localStorage.getItem("mp-units")||"{}")}}catch(e){return defaults}}
 let units=prefs();
 for(const [key,id] of Object.entries({temp:"mpTemp",wind:"mpWind",wave:"mpWave",pressure:"mpPressure",rain:"mpRain"})){
- const el=$(id);el.value=units[key];el.addEventListener("change",()=>{units[key]=el.value;try{localStorage.setItem("mp-units",JSON.stringify(units))}catch(e){};renderExtra()});
+ const el=$(id);el.value=units[key];el.addEventListener("change",()=>{units[key]=el.value;try{localStorage.setItem("mp-units",JSON.stringify(units))}catch(e){};if(typeof window.renderAll==="function")window.renderAll();renderExtra()});
 }
 const visual=document.querySelector(".visual-grid");
 if(visual){const extra=document.createElement("div");extra.id="mpExtraGrid";visual.insertAdjacentElement("afterend",extra);}
@@ -78,14 +78,14 @@ function renderExtra(){
  const probabilities=rows.map(h=>n(h.rainProbability)).filter(v=>v!==null);
  const probability=n(day?.rainProbability)??(probabilities.length?Math.max(...probabilities):null);
  const rainText=probability===null?"No disponible":Math.round(probability)+"%";
- const pressure=readValue("pressureValue"),sst=readValue("seaTempValue"),wave=readValue("waveValue");
+ const pressure=$("pressureValue")?.textContent||"No disponible",sst=$("seaTempValue")?.textContent||"No disponible",wave=$("waveValue")?.textContent||"No disponible";
  const items=[
  ["weather","Estado del tiempo",conditionText,icon],
  ["💨","Viento medio",mean==null?"No disponible":convert(mean,"wind")],
  ["🌧️","Probabilidad de lluvia",rainText],
- ["🌊","Altura del oleaje",wave==null?"No disponible":convert(wave,"wave")],
- ["🧭","Presión atmosférica",pressure==null?"No disponible":convert(pressure,"pressure")],
- ["🌡️","Temperatura del mar",sst==null?"No disponible":convert(sst,"temp")]
+ ["🌊","Altura del oleaje",wave],
+ ["🧭","Presión atmosférica",pressure],
+ ["🌡️","Temperatura del mar",sst]
  ];
  host.innerHTML=items.map(x=>x[0]==="weather"?'<article class="mp-extra"><div class="k">'+x[1]+'</div><div class="mp-weatherline"><span class="mp-weather-icon">'+(x[3]||"🌡️")+'</span><span>'+x[2]+'</span></div></article>':'<article class="mp-extra"><div class="i">'+x[0]+'</div><div class="v">'+String(x[2])+'</div><div class="k">'+x[1]+'</div></article>').join("");
 }
