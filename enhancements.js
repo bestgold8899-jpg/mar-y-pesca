@@ -60,6 +60,7 @@ return x.toFixed(kind==="pressure"?1:kind==="rain"?1:kind==="wave"?1:kind==="tem
 function readValue(id){const el=$(id);if(!el)return null;const m=el.textContent.match(/-?\d+(?:[.,]\d+)?/);return m?n(m[0].replace(",",".")):null}
 function renderExtra(){
  const host=$("mpExtraGrid");if(!host)return;
+ const windNote=$("visualWindNote");if(windNote)windNote.textContent=({kmh:"km/h",ms:"m/s",mph:"mph",kn:"kn"})[units.wind]||"km/h";
  let day=null,rows=[];
  try{day=(typeof forecast!=="undefined"?(forecast?.days||[]).find(d=>d.date===selectedDate):null)||null;rows=typeof forecast!=="undefined"?(forecast?.hours||[]).filter(h=>String(h.time||"").slice(0,10)===selectedDate):[]}catch(e){}
  const avg=rows.map(h=>n(h.wind)).filter(x=>x!==null);const mean=avg.length?avg.reduce((a,b)=>a+b,0)/avg.length:null;
