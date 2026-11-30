@@ -1,0 +1,81 @@
+/* Mar & Pesca — navegación y panel ampliado (frontend) */
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const style=`
+#mpMenuButton{position:fixed;z-index:1200;top:14px;left:14px;width:44px;height:44px;border:1px solid #28516d;border-radius:12px;background:#08283d;color:#eaf8ff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px #00152266}
+body{padding-top:0}
+#mpDrawer{position:fixed;z-index:1199;inset:0 auto 0 0;width:min(310px,86vw);padding:76px 18px 24px;background:#071f32;color:#eaf8ff;box-shadow:12px 0 40px #00152288;transform:translateX(-110%);transition:transform .22s ease;overflow:auto}
+#mpDrawer.open{transform:translateX(0)}
+#mpDrawer a{display:block;padding:13px 12px;margin:5px 0;border-radius:10px;color:#eaf8ff;text-decoration:none;background:#10344b;border:1px solid #1d4a64}
+#mpDrawer a:active,#mpDrawer a:hover{background:#14506a}
+#mpShade{position:fixed;z-index:1198;inset:0;background:#00111c99;display:none}
+#mpShade.open{display:block}
+#mpDrawer h3{color:#58c8e8;margin:0 0 12px}
+#mpDrawer .mp-setting{margin-top:18px;padding:12px;background:#0c2b40;border-radius:12px}
+#mpDrawer label{display:block;font-size:13px;margin:10px 0 4px;color:#c5dce8}
+#mpDrawer select{width:100%;padding:9px;border-radius:8px;background:#092235;color:white;border:1px solid #37647c}
+#mpExtraGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}
+.mp-extra{padding:13px;border:1px solid #28607b;border-radius:13px;background:linear-gradient(145deg,#0c344b,#08263b);min-width:0}
+.mp-extra .v{font-size:20px;font-weight:800;color:#e9faff;margin:7px 0;overflow-wrap:anywhere}
+.mp-extra .k{font-size:12px;color:#9dc8dc}
+.mp-extra .i{font-size:20px}
+@media(min-width:700px){#mpMenuButton{top:18px;left:18px}}
+`;
+const st=document.createElement("style");st.textContent=style;document.head.appendChild(st);
+const shade=document.createElement("div");shade.id="mpShade";
+const drawer=document.createElement("aside");drawer.id="mpDrawer";drawer.setAttribute("aria-label","Menú principal");drawer.innerHTML=`
+<h3>Mar &amp; Pesca</h3>
+<a href="#visualDeck">☀️ Tiempo actual</a><a href="#hourlyTitle">🕒 Previsión por horas</a><a href="#tidesTitle">🌊 Mareas</a><a href="#moonCalendarTitle">🌙 Fase lunar</a><a href="#conditionsTitle">🐚 Oleaje y temperatura del mar</a><a href="#activityTitle">🎣 Actividad de pesca</a><a href="#guidesTitle">📘 Guías de pesca</a>
+<div class="mp-setting"><b>⚙️ Ajustes de unidades</b>
+<label for="mpTemp">Temperatura</label><select id="mpTemp"><option value="C">°C</option><option value="F">°F</option></select>
+<label for="mpWind">Viento</label><select id="mpWind"><option value="kmh">km/h</option><option value="ms">m/s</option><option value="mph">mph</option><option value="kn">nudos</option></select>
+<label for="mpWave">Oleaje</label><select id="mpWave"><option value="m">m</option><option value="ft">ft</option></select>
+<label for="mpPressure">Presión</label><select id="mpPressure"><option value="hpa">hPa</option><option value="inhg">inHg</option></select>
+<label for="mpRain">Precipitación</label><select id="mpRain"><option value="mm">mm</option><option value="in">in</option></select>
+<p style="font-size:11px;color:#9bb9c9">Las preferencias se guardan en este dispositivo.</p></div>`;
+document.body.append(shade,drawer);
+const btn=document.createElement("button");btn.id="mpMenuButton";btn.type="button";btn.textContent="☰";btn.setAttribute("aria-label","Abrir menú");document.body.appendChild(btn);
+function toggle(open){drawer.classList.toggle("open",open);shade.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open));}
+btn.addEventListener("click",()=>toggle(!drawer.classList.contains("open")));shade.addEventListener("click",()=>toggle(false));
+drawer.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>toggle(false)));
+const defaults={temp:"C",wind:"kmh",wave:"m",pressure:"hpa",rain:"mm"};
+function prefs(){try{return {...defaults,...JSON.parse(localStorage.getItem("mp-units")||"{}")}}catch(e){return defaults}}
+let units=prefs();
+for(const [key,id] of Object.entries({temp:"mpTemp",wind:"mpWind",wave:"mpWave",pressure:"mpPressure",rain:"mpRain"})){
+ const el=$(id);el.value=units[key];el.addEventListener("change",()=>{units[key]=el.value;try{localStorage.setItem("mp-units",JSON.stringify(units))}catch(e){};renderExtra()});
+}
+const visual=document.querySelector(".visual-grid");
+if(visual){const extra=document.createElement("div");extra.id="mpExtraGrid";visual.insertAdjacentElement("afterend",extra);}
+function n(v){const x=Number(v);return Number.isFinite(x)?x:null}
+function convert(v,kind){if(v==null)return "No disponible";let x=v,s="";
+if(kind==="temp"){if(units.temp==="F")x=x*9/5+32;s="°"+units.temp}
+if(kind==="wind"){const f={kmh:1,ms:1/3.6,mph:0.621371,kn:0.539957};x*=f[units.wind];s={kmh:" km/h",ms:" m/s",mph:" mph",kn:" kn"}[units.wind]}
+if(kind==="wave"){if(units.wave==="ft")x*=3.28084;s=" "+units.wave}
+if(kind==="pressure"){if(units.pressure==="inhg")x*=0.029529983;s=units.pressure==="inhg"?" inHg":" hPa"}
+if(kind==="rain"){if(units.rain==="in")x/=25.4;s=units.rain==="in"?" in":" mm"}
+return x.toFixed(kind==="pressure"?1:kind==="rain"?1:kind==="wave"?2:kind==="temp"?1:1)+s}
+function readValue(id){const el=$(id);if(!el)return null;const m=el.textContent.match(/-?\d+(?:[.,]\d+)?/);return m?n(m[0].replace(",",".")):null}
+function renderExtra(){
+ const host=$("mpExtraGrid");if(!host)return;
+ let day=null,rows=[];
+ try{day=(window.forecast?.days||[]).find(d=>d.date===window.selectedDate)||null;rows=(window.forecast?.hours||[]).filter(h=>String(h.time||"").slice(0,10)===window.selectedDate)}catch(e){}
+ const avg=rows.map(h=>n(h.wind)).filter(x=>x!==null);const mean=avg.length?avg.reduce((a,b)=>a+b,0)/avg.length:null;
+ const condition=day?.code!=null?(typeof window.weatherIcon==="function"?window.weatherIcon(day.code,day.rain,day.cloud):String(day.code)):"—";
+ const pressure=readValue("pressureValue"),sst=readValue("seaTempValue"),wave=readValue("waveValue");
+ const items=[
+ ["🌤️","Estado del tiempo",condition],
+ ["💨","Viento medio",mean==null?"No disponible":convert(mean,"wind")],
+ ["🌧️","Probabilidad de lluvia","No disponible"],
+ ["🌊","Altura del oleaje",wave==null?"No disponible":convert(wave,"wave")],
+ ["🧭","Presión atmosférica",pressure==null?"No disponible":convert(pressure,"pressure")],
+ ["🌡️","Temperatura del mar",sst==null?"No disponible":convert(sst,"temp")]
+ ];
+ host.innerHTML=items.map(x=>'<article class="mp-extra"><div class="i">'+x[0]+'</div><div class="v">'+String(x[2])+'</div><div class="k">'+x[1]+'</div></article>').join("");
+}
+const oldRender=window.renderAll;
+if(typeof oldRender==="function"){window.renderAll=function(){oldRender();renderExtra()}}
+const oldLoad=window.load;
+if(typeof oldLoad==="function"){window.load=async function(...args){const out=await oldLoad.apply(this,args);renderExtra();return out}}
+document.addEventListener("DOMContentLoaded",renderExtra);
+setInterval(renderExtra,1800);
+})();
