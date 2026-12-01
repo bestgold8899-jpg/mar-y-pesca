@@ -832,13 +832,12 @@ function renderVisualSnapshot(){
  $("visualWind").textContent=wind&&wind!=="—"?wind:no;$("visualWave").textContent=wave&&wave!=="—"?wave:no;$("visualMoon").textContent=moon&&moon!=="—"?moon:no;$("visualIllum").textContent=copy.illumPrefix+(illum&&illum!=="—"?illum:no);
  const sst=window.sstPayload?.temperature;$("visualSeaTemp").textContent=sst==null?no:mpUnit(sst,"temp",1);
  const pressure=$("pressureValue").textContent;$("visualPressure").textContent=pressure&&pressure!=="—"?pressure:no;
- const current=forecast?.current||{},day=forecast?.days?.find(d=>d.date===selectedDate);
- const code=current.weather_code??current.weathercode??current.weatherCode??current.icon??current.conditions??day?.code;
- const weather=weatherConditionLabel(code,current.precipitation??current.precip??day?.rain,current.cloud_cover??current.cloudcover??day?.cloud);
+ const current=forecast?.current||{};
+ const code=current.weather_code??current.weathercode??current.weatherCode??current.icon??current.conditions;
+ const weather=weatherConditionLabel(code,current.precipitation??current.precip,current.cloud_cover??current.cloudcover);
  $("visualWeather").textContent=weather;
  const airTemp=current.temperature_2m??current.temp;
- const airText=airTemp!=null?mpUnit(airTemp,"temp",0):(day&&(day.tmin!=null||day.tmax!=null)?`${day.tmin==null?"—":mpUnit(day.tmin,"temp",0)} / ${day.tmax==null?"—":mpUnit(day.tmax,"temp",0)}`:null);
- $("visualWeatherNote").textContent=airText==null?copy.weatherNote:copy.airTemp+": "+airText;
+ $("visualWeatherNote").textContent=airTemp==null?copy.weatherNote:copy.airTemp+": "+mpUnit(airTemp,"temp",0);
  const phase=String(moon||"").toLowerCase();let icon="🌙";
  if(/new|nueva|nouvelle|محاق/.test(phase))icon="🌑";else if(/full|llena|pleine|بدر/.test(phase))icon="🌕";else if(/first quarter|cuarto creciente|premier quartier|التربيع الأول/.test(phase))icon="🌓";else if(/last quarter|cuarto menguante|dernier quartier|التربيع الأخير/.test(phase))icon="🌗";else if(/wax|creciente|croissant|متزايد/.test(phase))icon="🌔";else if(/wan|menguante|décroissant|متناقص/.test(phase))icon="🌖";
  $("visualMoonIcon").textContent=icon;
