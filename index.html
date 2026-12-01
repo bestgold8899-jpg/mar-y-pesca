@@ -804,8 +804,8 @@ function isMoroccoToday(date){
  return Boolean(date)&&date===today;
 }
 function renderFishingMapVisibility(){
- // El mapa inteligente es un resumen de las condiciones de HOY, no una previsión para cada día seleccionado.
- $("fishingMapCard").hidden=!isMoroccoToday(selectedDate);
+ // El mapa inteligente permanece visible en cualquier localidad y fecha seleccionada.
+ $("fishingMapCard").hidden=false;
 }
 function renderAll(){renderDays();renderWeather();renderTides();renderActivity();renderVisualSnapshot();renderBestFishingTime();renderFishingMapVisibility()}
 
@@ -872,8 +872,8 @@ async function load({silent=false}={}){
   else if(locationChanged)window.sstPayload=null;
   if(!selectedDate||!(forecast?.days||[]).some(d=>d.date===selectedDate))selectedDate=forecast?.days?.[0]?.date||new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   try{renderAll();}catch(renderError){console.error("Mar & Pesca display error:",renderError);}
-  // Actualizar el mapa automáticamente junto con la carga principal del sitio.
-  if(isMoroccoToday(selectedDate))loadFishingMap({silent:true});
+  // Actualizar el mapa automáticamente al cargar cualquier localidad.
+   loadFishingMap({silent:true});
   const success=results.filter(r=>r.status==="fulfilled").length;
   if(success>0)lastSuccessfulLoad=Date.now();
   const locale=lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-GB":"es-ES";
