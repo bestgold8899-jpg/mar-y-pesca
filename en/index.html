@@ -1134,6 +1134,8 @@ $("assistantForm").addEventListener("submit",assistantSubmit);
 $("mapRefresh").addEventListener("click",()=>loadFishingMap());
 $("language").addEventListener("change",e=>{const next=e.target.value;const target=next==="es"?"/":`/${next}/`;location.href=target;});
 $("location").addEventListener("change",()=>{selectedDate="";load()});
+const requestedLocation=new URLSearchParams(location.search).get("location");
+if(requestedLocation&&Object.prototype.hasOwnProperty.call(LOCATIONS,requestedLocation))$("location").value=requestedLocation;
 const pathLocale=location.pathname.match(/^\/(fr|en|ar)(?:\/|$)/)?.[1];
 $("language").value=pathLocale||"es";
 lang=$("language").value;applyLanguage();load();
