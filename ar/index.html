@@ -129,7 +129,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:16px 8px;col
 @keyframes hero-wave-a{from{transform:translateX(-2%) rotate(-3deg)}to{transform:translateX(5%) rotate(2deg)}}
 @keyframes hero-wave-b{from{transform:translateX(4%) rotate(2deg)}to{transform:translateX(-4%) rotate(-2deg)}}
 @keyframes hero-pulse{50%{opacity:.45;box-shadow:0 0 2px #4ade80}}
-@media(max-width:540px){.visual-deck{min-height:350px;border-radius:17px}.hero-content{padding:17px 13px 14px}.hero-orb{width:76px;height:76px;right:9%;top:55px}.visual-grid{gap:6px;margin-top:137px}.visual-tile{padding:10px 8px;border-radius:12px}.visual-deck-caption{font-size:11px;max-width:230px}.visual-value{font-size:18px}.visual-label{font-size:10px}.visual-foot{font-size:9px}}
+@media(max-width:540px){.visual-deck{min-height:350px;border-radius:17px}.hero-content{padding:17px 13px 14px}.hero-orb{width:76px;height:76px;right:9%;top:55px}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:137px}.visual-tile{padding:10px 8px;border-radius:12px}.visual-deck-caption{font-size:11px;max-width:230px}.visual-value{font-size:18px}.visual-label{font-size:10px}.visual-foot{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.hero-wave,.hero-live i{animation:none}}
 
 .tide-day-panel{margin:14px 0 16px;padding:15px;background:linear-gradient(160deg,#142d4b,#101d35);border:1px solid #285276;border-radius:15px;overflow:hidden}.tide-day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tide-day-title{font-size:16px;font-weight:850;color:#eaf7ff}.tide-day-sub{font-size:11px;color:#a9c1d9;margin:5px 0 8px}.tide-day-date{font-size:12px;color:#7dd3fc;font-weight:750}.tide-day-svg{display:block;width:100%;height:auto;min-height:190px;overflow:visible}.tide-day-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#c7d9e9;margin-top:7px}.tide-legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.tide-day-foot{font-size:10px;color:#91a9c0;margin-top:8px;line-height:1.45}@media(max-width:480px){.tide-day-panel{padding:11px}.tide-day-svg{min-height:165px}.tide-day-legend{gap:10px}}
@@ -202,6 +202,9 @@ footer{text-align:center;border-top:1px solid var(--border);padding:16px 8px;col
    <div class="visual-tile"><div class="visual-icon" aria-hidden="true">💨</div><div class="visual-value" id="visualWind">—</div><div class="visual-label" id="visualWindLabel">Viento máximo</div><div class="visual-note" id="visualWindNote">km/h</div></div>
    <div class="visual-tile"><div class="visual-icon" aria-hidden="true">🌊</div><div class="visual-value" id="visualWave">—</div><div class="visual-label" id="visualWaveLabel">Altura del oleaje</div><div class="visual-note" id="visualWaveNote">Oleaje previsto</div></div>
    <div class="visual-tile moon-tile"><div class="visual-icon visual-moon" id="visualMoonIcon" aria-hidden="true">🌙</div><div class="visual-value" id="visualMoon">—</div><div class="visual-label" id="visualMoonLabel">Fase lunar</div><div class="visual-note" id="visualIllum">Iluminación: —</div></div>
+   <div class="visual-tile"><div class="visual-icon" aria-hidden="true">🌡️</div><div class="visual-value" id="visualSeaTemp">—</div><div class="visual-label" id="visualSeaTempLabel">Temperatura del mar</div><div class="visual-note" id="visualSeaTempNote">Medición más reciente</div></div>
+   <div class="visual-tile"><div class="visual-icon" aria-hidden="true">🧭</div><div class="visual-value" id="visualPressure">—</div><div class="visual-label" id="visualPressureLabel">Presión atmosférica</div><div class="visual-note" id="visualPressureNote">Media del día</div></div>
+   <div class="visual-tile"><div class="visual-icon" aria-hidden="true">🌤️</div><div class="visual-value" id="visualWeather">—</div><div class="visual-label" id="visualWeatherLabel">Estado actual del tiempo</div><div class="visual-note" id="visualWeatherNote">Condición meteorológica</div></div>
   </div>
   <div class="visual-foot" id="visualFoot">Datos reales disponibles para la localidad seleccionada.</div>
  </div>
@@ -806,15 +809,34 @@ function renderFishingMapVisibility(){
 }
 function renderAll(){renderDays();renderWeather();renderTides();renderActivity();renderVisualSnapshot();renderBestFishingTime();renderFishingMapVisibility()}
 
+function weatherConditionLabel(code,precip=null,cloud=null){
+ const n=num(code),p=num(precip),c=num(cloud),labels={"clear":"صافٍ","mainlyClear":"صافٍ غالباً","partlyCloudy":"غائم جزئياً","overcast":"غائم","fog":"ضباب","drizzle":"رذاذ","rain":"مطر","snow":"ثلوج","showers":"زخات مطر","thunder":"عاصفة رعدية"};
+ if(n===0)return labels.clear;if(n===1)return labels.mainlyClear;if(n===2)return labels.partlyCloudy;if(n===3)return labels.overcast;
+ if(n===45||n===48)return labels.fog;
+ if([51,53,55,56,57].includes(n))return labels.drizzle;
+ if([61,63,65,66,67].includes(n))return labels.rain;
+ if([71,73,75,77,85,86].includes(n))return labels.snow;
+ if([80,81,82].includes(n))return labels.showers;
+ if([95,96,99].includes(n))return labels.thunder;
+ if(p!==null&&p>0.1)return labels.rain;
+ if(c!==null)return c>=85?labels.overcast:c>=35?labels.partlyCloudy:labels.clear;
+ return tr("noData");
+}
 function renderVisualSnapshot(){
- const copy=lang==="en"?{kicker:"MAR & PESCA · THE SEA, BEFORE YOU GO",title:"The sea at a glance",caption:"Your sea conditions summary for the selected day",wind:"Maximum wind",wave:"Wave height",waveNote:"Forecast wave conditions",moon:"Moon phase",illum:"Illumination",illumPrefix:"Illumination: ",foot:"Real data from connected sources. Missing values are not invented.",day:"7-DAY FORECAST",aria:"Current sea and weather conditions"}:lang==="fr"?{kicker:"MAR & PESCA · LA MER, AVANT DE PARTIR",title:"La mer, en un coup d'œil",caption:"Votre aperçu maritime pour le jour sélectionné",wind:"Vent maximal",wave:"Hauteur des vagues",waveNote:"Houle prévue",moon:"Phase lunaire",illum:"Éclairage",illumPrefix:"Éclairage : ",foot:"Données réelles des sources connectées. Les valeurs absentes restent indisponibles.",day:"PRÉVISION 7 JOURS",aria:"État actuel de la mer et de la météo"}:lang==="ar"?{kicker:"MAR & PESCA · البحر قبل الانطلاق",title:"البحر بنظرة واحدة",caption:"ملخص حالة البحر لليوم المحدد",wind:"أقصى سرعة للرياح",wave:"ارتفاع الأمواج",waveNote:"الأمواج المتوقعة",moon:"طور القمر",illum:"الإضاءة",illumPrefix:"الإضاءة: ",foot:"بيانات فعلية من المصادر المتصلة، ولا نعرض قيماً غير متوفرة.",day:"توقعات ٧ أيام",aria:"حالة البحر والطقس الحالية"}:{kicker:"MAR & PESCA · EL MAR, ANTES DE SALIR",title:"El mar, en directo",caption:"Tu resumen marítimo para el día seleccionado",wind:"Viento máximo",wave:"Altura del oleaje",waveNote:"Oleaje previsto",moon:"Fase lunar",illum:"Iluminación",illumPrefix:"Iluminación: ",foot:"Datos reales de las fuentes conectadas. Los valores que faltan no se inventan.",day:"PRONÓSTICO 7 DÍAS",aria:"Estado actual del mar y del tiempo"};
+ const copy={"seaTemp":"درجة حرارة البحر","seaTempNote":"أحدث قياس","pressure":"الضغط الجوي","pressureNote":"متوسط اليوم","weather":"حالة الطقس الحالية","weatherNote":"الحالة الجوية","airTemp":"درجة حرارة الهواء","noData":"البيانات غير متاحة","wind":"أقصى سرعة للرياح","wave":"ارتفاع الأمواج","waveNote":"الأمواج المتوقعة","moon":"طور القمر","illum":"الإضاءة","illumPrefix":"الإضاءة: ","foot":"بيانات فعلية من المصادر المتصلة، ولا نعرض قيماً غير متوفرة.","day":"توقعات ٧ أيام","title":"البحر بنظرة واحدة","caption":"ملخص حالة البحر لليوم المحدد","kicker":"MAR & PESCA · البحر قبل الانطلاق","aria":"حالة البحر والطقس الحالية"};
  const loc=LOCATIONS[$("location").value]?.name||"";
  $("visualKicker").textContent=copy.kicker;$("visualDeck").setAttribute("aria-label",copy.aria);$("visualTitle").textContent=copy.title;$("visualCaption").textContent=(loc?loc+" · ":"")+copy.caption;$("visualWindLabel").textContent=copy.wind;$("visualWaveLabel").textContent=copy.wave;$("visualWaveNote").textContent=copy.waveNote;$("visualMoonLabel").textContent=copy.moon;$("visualFoot").textContent=copy.foot;$("visualDayBadge").textContent=copy.day;
+ $("visualSeaTempLabel").textContent=copy.seaTemp;$("visualSeaTempNote").textContent=copy.seaTempNote;$("visualPressureLabel").textContent=copy.pressure;$("visualPressureNote").textContent=copy.pressureNote;$("visualWeatherLabel").textContent=copy.weather;$("visualWeatherNote").textContent=copy.weatherNote;
  const no=tr("noData"),wind=$("windMaxValue").textContent,wave=$("waveValue").textContent,moon=$("moonValue").textContent,illum=$("illumValue").textContent;
- $("visualWind").textContent=wind&&wind!=="—"?wind:no;
- $("visualWave").textContent=wave&&wave!=="—"?wave:no;
- $("visualMoon").textContent=moon&&moon!=="—"?moon:no;
- $("visualIllum").textContent=copy.illumPrefix+(illum&&illum!=="—"?illum:no);
+ $("visualWind").textContent=wind&&wind!=="—"?wind:no;$("visualWave").textContent=wave&&wave!=="—"?wave:no;$("visualMoon").textContent=moon&&moon!=="—"?moon:no;$("visualIllum").textContent=copy.illumPrefix+(illum&&illum!=="—"?illum:no);
+ const sst=window.sstPayload?.temperature;$("visualSeaTemp").textContent=sst==null?no:mpUnit(sst,"temp",1);
+ const pressure=$("pressureValue").textContent;$("visualPressure").textContent=pressure&&pressure!=="—"?pressure:no;
+ const current=forecast?.current||{},day=forecast?.days?.find(d=>d.date===selectedDate);
+ const code=current.weather_code??current.weathercode??current.weatherCode??current.icon??current.conditions??day?.code;
+ const weather=weatherConditionLabel(code,current.precipitation??current.precip??day?.rain,current.cloud_cover??current.cloudcover??day?.cloud);
+ $("visualWeather").textContent=weather;
+ const airTemp=current.temperature_2m??current.temp??(day&&(day.tmin!=null||day.tmax!=null)?(num(day.tmin)+num(day.tmax))/2:null);
+ $("visualWeatherNote").textContent=airTemp==null?copy.weatherNote:copy.airTemp+": "+mpUnit(airTemp,"temp",0);
  const phase=String(moon||"").toLowerCase();let icon="🌙";
  if(/new|nueva|nouvelle|محاق/.test(phase))icon="🌑";else if(/full|llena|pleine|بدر/.test(phase))icon="🌕";else if(/first quarter|cuarto creciente|premier quartier|التربيع الأول/.test(phase))icon="🌓";else if(/last quarter|cuarto menguante|dernier quartier|التربيع الأخير/.test(phase))icon="🌗";else if(/wax|creciente|croissant|متزايد/.test(phase))icon="🌔";else if(/wan|menguante|décroissant|متناقص/.test(phase))icon="🌖";
  $("visualMoonIcon").textContent=icon;
@@ -1132,7 +1154,7 @@ $("assistantForm").addEventListener("submit",assistantSubmit);
 /* La traducción se aplica desde applyLanguage() después de actualizar lang. */
 
 $("mapRefresh").addEventListener("click",()=>loadFishingMap());
-$("language").addEventListener("change",e=>{const next=e.target.value;const target=next==="es"?"/":`/${next}/`;location.href=target;});
+$("language").addEventListener("change",e=>{const next=e.target.value;const target=new URL(next==="es"?"/":`/${next}/`,location.origin);const selected=$("location").value;if(selected)target.searchParams.set("location",selected);location.href=target.pathname+target.search;});
 $("location").addEventListener("change",()=>{selectedDate="";load()});
 const requestedLocation=new URLSearchParams(location.search).get("location");
 if(requestedLocation&&Object.prototype.hasOwnProperty.call(LOCATIONS,requestedLocation))$("location").value=requestedLocation;
