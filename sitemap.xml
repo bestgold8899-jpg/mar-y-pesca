@@ -1,51 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://marypesca.com/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/fr/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/en/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/ar/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/" />
   </url>
   <url>
     <loc>https://marypesca.com/guias</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/guias" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/guias/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/guias/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/guias/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/guias" />
   </url>
   <url>
-    <loc>https://marypesca.com/privacidad.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://marypesca.com/fr/guias/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/guias" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/guias/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/guias/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/guias/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/guias" />
   </url>
   <url>
+    <loc>https://marypesca.com/en/guias/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/guias" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/guias/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/guias/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/guias/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/guias" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/ar/guias/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/guias" />
+      <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/guias/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/guias/" />
+      <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/guias/" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/guias" />
+  </url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+    <loc>https://marypesca.com/guias</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://marypesca.com/cookies.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
-  <url>
-    <loc>https://marypesca.com/aviso-legal.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
+<url>
     <loc>https://marypesca.com/terminos.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
-  <url>
-    <loc>https://marypesca.com/disclaimer.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
+<url>
     <loc>https://marypesca.com/sobre-nosotros.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
+
 </urlset>
