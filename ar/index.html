@@ -810,7 +810,8 @@ function renderFishingMapVisibility(){
 function renderAll(){renderDays();renderWeather();renderTides();renderActivity();renderVisualSnapshot();renderBestFishingTime();renderFishingMapVisibility()}
 
 function weatherConditionLabel(code,precip=null,cloud=null){
- const n=num(code),p=num(precip),c=num(cloud),labels={"clear":"صافٍ","mainlyClear":"صافٍ غالباً","partlyCloudy":"غائم جزئياً","overcast":"غائم","fog":"ضباب","drizzle":"رذاذ","rain":"مطر","snow":"ثلوج","showers":"زخات مطر","thunder":"عاصفة رعدية"};
+ const raw=String(code??"").toLowerCase(),n=num(code),p=num(precip),c=num(cloud),labels={"clear":"صافٍ","mainlyClear":"صافٍ غالباً","partlyCloudy":"غائم جزئياً","overcast":"غائم","fog":"ضباب","drizzle":"رذاذ","rain":"مطر","snow":"ثلوج","showers":"زخات مطر","thunder":"عاصفة رعدية"};
+ if(/clear-day|clear-night|sunny/.test(raw))return labels.clear;if(/partly-cloudy/.test(raw))return labels.partlyCloudy;if(/cloudy|overcast/.test(raw))return labels.overcast;if(/fog|mist/.test(raw))return labels.fog;if(/drizzle/.test(raw))return labels.drizzle;if(/rain|shower/.test(raw))return labels.rain;if(/snow|sleet/.test(raw))return labels.snow;if(/thunder/.test(raw))return labels.thunder;
  if(n===0)return labels.clear;if(n===1)return labels.mainlyClear;if(n===2)return labels.partlyCloudy;if(n===3)return labels.overcast;
  if(n===45||n===48)return labels.fog;
  if([51,53,55,56,57].includes(n))return labels.drizzle;
@@ -835,8 +836,9 @@ function renderVisualSnapshot(){
  const code=current.weather_code??current.weathercode??current.weatherCode??current.icon??current.conditions??day?.code;
  const weather=weatherConditionLabel(code,current.precipitation??current.precip??day?.rain,current.cloud_cover??current.cloudcover??day?.cloud);
  $("visualWeather").textContent=weather;
- const airTemp=current.temperature_2m??current.temp??(day&&(day.tmin!=null||day.tmax!=null)?(num(day.tmin)+num(day.tmax))/2:null);
- $("visualWeatherNote").textContent=airTemp==null?copy.weatherNote:copy.airTemp+": "+mpUnit(airTemp,"temp",0);
+ const airTemp=current.temperature_2m??current.temp;
+ const airText=airTemp!=null?mpUnit(airTemp,"temp",0):(day&&(day.tmin!=null||day.tmax!=null)?`${day.tmin==null?"—":mpUnit(day.tmin,"temp",0)} / ${day.tmax==null?"—":mpUnit(day.tmax,"temp",0)}`:null);
+ $("visualWeatherNote").textContent=airText==null?copy.weatherNote:copy.airTemp+": "+airText;
  const phase=String(moon||"").toLowerCase();let icon="🌙";
  if(/new|nueva|nouvelle|محاق/.test(phase))icon="🌑";else if(/full|llena|pleine|بدر/.test(phase))icon="🌕";else if(/first quarter|cuarto creciente|premier quartier|التربيع الأول/.test(phase))icon="🌓";else if(/last quarter|cuarto menguante|dernier quartier|التربيع الأخير/.test(phase))icon="🌗";else if(/wax|creciente|croissant|متزايد/.test(phase))icon="🌔";else if(/wan|menguante|décroissant|متناقص/.test(phase))icon="🌖";
  $("visualMoonIcon").textContent=icon;
