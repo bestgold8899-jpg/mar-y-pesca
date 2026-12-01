@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://marypesca.com/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Previsión de pesca en Marruecos | Mar &amp; Pesca">
-<meta name="twitter:description" content="Previsión de pesca, mareas, viento, oleaje y temperatura del mar para planificar salidas en Marruecos.">
+<meta name="twitter:description" content="Previsión de pesca en Marruecos: consulta mareas, viento, oleaje, temperatura del mar y actividad por horas en la costa. Planifica con Mar &amp; Pesca.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@
       "alternateName": ["Mar y Pesca", "Mar & Pesca Marruecos"],
       "url": "https://marypesca.com/",
       "description": "Mar & Pesca ofrece información meteorológica y marítima para preparar salidas de pesca en Marruecos: mareas, viento, oleaje y fases lunares.",
-      "inLanguage": ["es", "fr", "ar"],
+      "inLanguage": ["es", "fr", "en", "ar"],
       "publisher": {
         "@id": "https://marypesca.com/#organization"
       }
@@ -174,6 +174,11 @@ footer{text-align:center;border-top:1px solid var(--border);padding:16px 8px;col
 @media(prefers-reduced-motion:reduce){.assistant-launch,.assistant-panel{scroll-behavior:auto}}
 
 </style>
+<link rel="alternate" hreflang="es" href="https://marypesca.com/">
+<link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/">
+<link rel="alternate" hreflang="en" href="https://marypesca.com/en/">
+<link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://marypesca.com/">
 </head>
 <body>
 <header>
@@ -1124,9 +1129,10 @@ $("assistantForm").addEventListener("submit",assistantSubmit);
 /* La traducción se aplica desde applyLanguage() después de actualizar lang. */
 
 $("mapRefresh").addEventListener("click",()=>loadFishingMap());
-$("language").addEventListener("change",e=>{lang=e.target.value;try{localStorage.setItem("marpesca-guide-lang",lang)}catch(error){}applyLanguage()});
+$("language").addEventListener("change",e=>{const next=e.target.value;const target=next==="es"?"/":`/${next}/`;location.href=target;});
 $("location").addEventListener("change",()=>{selectedDate="";load()});
-try{const savedLanguage=localStorage.getItem("marpesca-guide-lang");if(["es","fr","en","ar"].includes(savedLanguage))$("language").value=savedLanguage;}catch(e){}
+const pathLocale=location.pathname.match(/^\/(fr|en|ar)(?:\/|$)/)?.[1];
+$("language").value=pathLocale||"es";
 lang=$("language").value;applyLanguage();load();
 // Actualización automática cada 30 minutos, alineada con la caché meteorológica del Worker.
 // Si la pestaña estuvo en segundo plano, actualiza al volver a estar visible.
