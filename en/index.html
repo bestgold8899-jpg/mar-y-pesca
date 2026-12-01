@@ -920,6 +920,10 @@ function applyLanguage(){
  const kickers=document.querySelectorAll(".tool-kicker");if(kickers[0])setTextPreservingChildren(kickers[0],mapText("kickerPlan"));if(kickers[1])setTextPreservingChildren(kickers[1],mapText("kickerMap"));
  const legend=document.querySelectorAll(".map-legend span");[mapText("mapGood"),mapText("mapFair"),mapText("mapBad"),mapText("mapNone")].forEach((value,i)=>{if(legend[i])setTextPreservingChildren(legend[i],value);});
  document.querySelectorAll("[data-es]").forEach(el=>setTextPreservingChildren(el,el.dataset[lang]||el.dataset.es));
+ const guideLink=document.querySelector(".seo-content a");
+ if(guideLink){guideLink.textContent="fishing and surfcasting guides";guideLink.setAttribute("href","/en/guias/");}
+ $("language").setAttribute("aria-label","Language");
+ $("location").setAttribute("aria-label","Location");
  try{renderAll();}catch(renderError){console.error("Mar & Pesca language render error:",renderError);}
  if(typeof assistantApplyLanguage==="function")assistantApplyLanguage();
 }
