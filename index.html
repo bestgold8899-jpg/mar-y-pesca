@@ -804,8 +804,8 @@ function isMoroccoToday(date){
  return Boolean(date)&&date===today;
 }
 function renderFishingMapVisibility(){
- // El mapa inteligente permanece visible en cualquier localidad y fecha seleccionada.
- $("fishingMapCard").hidden=false;
+ // El mapa inteligente solo aparece cuando está seleccionado el día actual en Marruecos.
+ $("fishingMapCard").hidden=!isMoroccoToday(selectedDate);
 }
 function renderAll(){renderDays();renderWeather();renderTides();renderActivity();renderVisualSnapshot();renderBestFishingTime();renderFishingMapVisibility()}
 
