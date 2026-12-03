@@ -789,14 +789,14 @@ function renderFishingMap(points){
  list.querySelectorAll("button[data-location]").forEach(btn=>btn.addEventListener("click",()=>{open(btn.dataset.location);}));
  setTimeout(()=>fishingLeafletMap.invalidateSize(),80);
 }
-let mapLoading=false;
+let mapLoading=false,mapNearViewport=false,mapHasLoaded=false;
 async function loadFishingMap({silent=false}={}){
  if(mapLoading)return;mapLoading=true;$("mapRefresh").disabled=true;
  if(!silent||!fishingLeafletMap)$("mapStatus").textContent=mapText("mapLoading");
  try{
   const entries=Object.entries(LOCATIONS),results={};let done=0;
   for(let i=0;i<entries.length;i+=4){await Promise.all(entries.slice(i,i+4).map(async([id,l])=>{try{const urls=[API_BASE+"/api/forecast?location="+encodeURIComponent(id)+"&lat="+l.lat+"&lng="+l.lng+"&days=2",API_BASE+"/api/oleaje?location="+encodeURIComponent(id)];const pair=await Promise.allSettled(urls.map(getJson));if(pair[0].status!=="fulfilled")throw Error("forecast unavailable");const n=normalizeForecast(pair[0].value),d=n.days[0],waves=pair[1].status==="fulfilled"?normalizeWaves(pair[1].value).records:[],dayWave=waves.filter(w=>{const ms=Date.parse(w.time);return Number.isFinite(ms)&&new Date(ms+(n.utcOffsetSeconds??3600)*1000).toISOString().slice(0,10)===d?.date;}),wave=dayWave.length?Math.max(...dayWave.map(w=>w.height)):null;results[id]={wind:num(d?.wind),gust:num(d?.gustMax??d?.gust),wave,assessment:calculateFishingAssessment({wind:num(d?.wind),gust:num(d?.gustMax??d?.gust),wave,rain:num(d?.rain)})};}catch(e){results[id]=null;}done++;if(!silent||!fishingLeafletMap)$("mapStatus").textContent=done+" / "+entries.length+" "+mapText("mapProgress");}));}
-  renderFishingMap(results);const count=Object.values(results).filter(v=>v&&v.assessment?.score!==null&&v.assessment?.score!==undefined).length;$("mapStatus").textContent=count+" / "+entries.length+" "+mapText("mapComplete");
+  renderFishingMap(results);mapHasLoaded=true;const count=Object.values(results).filter(v=>v&&v.assessment?.score!==null&&v.assessment?.score!==undefined).length;$("mapStatus").textContent=count+" / "+entries.length+" "+mapText("mapComplete");
  }catch(error){console.error("Mar & Pesca map refresh error:",error);$("mapStatus").textContent=mapText("mapPrompt");}
  finally{$("mapRefresh").disabled=false;mapLoading=false;}
 }
@@ -873,8 +873,8 @@ async function load({silent=false}={}){
   else if(locationChanged)window.sstPayload=null;
   if(!selectedDate||!(forecast?.days||[]).some(d=>d.date===selectedDate))selectedDate=forecast?.days?.[0]?.date||new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   try{renderAll();}catch(renderError){console.error("Mar & Pesca display error:",renderError);}
-  // Actualizar el mapa automáticamente al cargar cualquier localidad.
-   loadFishingMap({silent:true});
+  // El mapa solo consulta todas las localidades cuando está cerca de entrar en pantalla.
+   if(mapNearViewport||mapHasLoaded)loadFishingMap({silent:true});
   const success=results.filter(r=>r.status==="fulfilled").length;
   if(success>0)lastSuccessfulLoad=Date.now();
   const locale=lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-GB":"es-ES";
@@ -1159,6 +1159,18 @@ $("assistantClose").addEventListener("click",()=>assistantOpen(false));
 $("assistantForm").addEventListener("submit",assistantSubmit);
 /* La traducción se aplica desde applyLanguage() después de actualizar lang. */
 
+// Carga diferida del mapa: evita 30+ peticiones al abrir la página.
+const fishingMapElement=$("fishingMap");
+if(fishingMapElement&&"IntersectionObserver" in window){
+ const fishingMapObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   mapNearViewport=true;
+   if(!mapHasLoaded)loadFishingMap({silent:true});
+   fishingMapObserver.disconnect();
+  }
+ },{rootMargin:"300px"});
+ fishingMapObserver.observe(fishingMapElement);
+}else{mapNearViewport=true;}
 $("mapRefresh").addEventListener("click",()=>loadFishingMap());
 $("language").addEventListener("change",e=>{const next=e.target.value;const target=new URL(next==="es"?"/":`/${next}/`,location.origin);const selected=$("location").value;if(selected)target.searchParams.set("location",selected);location.href=target.pathname+target.search;});
 $("location").addEventListener("change",()=>{selectedDate="";load()});
