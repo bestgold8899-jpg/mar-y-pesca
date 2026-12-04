@@ -272,6 +272,41 @@ html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait
 <link rel="alternate" hreflang="en" href="https://marypesca.com/en/">
 <link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/">
 <link rel="alternate" hreflang="x-default" href="https://marypesca.com/">
+
+<style id="arabic-rtl-mobile-fix-v2">
+html[lang="ar"]{direction:rtl;max-width:100%;overflow-x:hidden}
+html[lang="ar"] body{direction:rtl;text-align:right;max-width:100%;overflow-x:hidden}
+html[lang="ar"] header{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+html[lang="ar"] header .brand{display:flex;align-items:center;gap:9px;flex:1 1 180px;min-width:0}
+html[lang="ar"] header .brand>div:last-child{min-width:0}
+html[lang="ar"] header .logo{flex:0 0 44px;width:44px;height:44px}
+html[lang="ar"] #language,html[lang="ar"] .lang{flex:0 0 auto;width:auto;min-width:58px;max-width:100%;direction:ltr;text-align:center}
+html[lang="ar"] main,html[lang="ar"] section,html[lang="ar"] .panel,html[lang="ar"] .tide-day-panel{min-width:0;max-width:100%}
+html[lang="ar"] .tide-day-panel{overflow:visible}
+html[lang="ar"] .tide-day-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+html[lang="ar"] #tideDayChart{display:block;width:100%;max-width:100%;height:auto;min-height:0;overflow:visible}
+html[lang="ar"] #tideChart{display:block;width:min(100%,360px);height:auto;margin-inline:auto;overflow:visible}
+html[lang="ar"] .tide-day-legend,html[lang="ar"] .tide-fish-explain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0}
+html[lang="ar"] .tide-day-legend>span,html[lang="ar"] .tide-fish-explain>span{white-space:normal;min-width:0}
+html[lang="ar"] .guide-open{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;white-space:normal;line-height:1.5;text-align:center;direction:rtl}
+html[lang="ar"] .guide-open [dir="ltr"]{unicode-bidi:isolate}
+html[lang="ar"] .days,html[lang="ar"] .metrics,html[lang="ar"] .grid2{min-width:0}
+@media(max-width:620px){
+ html[lang="ar"] body{padding:10px}
+ html[lang="ar"] header{padding:10px 11px;margin-bottom:14px;gap:8px}
+ html[lang="ar"] header .brand{flex:1 1 145px;gap:7px}
+ html[lang="ar"] header .brand h1{font-size:17px;line-height:1.25}
+ html[lang="ar"] header .brand p{font-size:10px;line-height:1.4}
+ html[lang="ar"] header .logo{flex-basis:38px;width:38px;height:38px;font-size:22px}
+ html[lang="ar"] #language,html[lang="ar"] .lang{padding:8px 7px}
+ html[lang="ar"] .tide-day-panel{padding:10px}
+ html[lang="ar"] .tide-day-svg{min-height:0}
+ html[lang="ar"] .tide-day-title{font-size:14px}
+ html[lang="ar"] .tide-day-date{margin-inline-start:auto}
+ html[lang="ar"] .tide-day-legend{gap:7px 10px}
+ html[lang="ar"] .guide-open{width:100%}
+}
+</style>
 </head>
 <body>
 <header>
