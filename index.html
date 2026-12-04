@@ -240,12 +240,12 @@ footer{margin-top:30px;padding:22px 10px}
 
 
 
-/* Localidad y días juntos, conservando el aspecto original de las tarjetas de días. */
-.location-wrap{display:grid!important;grid-template-columns:minmax(150px,220px) minmax(0,1fr)!important;align-items:center!important;gap:12px!important}
-.day-picker{min-width:0}
+/* Localidad encima de los días en móvil y PC, manteniendo el diseño original. */
+.location-wrap{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:10px!important;margin-bottom:20px}
+.location{width:100%;min-width:0}
+.day-picker{min-width:0;width:100%}
 .day-picker h2{margin:0 0 7px!important;font-size:13px!important}
-.day-picker .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:2px 0 7px}
-@media(max-width:760px){.location-wrap{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.day-picker .days{overflow-x:auto}}
+.day-picker .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:2px 0 7px;min-width:0}
 
 
 /* Cabecera a todo el ancho y datos de mareas alineados. */
