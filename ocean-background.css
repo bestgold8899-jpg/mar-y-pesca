@@ -32,3 +32,28 @@ body::before{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Paneles y tablas siempre opacos: el fondo marino queda detrás, nunca bajo los datos. */
+.panel,.metric,.day,.status,.seo-content,.faq,.table-wrap,.table-card,.data-card,.forecast-card{
+  background-color:#10243a!important;
+}
+.table-wrap{
+  background:#10243a!important;
+  border-color:#31506d!important;
+}
+.table-wrap table,table{
+  background-color:#10243a!important;
+}
+.table-wrap th,table th{
+  background:#0b1c30!important;
+}
+.table-wrap td,table td{
+  background:#132940!important;
+}
+.table-wrap tbody tr:nth-child(even) td,table tbody tr:nth-child(even) td{
+  background:#1b3550!important;
+}
+.table-wrap th,.table-wrap td,table th,table td{
+  border-color:#31506d!important;
+}
