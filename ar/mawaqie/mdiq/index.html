@@ -41,6 +41,36 @@ ul{padding-inline-start:24px;color:var(--muted);margin:8px 0 0}li{margin:8px 0}
 .faq{padding:16px 0;border-top:1px solid var(--line)}.faq h3{font-size:16px;margin:0 0 6px}.faq p{margin:0}
 footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;color:var(--muted);font-size:13px}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}main{padding-inline:14px}.panel{padding:16px}}
+
+/* Arabic RTL + mobile layout refinement */
+html[lang="ar"],html[lang="ar"] body{direction:rtl}
+html[lang="ar"] body{overflow-x:hidden}
+html[lang="ar"] header,html[lang="ar"] .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+html[lang="ar"] .brand{min-width:0;max-width:100%;flex:1 1 170px}
+html[lang="ar"] #language,html[lang="ar"] .lang{flex:0 0 auto;max-width:100%;direction:ltr;text-align:center}
+html[lang="ar"] nav{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+html[lang="ar"] main,html[lang="ar"] section,html[lang="ar"] .panel,html[lang="ar"] .hero,html[lang="ar"] .tutorial{min-width:0;max-width:100%}
+html[lang="ar"] img,html[lang="ar"] svg{max-width:100%}
+html[lang="ar"] .tide-day-panel{width:100%;min-width:0;overflow:hidden}
+html[lang="ar"] .tide-day-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;min-width:0}
+html[lang="ar"] .tide-day-svg{display:block;width:100%;max-width:100%;height:auto;min-width:0;overflow:hidden;preserveAspectRatio:xMidYMid meet}
+html[lang="ar"] .tide-day-legend,html[lang="ar"] .tide-fish-explain{display:flex;flex-wrap:wrap;gap:8px 12px;min-width:0}
+html[lang="ar"] .tide-fish-explain span{white-space:normal;max-width:100%}
+html[lang="ar"] .top .back{max-width:100%;white-space:normal}
+html[lang="ar"] .diagram,html[lang="ar"] .worm-grid,html[lang="ar"] .bait-grid{min-width:0}
+html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){
+ html[lang="ar"] body{padding-inline:10px}
+ html[lang="ar"] header{gap:8px;padding-block:10px}
+ html[lang="ar"] .brand{flex:1 1 145px;gap:8px}
+ html[lang="ar"] .brand h1,html[lang="ar"] .brand strong{font-size:17px}
+ html[lang="ar"] .logo{flex:0 0 40px;width:40px;height:40px}
+ html[lang="ar"] .tide-day-panel{padding:9px}
+ html[lang="ar"] .tide-day-svg{min-height:0}
+ html[lang="ar"] .tide-day-date{margin-inline-start:auto}
+ html[lang="ar"] .hero{padding:14px}
+ html[lang="ar"] .top{justify-content:space-between}
+}
 </style>
 </head>
 <body>
