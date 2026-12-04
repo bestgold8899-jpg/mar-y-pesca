@@ -111,6 +111,28 @@ html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait
 <link rel="alternate" hreflang="en" href="https://marypesca.com/en/guias/">
 <link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/guias/">
 <link rel="alternate" hreflang="x-default" href="https://marypesca.com/guias">
+
+<style id="arabic-rtl-mobile-fix-v2">
+html[lang="ar"],html[lang="ar"] body{direction:rtl;max-width:100%;overflow-x:hidden}
+html[lang="ar"] body{text-align:right}
+html[lang="ar"] header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+html[lang="ar"] header .brand{display:flex;align-items:center;gap:9px;flex:1 1 170px;min-width:0}
+html[lang="ar"] #language{flex:0 0 auto;min-width:58px;direction:ltr;text-align:center}
+html[lang="ar"] main,html[lang="ar"] section,html[lang="ar"] .guide-section,html[lang="ar"] .section-head{min-width:0;max-width:100%}
+html[lang="ar"] .back{display:inline-flex;align-items:center;gap:7px;max-width:100%;white-space:normal;line-height:1.5}
+html[lang="ar"] .section-head{display:flex;align-items:flex-start;gap:12px}
+html[lang="ar"] .section-head>div:last-child{min-width:0;flex:1}
+html[lang="ar"] .section-head a{display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal}
+@media(max-width:620px){
+ html[lang="ar"] body{padding:10px}
+ html[lang="ar"] header{gap:8px;padding-block:10px}
+ html[lang="ar"] header .brand{flex-basis:140px}
+ html[lang="ar"] header .brand strong{font-size:17px}
+ html[lang="ar"] .back{padding:8px 9px;font-size:13px}
+ html[lang="ar"] .section-head{gap:9px}
+ html[lang="ar"] .section-icon{flex:0 0 36px}
+}
+</style>
 </head>
 <body>
 <header><a class="brand" href="/ar/"><span class="logo">🐟</span><span><strong>Mar &amp; Pesca</strong><small data-es="El mar, antes de salir" data-en="The sea, before you go" data-fr="La mer, avant de partir" data-ar="البحر، قبل الانطلاق">El mar, antes de salir</small></span></a><select id="language" aria-label="Language"><option value="es">ES</option><option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option></select></header>
