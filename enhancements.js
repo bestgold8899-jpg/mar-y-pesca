@@ -4,7 +4,17 @@ const $=id=>document.getElementById(id);
 const style=`
 #mpMenuButton{position:fixed;z-index:1200;top:14px;left:10px;width:44px;height:44px;border:1px solid #28516d;border-radius:12px;background:#08283d;color:#eaf8ff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px #00152266}
 body{padding-top:0}
-header .brand{margin-left:54px}
+header{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .brand{margin-left:54px;min-width:0;flex:1 1 auto}
+header .lang{position:relative;z-index:1201;flex:0 0 auto;max-width:100%}
+html[lang="ar"] #mpMenuButton{left:auto;right:10px}
+html[lang="ar"] header{padding-right:60px;padding-left:10px}
+html[lang="ar"] header .brand{margin-left:0;margin-right:0}
+html[lang="ar"] header .lang{margin-left:auto}
+html[lang="ar"] #mpDrawer{left:auto;right:0;transform:translateX(110%)}
+html[lang="ar"] #mpDrawer.open{transform:translateX(0)}
+html[lang="ar"] #mpShade{inset:0}
+
 #mpDrawer{position:fixed;z-index:1199;inset:0 auto 0 0;width:min(310px,86vw);padding:76px 18px 24px;background:#071f32;color:#eaf8ff;box-shadow:12px 0 40px #00152288;transform:translateX(-110%);transition:transform .22s ease;overflow:auto}
 #mpDrawer.open{transform:translateX(0)}
 #mpDrawer a{display:block;padding:13px 12px;margin:5px 0;border-radius:10px;color:#eaf8ff;text-decoration:none;background:#10344b;border:1px solid #1d4a64}
