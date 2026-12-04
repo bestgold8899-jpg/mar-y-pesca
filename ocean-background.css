@@ -1,0 +1,34 @@
+/* Mar & Pesca — fondo marino ligero.
+   Foto aérea: Jeremy Bishop / Unsplash. Licencia Unsplash: https://unsplash.com/license */
+:root{color-scheme:dark}
+html{background:#06182b!important}
+body{background:transparent!important;position:relative;isolation:isolate}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-color:#06182b;
+  background-image:
+    linear-gradient(180deg,rgba(3,16,31,.76) 0%,rgba(3,18,34,.82) 48%,rgba(3,15,29,.90) 100%),
+    url("https://images.unsplash.com/flagged/photo-1557899775-9038a0c86242?auto=format&fit=crop&fm=webp&q=72&w=1600");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+/* Evita filtros y animaciones continuas que pueden causar tirones al desplazarse. */
+.visual-tile{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hero-wave,.hero-live i,.visual-wave:before,.visual-wave:after{animation:none!important}
+@media(max-width:700px){
+  body::before{
+    background-image:
+      linear-gradient(180deg,rgba(3,16,31,.80) 0%,rgba(3,18,34,.85) 52%,rgba(3,15,29,.92) 100%),
+      url("https://images.unsplash.com/flagged/photo-1557899775-9038a0c86242?auto=format&fit=crop&fm=webp&q=68&w=960");
+    background-position:center;
+  }
+  .visual-tile{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
