@@ -178,6 +178,29 @@ footer{text-align:center;border-top:1px solid var(--border);padding:16px 8px;col
 @media(max-width:480px){.assistant-launch{right:12px;bottom:12px;padding:12px 14px}.assistant-panel{right:8px;bottom:68px;width:calc(100vw - 16px);height:min(590px,calc(100dvh - 86px));border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.assistant-launch,.assistant-panel{scroll-behavior:auto}}
 
+
+/* Organización visual y adaptación a pantallas amplias */
+body{width:min(100% - 40px,1320px);max-width:1320px;padding:20px;margin-inline:auto}
+header{padding:14px 0 20px;margin-bottom:18px}
+.top-intro{padding:13px 17px;margin-bottom:18px}
+.location-wrap{margin-bottom:20px}
+h2{font-size:18px;margin:28px 0 13px;padding-inline-start:12px;border-inline-start:3px solid var(--accent);line-height:1.35}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;overflow:visible}
+.day{min-width:0;padding:12px 8px}
+.metrics{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.metric{padding:13px;min-height:76px}
+.panel,.tide-day-panel,.tool-card,.seo-content,.faq{box-shadow:0 8px 24px #02081735}
+.grid2{gap:16px}
+.visual-deck{background-image:linear-gradient(90deg,#06182eea 0%,#0b3150b8 52%,#07506a80 100%),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=85");background-position:center;background-size:cover}
+.visual-deck:before{background:linear-gradient(180deg,#06182e35 0%,#06182e12 45%,#06182e55 100%)}
+.hero-wave-scene{opacity:.48}
+.tide-fish-explain{margin-top:10px;padding:9px 11px;border:1px solid #38bdf82b;border-radius:9px;background:#071b31a8;color:#c9e5f5;font-size:11px;line-height:1.55}
+.tide-day-foot{margin-top:7px}
+@media(max-width:980px){body{width:calc(100% - 32px);padding:16px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.days{display:flex;overflow-x:auto;gap:8px;padding-bottom:10px}.day{min-width:100px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){body{width:100%;padding:10px}.visual-deck{background-position:center;background-size:cover}.grid2{grid-template-columns:1fr}h2{font-size:16px;margin:23px 0 11px}.panel{padding:12px}.tide-fish-explain{font-size:10px}}
+[dir=rtl] h2{border-inline-start:0;border-inline-end:3px solid var(--accent);padding-inline-start:0;padding-inline-end:12px}
+
 </style>
 <link rel="alternate" hreflang="es" href="https://marypesca.com/">
 <link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/">
@@ -264,6 +287,7 @@ footer{text-align:center;border-top:1px solid var(--border);padding:16px 8px;col
  <div class="tide-day-head"><div><div class="tide-day-title" id="tideDayTitle">Evolución de la marea · 24 horas</div><div class="tide-day-sub" id="tideDaySub">Altura del agua y horas de pleamar y bajamar</div></div><div class="tide-day-date" id="tideDayDate">—</div></div>
  <svg id="tideDayChart" class="tide-day-svg" viewBox="0 0 760 330" role="img" aria-label="Gráfico diario de altura de la marea"><text x="380" y="160" text-anchor="middle" fill="#a0aec0">Datos no disponibles</text></svg>
  <div class="tide-day-legend"><span><i class="tide-legend-dot" style="background:#38bdf8"></i><span id="tideHighLegend">Pleamar</span></span><span><i class="tide-legend-dot" style="background:#fb7185"></i><span id="tideLowLegend">Bajamar</span></span></div>
+ <div class="tide-fish-explain" data-es="Índice de actividad pesquera: la cantidad de peces representa el nivel estimado de actividad según las condiciones del mar y del tiempo. Cuantos más peces aparecen, más favorables son las condiciones previstas." data-fr="Indice d’activité de pêche : le nombre de poissons représente le niveau estimé d’activité selon les conditions de la mer et de la météo. Plus il y a de poissons, plus les conditions prévues sont favorables." data-en="Fishing activity index: the number of fish represents the estimated activity level based on sea and weather conditions. The more fish shown, the more favorable the forecast conditions." data-ar="مؤشر نشاط الصيد: يشير عدد الأسماك إلى مستوى النشاط المتوقع وفقًا لحالة البحر والطقس. كلما زاد عدد الأسماك، كانت الظروف المتوقعة أكثر ملاءمة.">Índice de actividad pesquera: la cantidad de peces representa el nivel estimado de actividad según las condiciones del mar y del tiempo. Cuantos más peces aparecen, más favorables son las condiciones previstas.</div>
  <div class="tide-day-foot" id="tideDayFoot">La curva se interpola entre los extremos reales facilitados por la estación; no representa mediciones horarias.</div>
 </section>
 <div class="grid2">
