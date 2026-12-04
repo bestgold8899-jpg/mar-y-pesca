@@ -46,7 +46,34 @@ html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait
  html[lang="ar"] .hero{padding:14px}
  html[lang="ar"] .top{justify-content:space-between}
 }
-</style></head>
+</style>
+<style id="arabic-rtl-mobile-fix-v2">
+html[lang="ar"],html[lang="ar"] body{direction:rtl;max-width:100%;overflow-x:hidden}
+html[lang="ar"] body{text-align:right}
+html[lang="ar"] main{width:100%;max-width:900px;min-width:0;margin-inline:auto}
+html[lang="ar"] .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-bottom:18px}
+html[lang="ar"] .top .brand{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[lang="ar"] .top .back{display:inline-flex;align-items:center;gap:7px;max-width:100%;white-space:normal;line-height:1.5}
+html[lang="ar"] .hero,html[lang="ar"] .panel{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[lang="ar"] .diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+html[lang="ar"] .diagram figure{min-width:0;max-width:100%;margin:0;overflow:hidden}
+html[lang="ar"] .diagram svg,html[lang="ar"] img{display:block;max-width:100%;height:auto}
+html[lang="ar"] .cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;white-space:normal;text-align:center}
+@media(max-width:620px){
+ html[lang="ar"] body{padding:11px}
+ html[lang="ar"] .top{gap:8px;margin-bottom:14px}
+ html[lang="ar"] .top .brand{flex:1 1 130px}
+ html[lang="ar"] .top .back{flex:0 1 auto;font-size:13px}
+ html[lang="ar"] .hero,html[lang="ar"] .panel{padding:15px;border-radius:14px}
+ html[lang="ar"] h1{font-size:clamp(24px,7vw,34px);line-height:1.25;overflow-wrap:anywhere}
+ html[lang="ar"] h2{font-size:19px;line-height:1.4}
+ html[lang="ar"] .diagram{grid-template-columns:1fr;gap:10px}
+ html[lang="ar"] .diagram figure{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px}
+ html[lang="ar"] .diagram svg{width:110px}
+ html[lang="ar"] .cta{width:100%;margin:6px 0}
+}
+</style>
+</head>
 <body><main>
 <div class="top"><a class="brand" href="/ar/"><span>🐟</span> Mar &amp; Pesca</a><a class="back" href="/ar/guias/">← العودة إلى أدلة الصيد</a></div>
 <header class="hero"><div class="eyebrow">دليل عملي · الصيد بالشاطئ في المغرب</div><h1>طريقة تركيب التيتا والكاتالانا والديدان للصيد بالشاطئ</h1><p>تُستخدم دودة التيتا كطُعم لاستهداف الدنيس وأسماك ساحلية أخرى. يجب أن يبقى الطُعم سليماً وثابتاً وبمظهر طبيعي. لا توجد طريقة واحدة تناسب كل الحالات؛ اختر السنارة وطول الطُعم حسب حجم الدودة وظروف مكان الصيد.</p></header>
