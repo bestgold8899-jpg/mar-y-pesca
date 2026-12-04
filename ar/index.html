@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4144735837320381"
      crossorigin="anonymous"></script>
@@ -236,6 +236,36 @@ footer{margin-top:30px;padding:22px 10px}
 @media(max-width:760px){.days{display:flex;overflow-x:auto;gap:8px;padding-bottom:9px}.day{min-width:100px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-deck{min-height:350px}.grid2{grid-template-columns:1fr}.tide-day-panel{padding:12px}.tide-day-svg{min-height:210px}}
 @media(max-width:540px){body{padding:10px}header{padding:12px;border-radius:12px}.top-intro{padding:11px 13px}.visual-deck{margin:13px 0 21px;border-radius:15px}.visual-grid{gap:7px}.visual-tile{padding:10px 8px}h2{font-size:16px;margin:24px 0 11px}.panel{padding:12px}.tide-fish-explain{justify-content:flex-start;gap:7px 12px;padding:9px;font-size:10px}.tide-fish-explain span{white-space:normal}.metric{min-height:72px;padding:10px}.tool-card{padding:13px}}
 
+
+/* Arabic RTL + mobile layout refinement */
+html[lang="ar"],html[lang="ar"] body{direction:rtl}
+html[lang="ar"] body{overflow-x:hidden}
+html[lang="ar"] header,html[lang="ar"] .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+html[lang="ar"] .brand{min-width:0;max-width:100%;flex:1 1 170px}
+html[lang="ar"] #language,html[lang="ar"] .lang{flex:0 0 auto;max-width:100%;direction:ltr;text-align:center}
+html[lang="ar"] nav{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+html[lang="ar"] main,html[lang="ar"] section,html[lang="ar"] .panel,html[lang="ar"] .hero,html[lang="ar"] .tutorial{min-width:0;max-width:100%}
+html[lang="ar"] img,html[lang="ar"] svg{max-width:100%}
+html[lang="ar"] .tide-day-panel{width:100%;min-width:0;overflow:hidden}
+html[lang="ar"] .tide-day-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;min-width:0}
+html[lang="ar"] .tide-day-svg{display:block;width:100%;max-width:100%;height:auto;min-width:0;overflow:hidden;preserveAspectRatio:xMidYMid meet}
+html[lang="ar"] .tide-day-legend,html[lang="ar"] .tide-fish-explain{display:flex;flex-wrap:wrap;gap:8px 12px;min-width:0}
+html[lang="ar"] .tide-fish-explain span{white-space:normal;max-width:100%}
+html[lang="ar"] .top .back{max-width:100%;white-space:normal}
+html[lang="ar"] .diagram,html[lang="ar"] .worm-grid,html[lang="ar"] .bait-grid{min-width:0}
+html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){
+ html[lang="ar"] body{padding-inline:10px}
+ html[lang="ar"] header{gap:8px;padding-block:10px}
+ html[lang="ar"] .brand{flex:1 1 145px;gap:8px}
+ html[lang="ar"] .brand h1,html[lang="ar"] .brand strong{font-size:17px}
+ html[lang="ar"] .logo{flex:0 0 40px;width:40px;height:40px}
+ html[lang="ar"] .tide-day-panel{padding:9px}
+ html[lang="ar"] .tide-day-svg{min-height:0}
+ html[lang="ar"] .tide-day-date{margin-inline-start:auto}
+ html[lang="ar"] .hero{padding:14px}
+ html[lang="ar"] .top{justify-content:space-between}
+}
 </style>
 <link rel="alternate" hreflang="es" href="https://marypesca.com/">
 <link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/">
