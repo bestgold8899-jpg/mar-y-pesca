@@ -747,15 +747,18 @@ function renderDailyTideChart(extremes){
  });
  const fishLaneY=324;
  fishMarks+='<rect x="'+L+'" y="291" width="'+W+'" height="82" rx="12" fill="#06182e" fill-opacity=".62" stroke="#7dd3fc" stroke-opacity=".16"/>';
- intervals.forEach(segment=>{
-  const finish=Math.min(end,segment.lastMs+3600000),mid=(segment.startMs+finish)/2,xx=X(mid);
+ const slotWidth=W/Math.max(intervals.length,1);
+ intervals.forEach((segment,index)=>{
+  const finish=Math.min(end,segment.lastMs+3600000);
   const from=new Date(segment.startMs).toLocaleTimeString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit",hour12:false});
   const to=new Date(finish).toLocaleTimeString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit",hour12:false});
   const range=from+"–"+to;
   const activity=segment.count===3?(lang==="en"?"High":lang==="fr"?"Élevée":lang==="ar"?"مرتفع":"alta"):segment.count===2?(lang==="en"?"Moderate":lang==="fr"?"Modérée":lang==="ar"?"متوسط":"moderada"):(lang==="en"?"Low":lang==="fr"?"Faible":lang==="ar"?"منخفض":"baja");
   const fish="🐟".repeat(segment.count);
   const tip=range+" · "+activity+" activity · "+Math.round((segment.firstScore+segment.lastScore)/2)+"/100";
-  fishMarks+='<g><title>'+tip+'</title><text x="'+xx+'" y="'+(fishLaneY-2)+'" text-anchor="middle" font-size="17">'+fish+'</text><text x="'+xx+'" y="'+(fishLaneY+23)+'" text-anchor="middle" fill="#c7d9e9" font-size="10">'+range+'</text></g>';
+  const cx=L+slotWidth*(index+.5),cardX=L+slotWidth*index+3,cardW=Math.max(1,slotWidth-6);
+  const timeFont=Math.max(8,Math.min(11,slotWidth*.105));
+  fishMarks+='<g><title>'+tip+'</title><rect x="'+cardX.toFixed(1)+'" y="298" width="'+cardW.toFixed(1)+'" height="66" rx="9" fill="#102944" stroke="#7dd3fc" stroke-opacity=".13"/><text x="'+cx.toFixed(1)+'" y="'+(fishLaneY-1)+'" text-anchor="middle" font-size="17">'+fish+'</text><text x="'+cx.toFixed(1)+'" y="'+(fishLaneY+25)+'" text-anchor="middle" fill="#d5e4f1" font-size="'+timeFont.toFixed(1)+'" font-weight="600">'+range+'</text></g>';
  });
  const now=new Date(),today=date===now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");let nowMark="";
  if(today&&Date.now()>=start&&Date.now()<=end){const xx=X(Date.now());nowMark='<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+B+'" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4"/><path d="M '+(xx-5)+' '+(T-8)+' L '+(xx+5)+' '+(T-8)+' L '+xx+' '+T+' Z" fill="#facc15"/>';}
