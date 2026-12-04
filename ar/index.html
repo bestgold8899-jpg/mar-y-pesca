@@ -266,6 +266,20 @@ html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait
  html[lang="ar"] .hero{padding:14px}
  html[lang="ar"] .top{justify-content:space-between}
 }
+
+/* Ajustes de estructura: cabecera completa, selectores juntos y resumen compacto. */
+header{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;padding-inline:clamp(16px,3vw,42px)!important;border-inline:0!important;border-radius:0!important}
+.location-wrap{display:grid!important;grid-template-columns:minmax(170px,.85fr) minmax(0,2.15fr)!important;align-items:end!important;gap:12px!important}
+.day-picker{min-width:0}
+.day-picker-label{font-size:12px;font-weight:800;color:#9edcf7;margin:0 0 7px}
+.day-picker .days{display:flex!important;gap:7px!important;overflow-x:auto!important;overscroll-behavior-x:contain;scrollbar-width:thin;padding:0 0 5px!important}
+.day-picker .day{flex:1 0 72px;min-width:72px;padding:9px 6px!important}
+.top-intro{margin:12px 0 18px!important;padding:9px 13px!important;border-radius:10px!important}
+.top-intro p{font-size:11px!important;line-height:1.45!important}
+#nextHigh,#nextLow{min-width:0}
+.tide-event-value{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1.05vw,14px);font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.location-wrap{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}.day-picker .days{margin:0!important}.day-picker .day{flex:0 0 84px;min-width:84px}.tide-event-value{font-size:clamp(10px,2.7vw,13px)}}
+
 </style>
 <link rel="alternate" hreflang="es" href="https://marypesca.com/">
 <link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/">
@@ -304,11 +318,12 @@ html[lang="ar"] #tideCurrentPanel .chart{box-sizing:border-box}
  <div class="brand"><div class="logo" aria-hidden="true">🐟</div><div><h1>Mar &amp; Pesca</h1><p id="tagline">El mar, antes de salir</p></div></div>
  <select class="lang" id="language" aria-label="Language"><option value="es">ES</option><option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option></select>
 </header>
-<section class="top-intro" aria-label="Descripción de Mar &amp; Pesca"><p data-es="Previsión de pesca en Marruecos: consulta el viento, el oleaje, las mareas, la temperatura del mar y la actividad por horas para planificar tu jornada de pesca." data-en="Fishing forecast in Morocco: check wind, waves, tides, sea temperature and hourly fishing activity to plan your fishing trip." data-fr="Prévisions de pêche au Maroc : consultez le vent, la houle, les marées, la température de la mer et l’activité de pêche par heure pour préparer votre sortie." data-ar="توقعات الصيد في المغرب: تابع الرياح والأمواج والمد والجزر ودرجة حرارة البحر ونشاط الصيد حسب الساعة للتخطيط لرحلة الصيد.">Previsión de pesca en Marruecos: consulta el viento, el oleaje, las mareas, la temperatura del mar y la actividad por horas para planificar tu jornada de pesca.</p></section>
+
 <div class="location-wrap">
  <select class="location" id="location" aria-label="Localidad">
   <option value="mdiq">M'diq</option><option value="martil">Martil</option><option value="fnideq">Fnideq / Castillejos</option><option value="tanger">Tánger</option><option value="asilah">Asilah</option><option value="larache">Larache</option><option value="al-hoceima">Al Hoceima</option><option value="nador">Nador</option><option value="casablanca">Casablanca</option><option value="mehdia">Mehdia</option><option value="el-jadida">El Jadida</option><option value="safi">Safi</option><option value="essaouira">Essaouira</option><option value="agadir">Agadir</option><option value="sidi-ifni">Sidi Ifni</option><option value="tan-tan-plage">Tan-Tan Plage (El Ouatia)</option><option value="tarfaya">Tarfaya</option><option value="laayoune-plage">Laayoune Plage (Foum El Oued)</option><option value="dakhla">Dakhla</option>
  </select>
+<div class="day-picker"><div class="day-picker-label" id="forecastTitle">توقعات 7 أيام</div><div class="days" id="days"><div class="empty">Cargando pronóstico…</div></div></div>
 </div>
 <section class="visual-deck" id="visualDeck" aria-label="Panel principal del estado del mar" data-nosnippet>
  <div class="hero-sky" aria-hidden="true"><span class="hero-orb"></span><span class="hero-stars"></span></div>
@@ -330,6 +345,7 @@ html[lang="ar"] #tideCurrentPanel .chart{box-sizing:border-box}
  <article class="tool-card" id="bestFishingCard"><div class="tool-kicker">MAR &amp; PESCA · PLANIFICA TU SALIDA</div><div class="tool-title" id="bestTitle">¿Cuándo es mejor pescar?</div><p class="tool-sub" id="bestSub">Franjas orientativas según las condiciones disponibles.</p><div class="best-slots" id="bestSlots"><div class="best-slot"><b>—</b><strong>Esperando datos</strong></div></div><div class="tool-note" id="bestNote">Estimación orientativa desde costa. No garantiza capturas ni sustituye las indicaciones de seguridad.</div></article>
  <article class="tool-card" id="fishingMapCard"><div class="tool-kicker">MARRUECOS · COSTA ATLÁNTICA Y MEDITERRÁNEA</div><div class="tool-title" id="mapTitle">Mapa inteligente de condiciones</div><p class="tool-sub" id="mapSub">Compara viento y oleaje previstos; abre una localidad para consultar su previsión completa.</p><div class="map-wrap"><div id="fishingMap" role="application" aria-label="Mapa interactivo de localidades costeras de Marruecos"></div></div><div id="mapLocalityList" class="map-locality-list"></div><div class="map-legend"><span><i style="background:#34d399"></i>Buenas condiciones</span><span><i style="background:#fbbf24"></i>Intermedias</span><span><i style="background:#fb7185"></i>Adversas</span><span><i style="background:#94a3b8"></i>Sin datos</span></div><div class="map-status" id="mapStatus">Pulsa «Actualizar mapa» para comparar localidades.</div><button class="tool-action" id="mapRefresh" type="button">Actualizar mapa de condiciones</button></article>
 </section>
+<section class="top-intro" aria-label="Descripción de Mar &amp; Pesca"><p data-es="Previsión de pesca en Marruecos: consulta el viento, el oleaje, las mareas, la temperatura del mar y la actividad por horas para planificar tu jornada de pesca." data-en="Fishing forecast in Morocco: check wind, waves, tides, sea temperature and hourly fishing activity to plan your fishing trip." data-fr="Prévisions de pêche au Maroc : consultez le vent, la houle, les marées, la température de la mer et l’activité de pêche par heure pour préparer votre sortie." data-ar="توقعات الصيد في المغرب: تابع الرياح والأمواج والمد والجزر ودرجة حرارة البحر ونشاط الصيد حسب الساعة للتخطيط لرحلة الصيد.">Previsión de pesca en Marruecos: consulta el viento, el oleaje, las mareas, la temperatura del mar y la actividad por horas para planificar tu jornada de pesca.</p></section>
 <section class="seo-content" aria-labelledby="seoTitle">
  <h2 id="seoTitle">Previsión de pesca en Marruecos: consulta el estado del mar antes de salir</h2>
  <p id="seoIntro">Mar &amp; Pesca reúne información meteorológica y marítima para ayudarte a preparar tus jornadas de pesca en la costa de Marruecos. Selecciona una localidad y consulta el viento, las rachas, el oleaje, las mareas, la lluvia y las fases lunares.</p>
@@ -343,9 +359,6 @@ html[lang="ar"] #tideCurrentPanel .chart{box-sizing:border-box}
 
 
 
-
-<h2 id="forecastTitle">Pronóstico marítimo y meteorológico — 7 días</h2>
-<div class="days" id="days"><div class="empty">Cargando pronóstico…</div></div>
 
 <h2 id="conditionsTitle">Condiciones del día seleccionado</h2>
 <div class="metrics">
@@ -729,12 +742,7 @@ function renderTides(){
  const isHigh=e=>/high|plea|high water/i.test(String(e.type||""));
  const isLow=e=>/low|baja|low water/i.test(String(e.type||""));
  const high=future.find(isHigh),low=future.find(isLow);
- const tideText=e=>{
-  if(!e) return "—";
-  const date=e.localDate||dateOnly(e.localTime||e.time);
-  return `${date?date+" · ":""}${timeOnly(e.localTime||e.time)} · ${e.height??"—"} m`;
- };
- $("nextHigh").textContent=tideText(high);$("nextLow").textContent=tideText(low);
+ const setTideEvent=(id,e)=>{const el=$(id);el.replaceChildren();if(!e){el.textContent="—";return;}const date=e.localDate||dateOnly(e.localTime||e.time);const value=document.createElement("span");value.className="tide-event-value";value.textContent=`${date?date+" · ":""}${timeOnly(e.localTime||e.time)} · ${e.height??"—"} m`;el.appendChild(value);};setTideEvent("nextHigh",high);setTideEvent("nextLow",low);
  $("moonValue").textContent=moonPhaseLabel(conditions?.moonPhase);
  $("illumValue").textContent=conditions?.moonIllumination==null?tr("noData"):`${fmt(conditions.moonIllumination)}%`;
  const today=new Date();const todayKey=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");const showCurrentTide=selectedDate===todayKey;$("tideCurrentPanel").hidden=!showCurrentTide;if(showCurrentTide)renderTideChart(extremes);else $("tideStateNote").textContent="";renderDailyTideChart(extremes);renderMonthRows(extremes,daily);renderMoon(daily);
