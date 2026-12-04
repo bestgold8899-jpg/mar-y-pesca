@@ -200,6 +200,42 @@ h2{font-size:18px;margin:28px 0 13px;padding-inline-start:12px;border-inline-sta
 @media(max-width:620px){body{width:100%;padding:10px}.visual-deck{background-position:center;background-size:cover}.grid2{grid-template-columns:1fr}h2{font-size:16px;margin:23px 0 11px}.panel{padding:12px}.tide-fish-explain{font-size:10px}}
 [dir=rtl] h2{border-inline-start:0;border-inline-end:3px solid var(--accent);padding-inline-start:0;padding-inline-end:12px}
 
+
+/* Rediseño de estructura: más aire, jerarquía y ancho útil */
+body{width:100%;max-width:1440px;margin-inline:auto;padding:clamp(12px,2.1vw,30px);background:radial-gradient(ellipse at 8% 0%,#123454 0,transparent 34%),radial-gradient(ellipse at 95% 22%,#0c3a50 0,transparent 28%),var(--bg)}
+header{padding:15px 18px;margin:0 0 18px;border:1px solid #315477;border-radius:15px;background:linear-gradient(115deg,#132b48,#101d35);box-shadow:0 8px 26px #02081755}
+.top-intro{padding:14px 18px;margin-bottom:16px;border-radius:12px}
+.location-wrap{margin:0 0 20px}
+.location{min-height:48px;font-size:15px}
+.visual-deck{width:100%;min-height:365px;margin:18px 0 26px;border-radius:20px}
+.visual-grid{gap:13px}
+.visual-tile{padding:15px}
+h2{display:flex;align-items:center;gap:10px;margin:30px 0 14px;padding:0 0 9px;border-bottom:1px solid #315477;font-size:19px;letter-spacing:-.01em}
+h2:before{content:"";width:5px;height:22px;flex:0 0 5px;border-radius:5px;background:linear-gradient(#38bdf8,#0e7490)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;overflow:visible;padding:0 0 4px}
+.day{min-width:0;padding:13px 8px;border-radius:12px;transition:transform .18s,border-color .18s}
+.day:hover{transform:translateY(-2px);border-color:#38bdf8}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{padding:14px;border:1px solid #ffffff0b;min-height:82px}
+.metric b{font-size:clamp(16px,1.8vw,21px)}
+.panel{padding:17px;border-radius:14px;margin-bottom:16px}
+.grid2{gap:16px;align-items:stretch}
+.tide-day-panel{padding:19px;margin:18px 0 20px;border-radius:17px}
+.tide-day-svg{min-height:250px}
+.tide-fish-explain{display:flex;align-items:center;justify-content:center;gap:9px 22px;flex-wrap:wrap;margin-top:12px;padding:11px 13px;border:1px solid #38bdf82b;border-radius:10px;background:#071b31;color:#d9efff;font-size:12px;font-weight:700;line-height:1.5}
+.tide-fish-explain span{white-space:nowrap}
+.tide-day-foot{margin-top:9px}
+.table-wrap{margin:12px 0 20px;border-radius:12px}
+table{font-size:13px}
+th,td{padding:12px 9px}
+.fishing-tools{margin:20px 0;gap:16px}
+.tool-card{padding:19px;border-radius:16px}
+.seo-content,.faq{padding:19px;border-radius:14px}
+footer{margin-top:30px;padding:22px 10px}
+@media(max-width:1050px){body{max-width:100%;padding:16px}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.days{display:flex;overflow-x:auto;gap:8px;padding-bottom:9px}.day{min-width:100px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-deck{min-height:350px}.grid2{grid-template-columns:1fr}.tide-day-panel{padding:12px}.tide-day-svg{min-height:210px}}
+@media(max-width:540px){body{padding:10px}header{padding:12px;border-radius:12px}.top-intro{padding:11px 13px}.visual-deck{margin:13px 0 21px;border-radius:15px}.visual-grid{gap:7px}.visual-tile{padding:10px 8px}h2{font-size:16px;margin:24px 0 11px}.panel{padding:12px}.tide-fish-explain{justify-content:flex-start;gap:7px 12px;padding:9px;font-size:10px}.tide-fish-explain span{white-space:normal}.metric{min-height:72px;padding:10px}.tool-card{padding:13px}}
+
 </style>
 <link rel="alternate" hreflang="es" href="https://marypesca.com/">
 <link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/">
@@ -284,9 +320,13 @@ h2{font-size:18px;margin:28px 0 13px;padding-inline-start:12px;border-inline-sta
 </div>
 <section class="tide-day-panel" aria-labelledby="tideDayTitle">
  <div class="tide-day-head"><div><div class="tide-day-title" id="tideDayTitle">Evolución de la marea · 24 horas</div><div class="tide-day-sub" id="tideDaySub">Altura del agua y horas de pleamar y bajamar</div></div><div class="tide-day-date" id="tideDayDate">—</div></div>
- <svg id="tideDayChart" class="tide-day-svg" viewBox="0 0 760 330" role="img" aria-label="Gráfico diario de altura de la marea"><text x="380" y="160" text-anchor="middle" fill="#a0aec0">Datos no disponibles</text></svg>
+ <svg id="tideDayChart" class="tide-day-svg" viewBox="0 0 760 390" role="img" aria-label="Gráfico diario de altura de la marea"><text x="380" y="160" text-anchor="middle" fill="#a0aec0">Datos no disponibles</text></svg>
  <div class="tide-day-legend"><span><i class="tide-legend-dot" style="background:#38bdf8"></i><span id="tideHighLegend">Pleamar</span></span><span><i class="tide-legend-dot" style="background:#fb7185"></i><span id="tideLowLegend">Bajamar</span></span></div>
- <div class="tide-fish-explain" data-es="Índice de actividad pesquera: la cantidad de peces representa el nivel estimado de actividad según las condiciones del mar y del tiempo. Cuantos más peces aparecen, más favorables son las condiciones previstas." data-fr="Indice d’activité de pêche : le nombre de poissons représente le niveau estimé d’activité selon les conditions de la mer et de la météo. Plus il y a de poissons, plus les conditions prévues sont favorables." data-en="Fishing activity index: the number of fish represents the estimated activity level based on sea and weather conditions. The more fish shown, the more favorable the forecast conditions." data-ar="مؤشر نشاط الصيد: يشير عدد الأسماك إلى مستوى النشاط المتوقع وفقًا لحالة البحر والطقس. كلما زاد عدد الأسماك، كانت الظروف المتوقعة أكثر ملاءمة.">Indice d’activité de pêche : le nombre de poissons représente le niveau estimé d’activité selon les conditions de la mer et de la météo. Plus il y a de poissons, plus les conditions prévues sont favorables.</div>
+ <div class="tide-fish-explain" aria-label="Leyenda de actividad">
+ <span data-es="🐟 1 pez — Actividad baja" data-fr="🐟 1 poisson — Activité faible" data-en="🐟 1 fish — Low activity" data-ar="🐟 سمكة واحدة — نشاط منخفض">🐟 1 pez — Actividad baja</span>
+ <span data-es="🐟🐟 2 peces — Actividad moderada" data-fr="🐟🐟 2 poissons — Activité modérée" data-en="🐟🐟 2 fish — Moderate activity" data-ar="🐟🐟 سمكتان — نشاط متوسط">🐟🐟 2 peces — Actividad moderada</span>
+ <span data-es="🐟🐟🐟 3 peces — Actividad alta" data-fr="🐟🐟🐟 3 poissons — Activité élevée" data-en="🐟🐟🐟 3 fish — High activity" data-ar="🐟🐟🐟 ثلاث أسماك — نشاط مرتفع">🐟🐟🐟 3 peces — Actividad alta</span>
+</div>
  <div class="tide-day-foot" id="tideDayFoot">La curva se interpola entre los extremos reales facilitados por la estación; no representa mediciones horarias.</div>
 </section>
 <div class="grid2">
@@ -679,7 +719,7 @@ function renderDailyTideChart(extremes){
  if(pts.length<3||!pts.some(v=>v.type==="high")||!pts.some(v=>v.type==="low")){fail();return}
  for(let i=1;i<pts.length;i++)if(pts[i].type===pts[i-1].type){fail();return}
  const min=Math.min(...pts.map(v=>v.height)),max=Math.max(...pts.map(v=>v.height)),pad=Math.max((max-min)*.22,.12),y0=min-pad,y1=max+pad;
- const L=62,R=735,T=38,B=265,W=R-L;
+ const L=62,R=735,T=38,B=238,W=R-L;
  const X=t=>L+(t-start)/86400000*W,Y=v=>B-(v-y0)/(y1-y0)*(B-T);
  const valueAt=t=>{let i=0;while(i<pts.length-1&&pts[i+1].ms<t)i++;const a=pts[i],b=pts[Math.min(i+1,pts.length-1)];if(!a||!b||b.ms===a.ms)return a?.height??null;const p=Math.max(0,Math.min(1,(t-a.ms)/(b.ms-a.ms)));return a.height+(b.height-a.height)*(1-Math.cos(Math.PI*p))/2;};
  const samples=[];for(let i=0;i<=96;i++){const t=start+i*86400000/96,v=valueAt(t);if(v!==null)samples.push([X(t),Y(v)]);}
@@ -691,16 +731,31 @@ function renderDailyTideChart(extremes){
  let marks="";
  pts.filter(v=>v.ms>=start&&v.ms<=end).forEach(v=>{const xx=X(v.ms),yy=Y(v.height),high=v.type==="high",color=high?"#38bdf8":"#fb7185",tm=v.e.localTime||new Date(v.ms).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",hour12:false});marks+='<line x1="'+xx+'" y1="'+(yy+9)+'" x2="'+xx+'" y2="'+B+'" stroke="'+color+'" stroke-dasharray="3 5" opacity=".35"/><circle cx="'+xx+'" cy="'+yy+'" r="8" fill="'+color+'" stroke="#eaf7ff" stroke-width="2"/><text x="'+xx+'" y="'+(yy-17)+'" text-anchor="middle" fill="'+color+'" font-size="13" font-weight="700">'+tm+'</text><text x="'+xx+'" y="'+(yy+25)+'" text-anchor="middle" fill="#e2e8f0" font-size="11">'+v.height.toFixed(2)+' m</text>';});
  let fishMarks="";
- (forecast?.hours||[]).filter(h=>dateOnly(h.time)===date).forEach((h,i)=>{
+ const hourlyRows=(forecast?.hours||[]).filter(h=>dateOnly(h.time)===date).map(h=>{
   const ms=Date.parse(h.time);
-  if(!Number.isFinite(ms)||ms<start||ms>=end)return;
+  if(!Number.isFinite(ms)||ms<start||ms>=end)return null;
   const wr=waveForHour(h.time),assessment=calculateFishingAssessment({wind:num(h.wind),gust:num(h.gust),wave:wr?.height??null,rain:num(hourlyPrecipitation(h))});
-  if(assessment.score===null)return;
-  const count=assessment.score>=80?3:assessment.score>=55?2:1;
-  const xx=X(ms),yy=Math.max(T+15,Y(valueAt(ms))-24-(i%2)*13);
-  const tm=timeOnly(h.time).slice(0,5);
-  const label=assessment.score>=80?"alta":assessment.score>=55?"media":"baja";
-  fishMarks+='<g><title>'+tm+' · Actividad '+label+' · '+assessment.score+'/100</title><rect x="'+(xx-14)+'" y="'+(yy-13)+'" width="28" height="17" rx="8" fill="#082b46" stroke="#7dd3fc" stroke-opacity=".65"/><text x="'+xx+'" y="'+(yy-1)+'" text-anchor="middle" font-size="10">'+("🐟".repeat(count))+'</text></g>';
+  if(assessment.score===null)return null;
+  return {ms,count:assessment.score>=80?3:assessment.score>=55?2:1,score:assessment.score};
+ }).filter(Boolean).sort((a,b)=>a.ms-b.ms);
+ const intervals=[];
+ hourlyRows.forEach(row=>{
+  const last=intervals[intervals.length-1];
+  if(last&&last.count===row.count&&row.ms-last.lastMs<=5400000){
+   last.lastMs=row.ms;last.lastScore=row.score;last.samples++;
+  }else intervals.push({startMs:row.ms,lastMs:row.ms,count:row.count,firstScore:row.score,lastScore:row.score,samples:1});
+ });
+ const fishLaneY=324;
+ fishMarks+='<rect x="'+L+'" y="291" width="'+W+'" height="82" rx="12" fill="#06182e" fill-opacity=".62" stroke="#7dd3fc" stroke-opacity=".16"/>';
+ intervals.forEach(segment=>{
+  const finish=Math.min(end,segment.lastMs+3600000),mid=(segment.startMs+finish)/2,xx=X(mid);
+  const from=new Date(segment.startMs).toLocaleTimeString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit",hour12:false});
+  const to=new Date(finish).toLocaleTimeString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit",hour12:false});
+  const range=from+"–"+to;
+  const activity=segment.count===3?(lang==="en"?"High":lang==="fr"?"Élevée":lang==="ar"?"مرتفع":"alta"):segment.count===2?(lang==="en"?"Moderate":lang==="fr"?"Modérée":lang==="ar"?"متوسط":"moderada"):(lang==="en"?"Low":lang==="fr"?"Faible":lang==="ar"?"منخفض":"baja");
+  const fish="🐟".repeat(segment.count);
+  const tip=range+" · "+activity+" activity · "+Math.round((segment.firstScore+segment.lastScore)/2)+"/100";
+  fishMarks+='<g><title>'+tip+'</title><text x="'+xx+'" y="'+(fishLaneY-2)+'" text-anchor="middle" font-size="17">'+fish+'</text><text x="'+xx+'" y="'+(fishLaneY+23)+'" text-anchor="middle" fill="#c7d9e9" font-size="10">'+range+'</text></g>';
  });
  const now=new Date(),today=date===now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");let nowMark="";
  if(today&&Date.now()>=start&&Date.now()<=end){const xx=X(Date.now());nowMark='<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+B+'" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4"/><path d="M '+(xx-5)+' '+(T-8)+' L '+(xx+5)+' '+(T-8)+' L '+xx+' '+T+' Z" fill="#facc15"/>';}
