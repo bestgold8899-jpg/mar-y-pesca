@@ -246,6 +246,13 @@ footer{margin-top:30px;padding:22px 10px}
 .day-picker .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:2px 0 7px}
 @media(max-width:760px){.location-wrap{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.day-picker .days{overflow-x:auto}}
 
+
+/* Cabecera a todo el ancho y datos de mareas alineados. */
+header{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;padding-inline:clamp(16px,3vw,42px)!important;border-inline:0!important;border-radius:0!important}
+#nextHigh,#nextLow{min-width:0}
+.tide-event-value{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1.05vw,14px);font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.tide-event-value{font-size:clamp(10px,2.7vw,13px)}}
+
 </style>
 <link rel="alternate" hreflang="es" href="https://marypesca.com/">
 <link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/">
