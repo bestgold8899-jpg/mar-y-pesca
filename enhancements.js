@@ -7,8 +7,8 @@ body{padding-top:0}
 header{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header .brand{margin-left:54px;min-width:0;flex:1 1 auto}
 header .lang{position:relative;z-index:1201;flex:0 0 auto;max-width:100%}
-html[lang="ar"] #mpMenuButton{left:auto;right:10px}
-html[lang="ar"] header{padding-right:60px;padding-left:10px}
+html[lang="ar"] #mpMenuButton{left:10px;right:auto}
+html[lang="ar"] header{padding-left:64px;padding-right:10px}
 html[lang="ar"] header .brand{margin-left:0;margin-right:0}
 html[lang="ar"] header .lang{margin-left:auto}
 html[lang="ar"] #mpDrawer{left:auto;right:0;transform:translateX(110%)}
