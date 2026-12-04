@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b132b">
@@ -75,6 +75,36 @@ footer{text-align:center;color:#91a9c0;border-top:1px solid #2a3a5e;padding:17px
 .worm-card h4{margin:0 0 5px;color:#7dd3fc;font-size:14px}
 .worm-card p{margin:0;color:#d0deeb;font-size:12px;line-height:1.5}
 @media(max-width:650px){.worm-grid{grid-template-columns:1fr}}
+
+/* Arabic RTL + mobile layout refinement */
+html[lang="ar"],html[lang="ar"] body{direction:rtl}
+html[lang="ar"] body{overflow-x:hidden}
+html[lang="ar"] header,html[lang="ar"] .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+html[lang="ar"] .brand{min-width:0;max-width:100%;flex:1 1 170px}
+html[lang="ar"] #language,html[lang="ar"] .lang{flex:0 0 auto;max-width:100%;direction:ltr;text-align:center}
+html[lang="ar"] nav{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+html[lang="ar"] main,html[lang="ar"] section,html[lang="ar"] .panel,html[lang="ar"] .hero,html[lang="ar"] .tutorial{min-width:0;max-width:100%}
+html[lang="ar"] img,html[lang="ar"] svg{max-width:100%}
+html[lang="ar"] .tide-day-panel{width:100%;min-width:0;overflow:hidden}
+html[lang="ar"] .tide-day-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;min-width:0}
+html[lang="ar"] .tide-day-svg{display:block;width:100%;max-width:100%;height:auto;min-width:0;overflow:hidden;preserveAspectRatio:xMidYMid meet}
+html[lang="ar"] .tide-day-legend,html[lang="ar"] .tide-fish-explain{display:flex;flex-wrap:wrap;gap:8px 12px;min-width:0}
+html[lang="ar"] .tide-fish-explain span{white-space:normal;max-width:100%}
+html[lang="ar"] .top .back{max-width:100%;white-space:normal}
+html[lang="ar"] .diagram,html[lang="ar"] .worm-grid,html[lang="ar"] .bait-grid{min-width:0}
+html[lang="ar"] .diagram figure,html[lang="ar"] .worm-card,html[lang="ar"] .bait-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){
+ html[lang="ar"] body{padding-inline:10px}
+ html[lang="ar"] header{gap:8px;padding-block:10px}
+ html[lang="ar"] .brand{flex:1 1 145px;gap:8px}
+ html[lang="ar"] .brand h1,html[lang="ar"] .brand strong{font-size:17px}
+ html[lang="ar"] .logo{flex:0 0 40px;width:40px;height:40px}
+ html[lang="ar"] .tide-day-panel{padding:9px}
+ html[lang="ar"] .tide-day-svg{min-height:0}
+ html[lang="ar"] .tide-day-date{margin-inline-start:auto}
+ html[lang="ar"] .hero{padding:14px}
+ html[lang="ar"] .top{justify-content:space-between}
+}
 </style>
 <link rel="alternate" hreflang="es" href="https://marypesca.com/guias">
 <link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/guias/">
