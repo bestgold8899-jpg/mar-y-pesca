@@ -41,6 +41,13 @@ ul{padding-inline-start:24px;color:var(--muted);margin:8px 0 0}li{margin:8px 0}
 .faq{padding:16px 0;border-top:1px solid var(--line)}.faq h3{font-size:16px;margin:0 0 6px}.faq p{margin:0}
 footer{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;color:var(--muted);font-size:13px}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}main{padding-inline:14px}.panel{padding:16px}}
+
+/* Arabic RTL + mobile layout refinement */
+html[lang="ar"],html[lang="ar"] body{direction:rtl}html[lang="ar"] body{overflow-x:hidden}
+html[lang="ar"] header,html[lang="ar"] nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+html[lang="ar"] .brand{min-width:0;max-width:100%;flex:1 1 170px}html[lang="ar"] main,html[lang="ar"] section,html[lang="ar"] .panel{min-width:0;max-width:100%}
+html[lang="ar"] img,html[lang="ar"] svg{max-width:100%}
+@media(max-width:520px){html[lang="ar"] body{padding-inline:10px}html[lang="ar"] header{gap:8px}html[lang="ar"] nav{gap:8px}html[lang="ar"] .panel{padding:14px}}
 </style>
 </head>
 <body>
