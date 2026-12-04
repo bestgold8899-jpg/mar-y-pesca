@@ -49,6 +49,27 @@ html[lang="ar"] .brand{min-width:0;max-width:100%;flex:1 1 170px}html[lang="ar"]
 html[lang="ar"] img,html[lang="ar"] svg{max-width:100%}
 @media(max-width:520px){html[lang="ar"] body{padding-inline:10px}html[lang="ar"] header{gap:8px}html[lang="ar"] nav{gap:8px}html[lang="ar"] .panel{padding:14px}}
 </style>
+
+<style id="arabic-rtl-mobile-fix-v2">
+html[lang="ar"],html[lang="ar"] body{direction:rtl;max-width:100%;overflow-x:hidden}
+html[lang="ar"] body{text-align:right}
+html[lang="ar"] main{width:100%;max-width:900px;min-width:0;margin-inline:auto}
+html[lang="ar"] header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+html[lang="ar"] header .brand{flex:1 1 160px;min-width:0;max-width:100%}
+html[lang="ar"] nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0;max-width:100%}
+html[lang="ar"] nav a{display:inline-flex;align-items:center;white-space:normal}
+html[lang="ar"] section,html[lang="ar"] .panel{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:520px){
+ html[lang="ar"] body{padding:10px}
+ html[lang="ar"] main{padding:14px 10px 35px}
+ html[lang="ar"] header{align-items:flex-start;gap:9px;padding:10px 0 16px}
+ html[lang="ar"] header .brand{flex:1 1 100%}
+ html[lang="ar"] nav{width:100%;gap:8px}
+ html[lang="ar"] nav a{padding:7px 9px;background:#1c2541;border:1px solid #315477;border-radius:8px;font-size:13px}
+ html[lang="ar"] .panel{padding:14px}
+ html[lang="ar"] h1{font-size:clamp(24px,7vw,34px);line-height:1.25}
+}
+</style>
 </head>
 <body>
 <main>
