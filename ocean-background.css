@@ -11,7 +11,7 @@ body::before{
   pointer-events:none;
   background-color:#06182b;
   background-image:
-    linear-gradient(180deg,rgba(3,16,31,.76) 0%,rgba(3,18,34,.82) 48%,rgba(3,15,29,.90) 100%),
+    linear-gradient(180deg,rgba(3,16,31,.30) 0%,rgba(3,18,34,.38) 48%,rgba(3,15,29,.52) 100%),
     url("https://images.unsplash.com/flagged/photo-1557899775-9038a0c86242?auto=format&fit=crop&fm=webp&q=72&w=1600");
   background-size:cover;
   background-position:center;
@@ -23,7 +23,7 @@ body::before{
 @media(max-width:700px){
   body::before{
     background-image:
-      linear-gradient(180deg,rgba(3,16,31,.80) 0%,rgba(3,18,34,.85) 52%,rgba(3,15,29,.92) 100%),
+      linear-gradient(180deg,rgba(3,16,31,.36) 0%,rgba(3,18,34,.44) 52%,rgba(3,15,29,.56) 100%),
       url("https://images.unsplash.com/flagged/photo-1557899775-9038a0c86242?auto=format&fit=crop&fm=webp&q=68&w=960");
     background-position:center;
   }
