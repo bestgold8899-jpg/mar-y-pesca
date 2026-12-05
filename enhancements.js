@@ -7,15 +7,15 @@ body{padding-top:0}
 header{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header .brand{margin-left:54px;min-width:0;flex:1 1 auto}
 header .lang{position:relative;z-index:1201;flex:0 0 auto;max-width:100%}
-html[lang="ar"] #mpMenuButton{top:14px;left:10px;right:auto;transform:none;width:44px;height:44px}
-html[lang="ar"] header{direction:ltr;position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:10px;min-height:76px;padding:10px 10px 10px 64px;box-sizing:border-box}
-html[lang="ar"] header .brand{direction:ltr;display:flex;align-items:center;gap:10px;margin:0;flex:1 1 auto;min-width:0;max-width:none;text-align:left}
-html[lang="ar"] header .brand>div:last-child{min-width:0;flex:1 1 auto}
-html[lang="ar"] header .brand h1{direction:rtl;text-align:right;font-size:clamp(15px,4.5vw,20px);white-space:normal;overflow-wrap:anywhere}
-html[lang="ar"] header .brand p{direction:rtl;text-align:right;font-size:clamp(10px,3vw,12px);white-space:normal}
+html[lang="ar"] #mpMenuButton{top:14px;right:10px;left:auto;transform:none;width:44px;height:44px}
+html[lang="ar"] header{direction:rtl;position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:8px;min-height:76px;padding:10px 68px;box-sizing:border-box}
+html[lang="ar"] header .brand{direction:rtl;display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto;flex:1 1 auto;min-width:0;max-width:100%;text-align:center}
+html[lang="ar"] header .brand>div:last-child{min-width:0;flex:0 1 auto;text-align:center}
+html[lang="ar"] header .brand h1{direction:rtl;text-align:center;font-size:clamp(15px,4.5vw,20px);white-space:normal;overflow-wrap:anywhere}
+html[lang="ar"] header .brand p{direction:rtl;text-align:center;font-size:clamp(10px,3vw,12px);white-space:normal}
 html[lang="ar"] header .logo{flex:0 0 48px;width:48px;height:48px}
-html[lang="ar"] header .lang{margin:0 0 0 auto;flex:0 0 auto;width:auto;min-width:54px}
-@media(max-width:420px){html[lang="ar"] header{gap:7px;padding-left:60px}html[lang="ar"] header .brand{gap:7px}html[lang="ar"] header .logo{flex-basis:42px;width:42px;height:42px}html[lang="ar"] header .lang{padding:8px 6px;min-width:48px}}
+html[lang="ar"] header .lang{position:absolute;left:10px;right:auto;margin:0;flex:0 0 auto;width:auto;min-width:54px}
+@media(max-width:420px){html[lang="ar"] header{gap:6px;padding-left:62px;padding-right:62px}html[lang="ar"] header .brand{gap:6px}html[lang="ar"] header .logo{flex-basis:40px;width:40px;height:40px}html[lang="ar"] header .lang{padding:8px 6px;min-width:46px}}
 html[lang="ar"] #mpDrawer{left:auto;right:0;transform:translateX(110%)}
 html[lang="ar"] #mpDrawer.open{transform:translateX(0)}
 html[lang="ar"] #mpShade{inset:0}
