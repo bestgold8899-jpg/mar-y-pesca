@@ -4,9 +4,6 @@ const $=id=>document.getElementById(id);
 const style=`
 #mpMenuButton{position:fixed;z-index:1200;top:14px;left:10px;width:44px;height:44px;border:1px solid #28516d;border-radius:12px;background:#08283d;color:#eaf8ff;font-size:25px;cursor:pointer;box-shadow:0 5px 18px #00152266}
 body{padding-top:0}
-/* Ocultación temporal global de presión atmosférica en ES/FR/EN/AR. */
-.visual-tile:has(#visualPressure), .metric:has(#pressureValue){display:none!important}
-#pressureHourHead, #hourly>tr>td:last-child{display:none!important}
 
 header{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header .brand{margin-left:54px;min-width:0;flex:1 1 auto}
