@@ -7,7 +7,7 @@ body{padding-top:0}
 header{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header .brand{margin-left:54px;min-width:0;flex:1 1 auto}
 header .lang{position:relative;z-index:1201;flex:0 0 auto;max-width:100%}
-html[lang="ar"] #mpMenuButton{top:50%;left:10px;right:auto;transform:translateY(-50%);width:44px;height:44px}
+html[lang="ar"] #mpMenuButton{top:14px;left:10px;right:auto;transform:none;width:44px;height:44px}
 html[lang="ar"] header{direction:ltr;position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:10px;min-height:76px;padding:10px 10px 10px 64px;box-sizing:border-box}
 html[lang="ar"] header .brand{direction:ltr;display:flex;align-items:center;gap:10px;margin:0;flex:1 1 auto;min-width:0;max-width:none;text-align:left}
 html[lang="ar"] header .brand>div:last-child{min-width:0;flex:1 1 auto}
