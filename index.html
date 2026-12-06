@@ -400,6 +400,20 @@ header{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 5
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 "use strict";
+// Avisos técnicos de antigüedad: ocultos para visitantes y visibles en este navegador al activar el modo privado.
+const mpDebugParams=new URLSearchParams(location.search);
+if(mpDebugParams.get("mp-diagnostico")==="1"){
+ try{localStorage.setItem("mp_owner_debug","1");}catch(e){}
+ mpDebugParams.delete("mp-diagnostico");
+ const mpCleanUrl=location.pathname+(mpDebugParams.toString()?"?"+mpDebugParams.toString():"")+location.hash;
+ history.replaceState(null,"",mpCleanUrl);
+}
+let MP_OWNER_DEBUG=false;
+try{MP_OWNER_DEBUG=localStorage.getItem("mp_owner_debug")==="1";}catch(e){}
+if(MP_OWNER_DEBUG)document.documentElement.classList.add("mp-owner-debug");
+const mpDebugStyle=document.createElement("style");
+mpDebugStyle.textContent='html:not(.mp-owner-debug) #seaTempNote,html:not(.mp-owner-debug) #visualSeaTempNote{display:none!important}';
+document.head.appendChild(mpDebugStyle);
 const API_BASE = "https://mar-pesca-api.bestgold8899.workers.dev";
 const LOCATIONS = {
  "mdiq":{name:"M'diq",lat:35.684,lng:-5.326},
@@ -1011,7 +1025,7 @@ async function load({silent=false}={}){
   const message=success===4?tr("ok"):success>0?tr("partial"):tr("failed");
   const details=sourceTimes.length?` · ${tr("freshness")}: ${sourceTimes.join(" · ")}`:"";
   const staleText=staleNames.length?` · ${tr("staleLabel")}: ${[...new Set(staleNames)].join(", ")}`:"";
-  setStatus(`${message}${details}${staleText}`,staleNames.length?"warning":success===4?"ok":success>0?"":"error");
+  setStatus(`${message}${MP_OWNER_DEBUG?details+staleText:""}`,staleNames.length?"warning":success===4?"ok":success>0?"":"error");
  }catch(error){
   if(sequence===loadSequence){setStatus(tr("failed"),"error");console.error("Mar & Pesca load error:",error);}
  }finally{
