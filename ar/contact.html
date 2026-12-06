@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="تواصل مع Mar & Pesca لإرسال الأسئلة والاقتراحات والإبلاغ عن الأخطاء المتعلقة بالموقع والتوقعات البحرية."><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://marypesca.com/ar/contact.html">
+<meta name="theme-color" content="#0b132b">
+<title>اتصل بنا | Mar & Pesca</title>
+<link rel="stylesheet" href="/ocean-background.css">
+<style>
+:root{--bg:#0b132b;--card:#1c2541;--accent:#38bdf8;--text:#f8fafc;--muted:#a0aec0;--border:#2a3a5e;--blue:#3a86ff}
+*{box-sizing:border-box}body{margin:0;padding:16px;max-width:850px;margin-inline:auto;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}.brand{font-size:21px;font-weight:850;color:var(--accent);text-decoration:none}.tag{font-size:11px;color:var(--muted);margin:1px 0}.lang{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px}
+main{background:linear-gradient(145deg,#1c3150,#121d35);border:1px solid #315477;border-radius:16px;padding:clamp(17px,4vw,30px);box-shadow:0 14px 36px #02081755}
+.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc;font-weight:850}h1{font-size:clamp(25px,5vw,34px);line-height:1.15;color:#f0f9ff;margin:7px 0 10px}.intro{font-size:14px;color:#c6d8e8;line-height:1.7;margin:0 0 22px}
+form{display:grid;gap:14px}.field{display:grid;gap:6px}label{font-size:12px;font-weight:750;color:#dceeff}input,textarea{width:100%;font:inherit;color:#f8fafc;background:#091a30;border:1px solid #34516f;border-radius:9px;padding:12px 13px;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #38bdf822}textarea{min-height:145px;resize:vertical}.consent{display:flex;align-items:flex-start;gap:9px;color:#c6d8e8;font-size:12px;line-height:1.55}.consent input{width:17px;height:17px;flex:0 0 17px;margin-top:2px;accent-color:var(--blue)}a{color:#7dd3fc}.send{border:0;border-radius:10px;background:linear-gradient(90deg,#087db8,#2563eb);color:white;padding:13px 18px;font-weight:850;font-size:14px;cursor:pointer}.send:disabled{opacity:.65;cursor:wait}.status{display:none;padding:12px;border-radius:9px;font-size:13px}.status.ok{display:block;background:#123b32;border:1px solid #166534;color:#bbf7d0}.status.err{display:block;background:#451d28;border:1px solid #9f1239;color:#fecdd3}.direct{margin-top:22px;padding:14px;border:1px solid var(--border);border-radius:11px;background:#091a3077;color:#c6d8e8;font-size:13px}.direct strong{display:block;color:#e0f2fe;margin-bottom:4px}.direct a{font-weight:750;text-decoration:none}footer{text-align:center;border-top:1px solid var(--border);padding:18px 8px;margin-top:22px;color:var(--muted);font-size:12px}footer a{margin:0 6px;text-decoration:none}
+.hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:520px){body{padding:11px}header{align-items:flex-start}main{padding:17px}.intro{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><a class="brand" href="/ar/">Mar &amp; Pesca</a><p class="tag">El mar, antes de salir</p></div>
+<select class="lang" aria-label="Language" onchange="location.href=this.value">
+<option value="/contacto.html">Español</option><option value="/fr/contact.html">Français</option><option value="/en/contact.html">English</option><option value="/ar/contact.html" selected>العربية</option>
+</select></header>
+<main><div class="kicker">Mar &amp; Pesca · Contacto</div><h1>اتصل بنا</h1><p class="intro">هل لديك سؤال أو اقتراح أو لاحظت خطأ؟ أرسل لنا رسالة. نقرأ جميع الرسائل وسنبذل جهدنا للرد في أقرب وقت.</p>
+<form id="contactForm">
+<input type="hidden" name="_subject" value="رسالة جديدة من Mar & Pesca">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="field"><label for="name">الاسم *</label><input id="name" name="name" type="text" maxlength="100" autocomplete="name" required></div>
+<div class="field"><label for="email">البريد الإلكتروني *</label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" required></div>
+<div class="field"><label for="subject">الموضوع *</label><input id="subject" name="subject" type="text" maxlength="140" required></div>
+<div class="field"><label for="message">رسالتك *</label><textarea id="message" name="message" maxlength="5000" placeholder="أخبرنا كيف يمكننا مساعدتك…" required></textarea></div>
+<label class="consent"><input type="checkbox" name="privacy_consent" value="yes" required><span>لقد قرأت <a href="/privacidad.html">سياسة الخصوصية</a> وأوافق على استخدام بياناتي للرد على هذا الطلب.</span></label>
+<button class="send" id="sendButton" type="submit">إرسال الرسالة</button>
+<div class="status" id="formStatus" role="status" aria-live="polite"></div>
+</form>
+<div class="direct"><strong>يمكنك أيضاً مراسلتنا عبر</strong><a href="mailto:marypesca.contact@gmail.com">marypesca.contact@gmail.com</a></div>
+</main>
+<footer><a href="/ar/">الرئيسية</a> · <a href="/privacidad.html">الخصوصية</a> · <a href="/ar/contact.html">اتصل بنا</a><br>Mar &amp; Pesca — El mar, antes de salir</footer>
+<script>
+const form=document.getElementById("contactForm"),button=document.getElementById("sendButton"),statusBox=document.getElementById("formStatus");
+form.addEventListener("submit",async event=>{
+ event.preventDefault();if(!form.reportValidity())return;
+ button.disabled=true;button.textContent="جارٍ الإرسال…";statusBox.className="status";statusBox.textContent="";
+ try{
+  const data=Object.fromEntries(new FormData(form).entries());
+  const response=await fetch("https://formsubmit.co/ajax/marypesca.contact@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.success!== "true" && result.success!==true)throw new Error("submit");
+  form.reset();statusBox.className="status ok";statusBox.textContent="شكراً لك! تم إرسال رسالتك بنجاح.";
+ }catch(error){statusBox.className="status err";statusBox.textContent="تعذر إرسال الرسالة. حاول مرة أخرى أو راسلنا مباشرة عبر البريد الإلكتروني.";}
+ finally{button.disabled=false;button.textContent="إرسال الرسالة";}
+});
+</script>
+</body></html>
