@@ -869,8 +869,8 @@ function fishingTideEventMs(e,utcOffsetSeconds=forecast?.utcOffsetSeconds??3600)
  const value=e?.time;
  if(typeof value==="number")return value<1e12?value*1000:value;
  const valueText=String(value||"");
- if(/[zZ]|[+-]\\d{2}:?\\d{2}$/.test(valueText)){const zoned=Date.parse(valueText);if(Number.isFinite(zoned))return zoned;}
- const localDate=e?.localDate||dateOnly(e?.localTime||value),localClock=String(e?.localTime||value||"").match(/(\\d{1,2}):(\\d{2})/);
+ if(/[zZ]|[+-]\d{2}:?\d{2}$/.test(valueText)){const zoned=Date.parse(valueText);if(Number.isFinite(zoned))return zoned;}
+ const localDate=e?.localDate||dateOnly(e?.localTime||value),localClock=String(e?.localTime||value||"").match(/(\d{1,2}):(\d{2})/);
  if(localDate&&localClock){const [y,mo,d]=String(localDate).split("-").map(Number);if([y,mo,d].every(Number.isFinite))return Date.UTC(y,mo-1,d,Number(localClock[1]),Number(localClock[2]))-(Number(utcOffsetSeconds)||3600)*1000;}
  const parsed=Date.parse(value??"");
  return Number.isFinite(parsed)?parsed:NaN;
@@ -971,7 +971,7 @@ function renderActivity(){
  const labels=lang==="en"?{good:"Favorable",fair:"Acceptable with caution",bad:"Unfavorable"}:lang==="fr"?{good:"Favorable",fair:"Acceptable avec prudence",bad:"Défavorable"}:lang==="ar"?{good:"ملائم",fair:"مقبول مع الحذر",bad:"غير ملائم"}:{good:"Favorable",fair:"Aceptable con precaución",bad:"Desfavorable"};
  $("activityScore").textContent=assessment.score+" / 100";
  $("activityLabel").textContent=assessment.category==="favorable"?labels.good:assessment.category==="caution"?labels.fair:labels.bad;
- $("activityExplain").textContent=(lang==="en"?"Daily average of "+hourlyAssessments.length+" hourly assessments; indicative estimate, catches are not guaranteed. ":lang==="fr"?"Moyenne de "+hourlyAssessments.length+" évaluations horaires ; estimation indicative, sans garantie de prises. ":lang==="ar"?"متوسط "+hourlyAssessments.length+" تقييمات ساعية؛ تقدير إرشادي ولا يضمن الصيد. ":"Promedio de "+hourlyAssessments.length+" evaluaciones horarias; estimación orientativa, sin garantía de capturas.");
+ $("activityExplain").textContent=hourlyAssessments.length?(lang==="en"?"Daily average of "+hourlyAssessments.length+" hourly assessments; indicative estimate, catches are not guaranteed. ":lang==="fr"?"Moyenne de "+hourlyAssessments.length+" évaluations horaires ; estimation indicative, sans garantie de prises. ":lang==="ar"?"متوسط "+hourlyAssessments.length+" تقييمات ساعية؛ تقدير إرشادي ولا يضمن الصيد. ":"Promedio de "+hourlyAssessments.length+" evaluaciones horarias; estimación orientativa, sin garantía de capturas."):(lang==="en"?"Daily estimate based on available forecast values; indicative only.":lang==="fr"?"Estimation quotidienne basée sur les prévisions disponibles ; à titre indicatif.":lang==="ar"?"تقدير يومي بناءً على بيانات التوقعات المتاحة؛ إرشادي فقط.":"Estimación diaria basada en los datos disponibles; solo orientativa.");
 }
 
 function renderBestFishingTime(){
