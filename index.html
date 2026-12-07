@@ -468,6 +468,7 @@ function mpSyncDayUrl(){
  const url=new URL(location.href);
  url.searchParams.set("dia",mpDayToken(offset));
  if(mpPathLocation)url.searchParams.delete("location");
+ else url.searchParams.set("location",$("location").value);
  history.replaceState(null,"",url.pathname+url.search+url.hash);
 }
 function tr(k){return I18N[lang][k]||I18N.es[k]||k}
@@ -1331,6 +1332,7 @@ $("location").addEventListener("change",()=>{
  if(mpPathLocation&&LOCATIONS[$("location").value]){
   const next=new URL(location.href);next.pathname="/localidades/"+$("location").value+"/";next.searchParams.delete("location");location.href=next.pathname+next.search+next.hash;return;
  }
+ const next=new URL(location.href);next.searchParams.set("location",$("location").value);history.replaceState(null,"",next.pathname+next.search+next.hash);
  load();
 });
 const requestedLocation=mpPathLocation||new URLSearchParams(location.search).get("location");
