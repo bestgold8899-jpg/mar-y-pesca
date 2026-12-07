@@ -416,25 +416,25 @@ mpDebugStyle.textContent='html:not(.mp-owner-debug) #seaTempNote,html:not(.mp-ow
 document.head.appendChild(mpDebugStyle);
 const API_BASE = "https://mar-pesca-api.bestgold8899.workers.dev";
 const LOCATIONS = {
- "mdiq":{name:"M'diq",lat:35.684,lng:-5.326},
- "martil":{name:"Martil",lat:35.617,lng:-5.275},
- "fnideq":{name:"Fnideq",lat:35.849,lng:-5.357},
- "tanger":{name:"Tánger",lat:35.779,lng:-5.813},
- "al-hoceima":{name:"Al Hoceima",lat:35.249,lng:-3.937},
- "nador":{name:"Nador",lat:35.168,lng:-2.928},
- "casablanca":{name:"Casablanca",lat:33.599,lng:-7.620},
- "agadir":{name:"Agadir",lat:30.427,lng:-9.598},
- "dakhla":{name:"Dakhla",lat:23.684,lng:-15.958},
- "asilah":{name:"Asilah",lat:35.465,lng:-6.034},
- "larache":{name:"Larache",lat:35.193,lng:-6.156},
- "mehdia":{name:"Mehdia",lat:34.256,lng:-6.672},
- "el-jadida":{name:"El Jadida",lat:33.256,lng:-8.508},
- "safi":{name:"Safi",lat:32.299,lng:-9.237},
- "essaouira":{name:"Essaouira",lat:31.513,lng:-9.770},
- "sidi-ifni":{name:"Sidi Ifni",lat:29.379,lng:-10.173},
- "tan-tan-plage":{name:"Tan-Tan Plage (El Ouatia)",lat:28.493,lng:-11.337},
- "tarfaya":{name:"Tarfaya",lat:27.937,lng:-12.927},
- "laayoune-plage":{name:"Laayoune Plage (Foum El Oued)",lat:27.100,lng:-13.430}
+ "mdiq":{name:"M'diq",lat:35.684,lng:-5.326,coastBearing:90},
+ "martil":{name:"Martil",lat:35.617,lng:-5.275,coastBearing:90},
+ "fnideq":{name:"Fnideq",lat:35.849,lng:-5.357,coastBearing:90},
+ "tanger":{name:"Tánger",lat:35.779,lng:-5.813,coastBearing:270},
+ "al-hoceima":{name:"Al Hoceima",lat:35.249,lng:-3.937,coastBearing:0},
+ "nador":{name:"Nador",lat:35.168,lng:-2.928,coastBearing:0},
+ "casablanca":{name:"Casablanca",lat:33.599,lng:-7.620,coastBearing:270},
+ "agadir":{name:"Agadir",lat:30.427,lng:-9.598,coastBearing:270},
+ "dakhla":{name:"Dakhla",lat:23.684,lng:-15.958,coastBearing:270},
+ "asilah":{name:"Asilah",lat:35.465,lng:-6.034,coastBearing:270},
+ "larache":{name:"Larache",lat:35.193,lng:-6.156,coastBearing:270},
+ "mehdia":{name:"Mehdia",lat:34.256,lng:-6.672,coastBearing:270},
+ "el-jadida":{name:"El Jadida",lat:33.256,lng:-8.508,coastBearing:270},
+ "safi":{name:"Safi",lat:32.299,lng:-9.237,coastBearing:270},
+ "essaouira":{name:"Essaouira",lat:31.513,lng:-9.770,coastBearing:270},
+ "sidi-ifni":{name:"Sidi Ifni",lat:29.379,lng:-10.173,coastBearing:270},
+ "tan-tan-plage":{name:"Tan-Tan Plage (El Ouatia)",lat:28.493,lng:-11.337,coastBearing:270},
+ "tarfaya":{name:"Tarfaya",lat:27.937,lng:-12.927,coastBearing:270},
+ "laayoune-plage":{name:"Laayoune Plage (Foum El Oued)",lat:27.100,lng:-13.430,coastBearing:270}
 };
 const I18N={
  es:{tag:"El mar, antes de salir",forecast:"Pronóstico marítimo y meteorológico — 7 días",conditions:"Condiciones del día seleccionado",temp:"Temperatura",wind:"Viento",gust:"Rachas",windMin:"Viento mínimo",windMax:"Viento máximo",gustMin:"Racha mínima",gustMax:"Racha máxima",wave:"Oleaje (mín. / máx.)",wavePeriod:"Período",waveDirection:"Dirección del oleaje",rainDay:"Lluvia del día",seaTemp:"Temperatura del mar",pressure:"Presión atmosférica media",pressureHour:"Presión",pressureGood:"Buena",pressureFair:"Regular",pressureLow:"Baja",hPa:"hPa",measured:"Medición",rainYes:"Sí",rainNo:"No",noGust:"Sin racha reportada",hourly:"Previsión por horas",hint:"La flecha indica hacia dónde se desplaza el viento; los grados indican de dónde viene.",hour:"Hora",weather:"Estado / temp.",rain:"Lluvia",gustHourly:"Rachas",direction:"Dirección",tides:"Mareas del mes",station:"Estación de mareas",tideNote:"Se muestran horas locales cuando el proveedor las facilita.",high:"Próxima pleamar",low:"Próxima bajamar",moon:"Fase lunar",illum:"Iluminación",curve:"Estado actual de la marea",curveSub:"Indicador circular basado en las próximas pleamares y bajamares.",monthCircle:"Gráfico circular de mareas del mes",monthCircleSub:"Variación diaria de la altura de la marea durante el mes, según los datos disponibles.",monthCircleLegend:"Cada punto representa un día del mes; los valores proceden de las pleamares y bajamares disponibles.",moonCal:"Calendario lunar",moonSub:"Fase e iluminación por día, si TideCheck las proporciona.",activity:"Actividad de pesca",noScore:"Datos insuficientes",activityLow:"Actividad baja",activityMedium:"Actividad moderada",activityHigh:"Actividad favorable",explain:"La nota se calcula solo con datos reales disponibles y es una estimación orientativa.",month:"Extremos de marea",date:"Fecha",highs:"Pleamares",lows:"Bajamares",sources:"Fuentes conectadas cuando responden correctamente:",loading:"Consultando las fuentes…",ok:"Conexiones consultadas.",partial:"Una o varias fuentes no han devuelto datos. Se muestran solo los datos recibidos.",failed:"No se pudo contactar con el servidor Mar & Pesca.",noData:"Datos no disponibles",windOptimal:"Viento",rainUnit:"%",day:"Día",freshness:"Datos de origen",staleLabel:"DATOS ANTIGUOS",weatherSource:"Tiempo",tideSource:"Mareas",waveSource:"Oleaje",sstSource:"Temp. mar",seoTitle:"Previsión de pesca en Marruecos: consulta el estado del mar antes de salir",seoIntro:"Mar & Pesca reúne información meteorológica y marítima para ayudarte a preparar tus jornadas de pesca en la costa de Marruecos. Selecciona una localidad y consulta el viento, las rachas, el oleaje, las mareas, la lluvia y las fases lunares.",seoSubTitle:"Información para localidades costeras de Marruecos",seoDetails:"Consulta las condiciones en localidades como M’diq, Martil, Fnideq, Tánger, Asilah, Larache, Al Hoceima, Nador, Casablanca, Mehdia, El Jadida, Safi, Essaouira, Agadir y Dakhla. Los datos disponibles pueden variar según la localidad y la respuesta de cada fuente.",faqTitle:"Preguntas frecuentes sobre la previsión de pesca",faqQ1:"¿Qué información puedo consultar en Mar & Pesca?",faqA1:"Puedes consultar previsiones meteorológicas y marítimas, viento y rachas, oleaje, mareas, lluvia y fases lunares para las localidades disponibles.",faqQ2:"¿Para qué sirve consultar el viento y el oleaje antes de pescar?",faqA2:"Te ayuda a valorar las condiciones previstas en la costa y a preparar la salida con más información. Comprueba siempre las condiciones reales y las recomendaciones de seguridad locales.",faqQ3:"¿Las previsiones garantizan que habrá buena pesca?",faqA3:"No. Son datos orientativos para conocer las condiciones del mar y del tiempo; no garantizan capturas ni sustituyen la observación local o las indicaciones oficiales."},
@@ -862,20 +862,48 @@ function renderMoon(daily){
   el.append(dateEl,phaseEl,illumEl);host.appendChild(el);
  });
 }
-// Motor único: las cuatro vistas usan exactamente estos umbrales y pesos.
-// Estimación orientativa para pesca desde costa; no predice capturas.
-function fishingFactorScores({wind,gust,wave,rain}){
- const factors=[];
- if(Number.isFinite(wind))factors.push({key:"wind",score:wind<=8?92:wind<=14?82:wind<=20?65:wind<=27?38:10,weight:40,value:wind});
- if(Number.isFinite(gust))factors.push({key:"gust",score:gust<=15?90:gust<=25?70:gust<=35?40:10,weight:20,value:gust});
- if(Number.isFinite(wave))factors.push({key:"wave",score:wave<0.2?55:wave<=0.8?90:wave<=1.2?78:wave<=1.7?52:wave<=2.2?25:8,weight:30,value:wave});
- if(Number.isFinite(rain))factors.push({key:"rain",score:rain<=0.1?90:rain<=1?70:rain<=3?40:10,weight:10,value:rain});
+// Motor común de actividad: pesos aprobados para viento, mar, tiempo, mareas y luna.
+// Estimación orientativa para pesca desde costa; nunca garantiza capturas.
+const FISHING_WEIGHTS={wind:17.5,gust:7.5,direction:15,wave:20,tide:15,rain:8,airTemp:4,seaTemp:5,pressure:4,moon:4};
+function fishingTideState(extremes,date,time,nowMs=Date.now()){
+ const events=(extremes||[]).map(e=>({type:tideType(e),ms:tideEventMs(e)})).filter(e=>e.type&&Number.isFinite(e.ms)).sort((a,b)=>a.ms-b.ms);
+ let target=nowMs;
+ if(date&&time){const m=String(time).match(/(\d{1,2}):(\d{2})/);if(m)target=Date.parse(date+"T"+String(m[1]).padStart(2,"0")+":"+m[2]+":00");}
+ const previous=[...events].reverse().find(e=>e.ms<=target),next=events.find(e=>e.ms>target);
+ if(!previous||!next||previous.type===next.type)return null;
+ const rising=previous.type==="low"&&next.type==="high",falling=previous.type==="high"&&next.type==="low";
+ if(!rising&&!falling)return null;
+ const progress=Math.max(0,Math.min(1,(target-previous.ms)/(next.ms-previous.ms)));
+ return {state:rising?"rising":"falling",progress,score:Math.round(55+45*Math.sin(Math.PI*progress)),weight:FISHING_WEIGHTS.tide};
+}
+function fishingDirectionScore(direction,coastBearing){
+ if(!Number.isFinite(direction)||!Number.isFinite(coastBearing))return null;
+ const diff=Math.abs(((direction-coastBearing+540)%360)-180);
+ // La orientación de costa es aproximada; el viento de mar, cruzado y de tierra
+ // reciben valoraciones distintas sin asumir que una dirección sirve para todo Marruecos.
+ return diff<=45?68:diff<=90?78:diff<=135?86:74;
+}
+function fishingFactorScores(input={}){
+ const factors=[],add=(key,score,value)=>{if(Number.isFinite(score)&&Number.isFinite(value))factors.push({key,score:Math.max(0,Math.min(100,Math.round(score))),value,weight:FISHING_WEIGHTS[key]});};
+ const wind=num(input.wind),gust=num(input.gust),wave=num(input.wave),rain=num(input.rain),rainProb=num(input.rainProbability);
+ if(wind!==null)add("wind",wind<=8?92:wind<=14?82:wind<=20?65:wind<=27?38:10,wind);
+ if(gust!==null)add("gust",gust<=15?90:gust<=25?70:gust<=35?40:10,gust);
+ const direction=num(input.windDirection),bearing=num(input.coastBearing),directionScore=fishingDirectionScore(direction,bearing);
+ if(directionScore!==null)add("direction",directionScore,direction);
+ if(wave!==null)add("wave",wave<0.2?55:wave<=0.8?90:wave<=1.2?78:wave<=1.7?52:wave<=2.2?25:8,wave);
+ const tide=input.tide;
+ if(tide&&Number.isFinite(tide.score))add("tide",tide.score,tide.progress);
+ if(rain!==null||rainProb!==null){const amountScore=rain===null?null:rain<=0.1?90:rain<=1?70:rain<=3?40:10;const probabilityScore=rainProb===null?null:rainProb<=10?90:rainProb<=30?75:rainProb<=60?45:15;const vals=[amountScore,probabilityScore].filter(Number.isFinite);add("rain",vals.reduce((a,b)=>a+b,0)/vals.length,rainProb??rain);}
+ const air=num(input.airTemp);if(air!==null)add("airTemp",air>=16&&air<=28?85:air>=10&&air<=32?70:50,air);
+ const sea=num(input.seaTemp);if(sea!==null)add("seaTemp",sea>=16&&sea<=23?85:sea>=13&&sea<=26?70:55,sea);
+ const pressure=num(input.pressure);if(pressure!==null)add("pressure",pressure>=1010&&pressure<=1025?85:pressure>=1000&&pressure<=1030?70:55,pressure);
+ const illumination=num(input.moonIllumination),phase=String(input.moonPhase||"").toLowerCase();
+ if(illumination!==null||phase){let moonScore=illumination===null?70:illumination<=15||illumination>=85?78:illumination<=60?85:72;if(/full|llena|pleine|بدر/.test(phase))moonScore=Math.min(moonScore,75);add("moon",moonScore,illumination??70);}
  return factors;
 }
 function calculateFishingAssessment(input={}){
- const wind=num(input.wind),gust=num(input.gust),wave=num(input.wave),rain=num(input.rain);
- if(wind===null||wave===null)return {score:null,category:"insufficient_data",label:"Datos insuficientes",factors:[]};
- const factors=fishingFactorScores({wind,gust,wave,rain}),weight=factors.reduce((sum,f)=>sum+f.weight,0);
+ const factors=fishingFactorScores(input),weight=factors.reduce((sum,f)=>sum+f.weight,0);
+ if(!weight)return {score:null,category:"insufficient_data",factors:[]};
  const score=Math.round(factors.reduce((sum,f)=>sum+f.score*f.weight,0)/weight);
  const category=score>=80?"favorable":score>=55?"caution":"unfavorable";
  return {score,category,factors:factors.map(f=>({key:f.key,score:f.score,value:f.value,weight:f.weight}))};
@@ -891,11 +919,12 @@ function renderActivity(){
  const rows=(forecast?.hours||[]).filter(h=>dateOnly(h.time)===selectedDate);
 
  const maxOf=values=>{const valid=values.map(num).filter(v=>v!==null&&Number.isFinite(v));return valid.length?Math.max(...valid):null;};
- const hourlyAssessments=rows.map(h=>{const wr=waveForHour(h.time);return calculateFishingAssessment({wind:num(h.wind),gust:num(h.gust),wave:wr?.height??null,rain:num(hourlyPrecipitation(h))});}).filter(a=>a.score!==null);
+ const tideExtremes=tidePayload?.extremes||[],tideDaily=(tidePayload?.daily||[]).find(v=>dateOnly(v.dateLocal||v.date)===selectedDate),moonInfo=tideDaily||tidePayload?.conditions||{};
+ const hourlyAssessments=rows.map(h=>{const wr=waveForHour(h.time),tide=fishingTideState(tideExtremes,selectedDate,timeOnly(h.time)),pressure=num(h.pressure)??num(day?.pressure);return calculateFishingAssessment({wind:num(h.wind),gust:num(h.gust),windDirection:num(h.dir),coastBearing:num(LOCATIONS[$("location").value]?.coastBearing),wave:wr?.height??null,rain:num(hourlyPrecipitation(h)),rainProbability:num(h.rainProbability),airTemp:num(h.temp),seaTemp:num(window.sstPayload?.temperature),pressure, tide,moonPhase:moonInfo.moonPhase??tidePayload?.conditions?.moonPhase,moonIllumination:num(moonInfo.moonIllumination??tidePayload?.conditions?.moonIllumination)});}).filter(a=>a.score!==null);
  const fallbackWind=num(day?.wind)??maxOf(rows.map(h=>h.wind));
  const fallbackGust=num(day?.gustMax??day?.gust)??maxOf(rows.map(h=>h.gust));
  const fallbackWave=maxOf(wavesForDate(selectedDate).map(w=>w.height));
- const fallbackAssessment=calculateFishingAssessment({wind:fallbackWind,gust:fallbackGust,wave:fallbackWave,rain:num(day?.rain)});
+ const fallbackAssessment=calculateFishingAssessment({wind:fallbackWind,gust:fallbackGust,windDirection:num(rows[0]?.dir),coastBearing:num(LOCATIONS[$("location").value]?.coastBearing),wave:fallbackWave,rain:num(day?.rain),rainProbability:num(day?.rainProbability),airTemp:(num(day?.tmin)+num(day?.tmax))/2,seaTemp:num(window.sstPayload?.temperature),pressure:num(day?.pressure),tide:fishingTideState(tideExtremes,selectedDate),moonPhase:moonInfo.moonPhase??tidePayload?.conditions?.moonPhase,moonIllumination:num(moonInfo.moonIllumination??tidePayload?.conditions?.moonIllumination)});
  const averageScore=hourlyAssessments.length?Math.round(hourlyAssessments.reduce((sum,a)=>sum+a.score,0)/hourlyAssessments.length):fallbackAssessment.score;
  const assessment={score:averageScore,category:averageScore===null?"insufficient_data":averageScore>=80?"favorable":averageScore>=55?"caution":"unfavorable",factors:[]};
  if(assessment.score===null){
@@ -914,7 +943,7 @@ function renderBestFishingTime(){
  const host=$("bestSlots"),hours=(forecast?.hours||[]).filter(h=>dateOnly(h.time)===selectedDate);
  const c=lang==="fr"?{title:"Meilleur moment pour pêcher",sub:"Même critère appliqué séparément à chaque heure.",none:"Données insuffisantes",note:"Même méthode que la note quotidienne. Estimation indicative, sans garantie de prises."}:lang==="ar"?{title:"أفضل وقت للصيد",sub:"يُطبق معيار التقييم نفسه على كل ساعة.",none:"بيانات غير كافية",note:"نفس منهجية التقييم اليومي. تقدير إرشادي وليس ضماناً للصيد."}:lang==="en"?{title:"Best time to fish",sub:"The same assessment criteria are applied to each hour.",none:"Insufficient data",note:"Same method as the daily score. Indicative estimate only; catches are not guaranteed."}:{title:"¿Cuándo es mejor pescar?",sub:"Se aplica el mismo criterio de valoración a cada hora.",none:"Datos insuficientes",note:"Mismo método que la nota diaria. Estimación orientativa; no garantiza capturas."};
  $("bestTitle").textContent=c.title;$("bestSub").textContent=c.sub;$("bestNote").textContent=c.note;
- const scored=hours.map(h=>{const wr=waveForHour(h.time),assessment=calculateFishingAssessment({wind:num(h.wind),gust:num(h.gust),wave:wr?.height??null,rain:num(hourlyPrecipitation(h))});return {time:h.time,assessment,wind:num(h.wind),wave:wr?.height??null};}).sort((x,y)=>String(x.time).localeCompare(String(y.time)));
+ const scored=hours.map(h=>{const wr=waveForHour(h.time),tide=fishingTideState(tidePayload?.extremes||[],selectedDate,timeOnly(h.time)),moonInfo=(tidePayload?.daily||[]).find(v=>dateOnly(v.dateLocal||v.date)===selectedDate)||tidePayload?.conditions||{},assessment=calculateFishingAssessment({wind:num(h.wind),gust:num(h.gust),windDirection:num(h.dir),coastBearing:num(LOCATIONS[$("location").value]?.coastBearing),wave:wr?.height??null,rain:num(hourlyPrecipitation(h)),rainProbability:num(h.rainProbability),airTemp:num(h.temp),seaTemp:num(window.sstPayload?.temperature),pressure:num(h.pressure),tide,moonPhase:moonInfo.moonPhase,moonIllumination:num(moonInfo.moonIllumination)});return {time:h.time,assessment,wind:num(h.wind),wave:wr?.height??null};}).sort((x,y)=>String(x.time).localeCompare(String(y.time)));
  if(!scored.length){host.innerHTML='<div class="best-slot" style="grid-column:1/-1"><b>—</b><strong>'+c.none+'</strong></div>';return;}
  const labels=lang==="fr"?{good:"Favorable",fair:"Avec prudence",low:"Défavorable",missing:"Données insuffisantes",wind:"Vent",wave:"Houle"}:lang==="ar"?{good:"ملائم",fair:"بحذر",low:"غير ملائم",missing:"بيانات غير كافية",wind:"الرياح",wave:"الأمواج"}:lang==="en"?{good:"Favorable",fair:"With caution",low:"Unfavorable",missing:"Insufficient data",wind:"Wind",wave:"Waves"}:{good:"Favorable",fair:"Con precaución",low:"Desfavorable",missing:"Datos insuficientes",wind:"Viento",wave:"Oleaje"};
  host.innerHTML=scored.map(v=>{const t=timeOnly(v.time),a=v.assessment;if(a.score===null)return '<div class="best-slot"><b>'+t+'</b><strong>'+labels.missing+'</strong><small>—</small></div>';const rating=a.category==="favorable"?labels.good:a.category==="caution"?labels.fair:labels.low;return '<div class="best-slot"><b>'+t+'</b><strong>'+rating+' · '+a.score+'/100</strong><small>'+labels.wind+' '+(v.wind===null?"—":mpUnit(v.wind,"wind",0))+'</small><small>'+labels.wave+' '+(v.wave===null?"—":mpUnit(v.wave,"wave",1))+'</small></div>';}).join("");
@@ -951,7 +980,7 @@ async function loadFishingMap({silent=false}={}){
  if(!silent||!fishingLeafletMap)$("mapStatus").textContent=mapText("mapLoading");
  try{
   const entries=Object.entries(LOCATIONS),results={};let done=0;
-  for(let i=0;i<entries.length;i+=4){await Promise.all(entries.slice(i,i+4).map(async([id,l])=>{try{const urls=[API_BASE+"/api/forecast?location="+encodeURIComponent(id)+"&lat="+l.lat+"&lng="+l.lng+"&days=2",API_BASE+"/api/oleaje?location="+encodeURIComponent(id)];const pair=await Promise.allSettled(urls.map(getJson));if(pair[0].status!=="fulfilled")throw Error("forecast unavailable");const n=normalizeForecast(pair[0].value),d=n.days[0],waves=pair[1].status==="fulfilled"?normalizeWaves(pair[1].value).records:[],dayWave=waves.filter(w=>{const ms=Date.parse(w.time);return Number.isFinite(ms)&&new Date(ms+(n.utcOffsetSeconds??3600)*1000).toISOString().slice(0,10)===d?.date;}),wave=dayWave.length?Math.max(...dayWave.map(w=>w.height)):null;results[id]={wind:num(d?.wind),gust:num(d?.gustMax??d?.gust),wave,assessment:calculateFishingAssessment({wind:num(d?.wind),gust:num(d?.gustMax??d?.gust),wave,rain:num(d?.rain)})};}catch(e){results[id]=null;}done++;if(!silent||!fishingLeafletMap)$("mapStatus").textContent=done+" / "+entries.length+" "+mapText("mapProgress");}));}
+  for(let i=0;i<entries.length;i+=4){await Promise.all(entries.slice(i,i+4).map(async([id,l])=>{try{const urls=[API_BASE+"/api/forecast?location="+encodeURIComponent(id)+"&lat="+l.lat+"&lng="+l.lng+"&days=2",API_BASE+"/api/oleaje?location="+encodeURIComponent(id),API_BASE+"/api/tides/month?location="+encodeURIComponent(id)+"&lat="+l.lat+"&lng="+l.lng+"&days=3",API_BASE+"/api/temperatura-mar?location="+encodeURIComponent(id)];const pair=await Promise.allSettled(urls.map(getJson));if(pair[0].status!=="fulfilled")throw Error("forecast unavailable");const n=normalizeForecast(pair[0].value),d=n.days[0],waves=pair[1].status==="fulfilled"?normalizeWaves(pair[1].value).records:[],tides=pair[2].status==="fulfilled"?normalizeTides(pair[2].value):null,sst=pair[3].status==="fulfilled"?normalizeSST(pair[3].value):null,dayWave=waves.filter(w=>{const ms=Date.parse(w.time);return Number.isFinite(ms)&&new Date(ms+(n.utcOffsetSeconds??3600)*1000).toISOString().slice(0,10)===d?.date;}),wave=dayWave.length?Math.max(...dayWave.map(w=>w.height)):null,dayRows=n.hours.filter(h=>dateOnly(h.time)===d?.date),mean=values=>{const a=values.map(num).filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;},moonInfo=(tides?.daily||[]).find(v=>dateOnly(v.dateLocal||v.date)===d?.date)||tides?.conditions||{},assessment=calculateFishingAssessment({wind:num(d?.wind),gust:num(d?.gustMax??d?.gust),windDirection:mean(dayRows.map(h=>h.dir)),coastBearing:num(l.coastBearing),wave,rain:num(d?.rain),rainProbability:num(d?.rainProbability),airTemp:mean(dayRows.map(h=>h.temp))??(num(d?.tmin)+num(d?.tmax))/2,seaTemp:num(sst?.temperature),pressure:mean(dayRows.map(h=>h.pressure))??num(d?.pressure),tide:fishingTideState(tides?.extremes||[],d?.date),moonPhase:moonInfo.moonPhase,moonIllumination:num(moonInfo.moonIllumination)});results[id]={wind:num(d?.wind),gust:num(d?.gustMax??d?.gust),wave,assessment};}catch(e){results[id]=null;}done++;if(!silent||!fishingLeafletMap)$("mapStatus").textContent=done+" / "+entries.length+" "+mapText("mapProgress");}));}
   renderFishingMap(results);mapHasLoaded=true;const count=Object.values(results).filter(v=>v&&v.assessment?.score!==null&&v.assessment?.score!==undefined).length;$("mapStatus").textContent=count+" / "+entries.length+" "+mapText("mapComplete");
  }catch(error){console.error("Mar & Pesca map refresh error:",error);$("mapStatus").textContent=mapText("mapPrompt");}
  finally{$("mapRefresh").disabled=false;mapLoading=false;}
