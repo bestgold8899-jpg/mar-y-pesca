@@ -927,6 +927,7 @@ function fishingInputForHour(h,date,{locationId=$("location").value,forecastData
   tide:fishingTideState(tides?.extremes||[],date,timeOnly(h?.time),Date.now(),forecastData?.utcOffsetSeconds??3600),
   moonPhase:moonInfo.moonPhase,moonIllumination:num(moonInfo.moonIllumination)};
 }
+function meanFinite(values){const valid=(values||[]).map(num).filter(v=>v!==null&&Number.isFinite(v));return valid.length?valid.reduce((sum,v)=>sum+v,0)/valid.length:null;}
 function fishingAssessmentForHour(h,date,options={}){
  const input=fishingInputForHour(h,date,options);
  return {assessment:calculateFishingAssessment(input),wind:input.wind,wave:input.wave,input};
@@ -947,7 +948,7 @@ function renderActivity(){
  const fallbackWind=num(day?.wind)??maxOf(rows.map(h=>h.wind));
  const fallbackGust=num(day?.gustMax??day?.gust)??maxOf(rows.map(h=>h.gust));
  const fallbackWave=maxOf(wavesForDate(selectedDate).map(w=>w.height));
- const dailyAirMin=num(day?.tmin),dailyAirMax=num(day?.tmax),fallbackAirTemp=dailyAirMin!==null&&dailyAirMax!==null?(dailyAirMin+dailyAirMax)/2:dailyAirMin??dailyAirMax,waveRows=wavesForDate(selectedDate),meanWavePeriod=waveRows.length?waveRows.map(w=>w.period).filter(v=>v!==null).reduce((a,b)=>a+b,0)/(waveRows.filter(w=>w.period!==null).length||1):null,meanWaveDirection=waveRows.length?waveRows.map(w=>w.direction).filter(v=>v!==null).reduce((a,b)=>a+b,0)/(waveRows.filter(w=>w.direction!==null).length||1):null;
+ const dailyAirMin=num(day?.tmin),dailyAirMax=num(day?.tmax),fallbackAirTemp=dailyAirMin!==null&&dailyAirMax!==null?(dailyAirMin+dailyAirMax)/2:dailyAirMin??dailyAirMax,waveRows=wavesForDate(selectedDate),meanWavePeriod=meanFinite(waveRows.map(w=>w.period)),meanWaveDirection=meanFinite(waveRows.map(w=>w.direction));
  const fallbackAssessment=calculateFishingAssessment({wind:fallbackWind,gust:fallbackGust,windDirection:num(rows[0]?.dir),coastBearing:num(LOCATIONS[$("location").value]?.coastBearing),wave:fallbackWave,wavePeriod:meanWavePeriod,waveDirection:meanWaveDirection,rain:num(day?.rain),rainProbability:num(day?.rainProbability),airTemp:fallbackAirTemp,seaTemp:num(window.sstPayload?.temperature),pressure:num(day?.pressure),tide:fishingTideState(tideExtremes,selectedDate,null,Date.now(),forecast?.utcOffsetSeconds??3600),moonPhase:moonInfo.moonPhase??tidePayload?.conditions?.moonPhase,moonIllumination:num(moonInfo.moonIllumination??tidePayload?.conditions?.moonIllumination)});
  const averageScore=hourlyAssessments.length?Math.round(hourlyAssessments.reduce((sum,a)=>sum+a.score,0)/hourlyAssessments.length):fallbackAssessment.score;
  const assessment={score:averageScore,category:averageScore===null?"insufficient_data":averageScore>=80?"favorable":averageScore>=55?"caution":"unfavorable",factors:[]};
