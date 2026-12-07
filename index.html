@@ -865,8 +865,17 @@ function renderMoon(daily){
 // Motor común de actividad: pesos aprobados para viento, mar, tiempo, mareas y luna.
 // Estimación orientativa para pesca desde costa; nunca garantiza capturas.
 const FISHING_WEIGHTS={wind:17.5,gust:7.5,direction:15,wave:20,tide:15,rain:8,airTemp:4,seaTemp:5,pressure:4,moon:4};
+function fishingTideEventMs(e,utcOffsetSeconds=forecast?.utcOffsetSeconds??3600){
+ const value=e?.time;
+ if(typeof value==="number")return value<1e12?value*1000:value;
+ const hasZone=v=>/[zZ]|[+-]\\d{2}:?\\d{2}$/.test(String(v||""));
+ const localDate=e?.localDate||dateOnly(e?.localTime||value),localClock=String(e?.localTime||value||"").match(/(\\d{1,2}):(\\d{2})/);
+ if(localDate&&localClock){const [y,mo,d]=String(localDate).split("-").map(Number);if([y,mo,d].every(Number.isFinite))return Date.UTC(y,mo-1,d,Number(localClock[1]),Number(localClock[2]))-(Number(utcOffsetSeconds)||3600)*1000;}
+ const parsed=Date.parse(value??"");
+ return Number.isFinite(parsed)?parsed:NaN;
+}
 function fishingTideState(extremes,date,time,nowMs=Date.now(),utcOffsetSeconds=forecast?.utcOffsetSeconds??3600){
- const events=(extremes||[]).map(e=>({type:tideType(e),ms:tideEventMs(e)})).filter(e=>e.type&&Number.isFinite(e.ms)).sort((a,b)=>a.ms-b.ms);
+ const events=(extremes||[]).map(e=>({type:tideType(e),ms:fishingTideEventMs(e,utcOffsetSeconds)})).filter(e=>e.type&&Number.isFinite(e.ms)).sort((a,b)=>a.ms-b.ms);
  let target=nowMs;
  if(date){const m=String(time||"12:00").match(/(\d{1,2}):(\d{2})/);if(m){const [y,mo,d]=String(date).split("-").map(Number);if([y,mo,d].every(Number.isFinite))target=Date.UTC(y,mo-1,d,Number(m[1]),Number(m[2]))-(Number(utcOffsetSeconds)||3600)*1000;}}
  const previous=[...events].reverse().find(e=>e.ms<=target),next=events.find(e=>e.ms>target);
