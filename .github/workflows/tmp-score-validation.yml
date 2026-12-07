@@ -17,10 +17,17 @@ jobs:
           const fs = require('node:fs');
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-            .filter(([, attrs]) => !/\bsrc\s*=/i.test(attrs))
-            .filter(([, attrs]) => !/\btype\s*=\s*["']?application\/(?:ld\+json|json|importmap)/i.test(attrs))
-            .map(([, , code]) => code.trim()).filter(Boolean);
+          const scripts = [];
+          let pos = 0;
+          while ((pos = html.indexOf('<script', pos)) >= 0) {
+            const openEnd = html.indexOf('>', pos);
+            const close = html.indexOf('</script>', openEnd);
+            if (openEnd < 0 || close < 0) throw new Error('Malformed script tag');
+            const attrs = html.slice(pos + 7, openEnd).toLowerCase();
+            const code = html.slice(openEnd + 1, close).trim();
+            if (!attrs.includes('src=') && !attrs.includes('application/ld+json') && !attrs.includes('application/json') && !attrs.includes('importmap') && code) scripts.push(code);
+            pos = close + 9;
+          }
           if (!scripts.length) throw new Error('No executable inline scripts found');
           scripts.forEach((code, i) => new vm.Script(code, { filename: 'inline-' + i + '.js' }));
           const start = html.indexOf('const FISHING_WEIGHTS=');
