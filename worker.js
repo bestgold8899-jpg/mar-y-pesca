@@ -1,0 +1,80 @@
+const LOCALITIES = {
+  "mdiq": "M’diq",
+  "martil": "Martil",
+  "fnideq": "Fnideq (Castillejos)",
+  "tanger": "Tánger",
+  "al-hoceima": "Al Hoceima",
+  "nador": "Nador",
+  "casablanca": "Casablanca",
+  "agadir": "Agadir",
+  "dakhla": "Dakhla",
+  "asilah": "Asilah",
+  "larache": "Larache",
+  "mehdia": "Mehdia",
+  "el-jadida": "El Jadida",
+  "safi": "Safi",
+  "essaouira": "Essaouira",
+  "sidi-ifni": "Sidi Ifni",
+  "tan-tan-plage": "Tan-Tan Plage",
+  "tarfaya": "Tarfaya",
+  "laayoune-plage": "Laayoune Plage"
+};
+
+function localityDescription(name) {
+  return `Consulta la previsión de pesca en ${name}, Marruecos: viento, rachas, oleaje, mareas y actividad de pesca para planificar tu salida.`;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const match = url.pathname.match(/^\\/localidades\\/([a-z0-9-]+)\\/?$/i);
+    const slug = match?.[1]?.toLowerCase();
+    const locality = slug ? LOCALITIES[slug] : null;
+
+    if (!locality || !["GET", "HEAD"].includes(request.method)) {
+      return env.ASSETS.fetch(request);
+    }
+
+    // Serve the main forecast application while keeping the clean locality URL in the browser.
+    const appUrl = new URL(request.url);
+    appUrl.pathname = "/";
+    const appRequest = new Request(appUrl.toString(), request);
+    const response = await env.ASSETS.fetch(appRequest);
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) {
+      return response;
+    }
+
+    const canonical = `https://marypesca.com/localidades/${slug}/`;
+    const title = `Previsión de pesca en ${locality} | Mar & Pesca`;
+    const description = localityDescription(locality);
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": title,
+      "description": description,
+      "url": canonical,
+      "inLanguage": "es",
+      "isPartOf": { "@type": "WebSite", "name": "Mar & Pesca", "url": "https://marypesca.com/" },
+      "about": {
+        "@type": "Place",
+        "name": locality,
+        "address": { "@type": "PostalAddress", "addressLocality": locality, "addressCountry": "MA" }
+      }
+    };
+
+    return new HTMLRewriter()
+      .on("title", { element(element) { element.setInnerContent(title); } })
+      .on('link[rel="canonical"]', { element(element) { element.setAttribute("href", canonical); } })
+      .on('meta[name="description"]', { element(element) { element.setAttribute("content", description); } })
+      .on('meta[property="og:title"]', { element(element) { element.setAttribute("content", title); } })
+      .on('meta[property="og:description"]', { element(element) { element.setAttribute("content", description); } })
+      .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", canonical); } })
+      .on('meta[name="twitter:title"]', { element(element) { element.setAttribute("content", title); } })
+      .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", description); } })
+      .on("head", { element(element) { element.append(
+        `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
+        { html: true }
+      ); } })
+      .transform(response);
+  }
+};
