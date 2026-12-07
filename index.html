@@ -460,7 +460,7 @@ function mpDateFromUrl(days){
  if(!token)return "";
  const fixed={"hoy":0,"manana":1,"pasado-manana":2};
  const offset=Object.prototype.hasOwnProperty.call(fixed,token)?fixed[token]:(/^[3-6]-dias$/.test(token)?Number(token[0]):-1);
- return offset>=0&&offset<7?(days[offset]?.date||""):"";
+ return offset>=0&&offset<7?(days.find(day=>mpMoroccoDateOffset(day.date)===offset)?.date||""):"";
 }
 function mpSyncDayUrl(){
  const offset=mpMoroccoDateOffset(selectedDate);
