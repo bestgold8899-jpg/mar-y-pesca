@@ -1,3 +1,4 @@
+
 name: Procesar oleaje Copernicus
 
 on:
@@ -20,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar herramientas
-        run: pip install copernicusmarine xarray netCDF4
+        run: pip install copernicusmarine xarray netCDF4 pandas
 
       - name: Descargar datos de oleaje
         env:
@@ -43,7 +44,13 @@ jobs:
             --file-format netcdf
 
       - name: Procesar datos a JSON
-        run: python scripts/procesar_oleaje.py
+        run: |
+          python scripts/procesar_oleaje.py \
+            --input prueba_dakhla_global.nc \
+            --output oleaje_dakhla.json \
+            --location dakhla \
+            --lat 23.70 \
+            --lon -15.90
 
       - name: Guardar resultados
         uses: actions/upload-artifact@v4
