@@ -1,0 +1,62 @@
+name: Temporary fishing-score validation
+on:
+  push:
+    branches:
+      - fishing-score-all-data
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check inline JavaScript and fishing-score logic
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+            .filter(([, attrs]) => !/\\bsrc\\s*=/i.test(attrs))
+            .filter(([, attrs]) => !/\\btype\\s*=\\s*["']?application\\/(?:ld\\+json|json|importmap)/i.test(attrs))
+            .map(([, , code]) => code.trim()).filter(Boolean);
+          if (!scripts.length) throw new Error('No executable inline scripts found');
+          scripts.forEach((code, i) => new vm.Script(code, { filename: 'inline-' + i + '.js' }));
+          const start = html.indexOf('const FISHING_WEIGHTS=');
+          const end = html.indexOf('function fishingInputForHour', start);
+          if (start < 0 || end < 0) throw new Error('Fishing scoring engine not found');
+          const engine = html.slice(start, end);
+          const context = {
+            num: v => v === null || v === undefined || v === '' ? null : (Number.isFinite(Number(v)) ? Number(v) : null),
+            forecast: { utcOffsetSeconds: 3600 },
+            dateOnly: v => String(v || '').slice(0, 10),
+            tideType: e => /high|plea/i.test(String(e && e.type || '')) ? 'high' : /low|baja/i.test(String(e && e.type || '')) ? 'low' : ''
+          };
+          const tests = `
+            const weightTotal = Object.values(FISHING_WEIGHTS).reduce((a,b)=>a+b,0);
+            if (weightTotal !== 100) throw new Error('Weights sum to ' + weightTotal + ', not 100');
+            const full = calculateFishingAssessment({wind:10,gust:15,windDirection:180,coastBearing:90,wave:0.5,wavePeriod:7,waveDirection:90,rain:0,rainProbability:5,airTemp:20,seaTemp:19,pressure:1015,tide:{score:85,progress:0.5},moonPhase:'full',moonIllumination:95});
+            if (!Number.isFinite(full.score) || full.score < 0 || full.score > 100 || full.factors.length !== 10) throw new Error('Full-factor assessment invalid');
+            const partial = calculateFishingAssessment({wind:10,wave:0.5});
+            if (!Number.isFinite(partial.score) || partial.factors.length !== 2) throw new Error('Missing optional values are not normalized correctly');
+            if (calculateFishingAssessment({wind:null,wave:0.5}).score !== null) throw new Error('Missing wind must not produce a score');
+            if (calculateFishingAssessment({wind:10,wave:null}).score !== null) throw new Error('Missing wave must not produce a score');
+            const low = {type:'low',time:'2026-12-07T00:00:00Z'};
+            const high = {type:'high',time:'2026-12-07T06:00:00Z'};
+            const tide = fishingTideState([low,high],'2026-12-07','04:00',Date.UTC(2026,11,7,3),3600);
+            if (!tide || tide.state !== 'rising' || tide.progress !== 0.5 || tide.score !== 100) throw new Error('Tide phase/timezone calculation invalid: ' + JSON.stringify(tide));
+            const waveE = fishingFactorScores({wind:10,wave:0.5,wavePeriod:7,waveDirection:90,coastBearing:90}).find(f=>f.key==='wave').score;
+            const waveW = fishingFactorScores({wind:10,wave:0.5,wavePeriod:7,waveDirection:270,coastBearing:90}).find(f=>f.key==='wave').score;
+            if (!(waveE > waveW)) throw new Error('Wave direction is not affecting the score');
+          `;
+          vm.runInNewContext(engine + tests, context);
+          const required = [
+            'rows.map(h=>fishingAssessmentForHour(h,selectedDate).assessment)',
+            'const result=fishingAssessmentForHour(h,selectedDate)',
+            'fishingAssessmentForHour(h,date).assessment',
+            'dayRows.map(h=>fishingAssessmentForHour(h,d?.date'
+          ];
+          for (const marker of required) if (!html.includes(marker)) throw new Error('Shared scoring path missing: ' + marker);
+          console.log('PASS: ' + scripts.length + ' inline scripts parsed; weights, normalization, missing-data guards, tide phase/timezone, wave direction and shared scoring paths validated.');
+          NODE
