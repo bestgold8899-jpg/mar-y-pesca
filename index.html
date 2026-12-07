@@ -868,7 +868,8 @@ const FISHING_WEIGHTS={wind:17.5,gust:7.5,direction:15,wave:20,tide:15,rain:8,ai
 function fishingTideEventMs(e,utcOffsetSeconds=forecast?.utcOffsetSeconds??3600){
  const value=e?.time;
  if(typeof value==="number")return value<1e12?value*1000:value;
- const hasZone=v=>/[zZ]|[+-]\\d{2}:?\\d{2}$/.test(String(v||""));
+ const valueText=String(value||"");
+ if(/[zZ]|[+-]\\d{2}:?\\d{2}$/.test(valueText)){const zoned=Date.parse(valueText);if(Number.isFinite(zoned))return zoned;}
  const localDate=e?.localDate||dateOnly(e?.localTime||value),localClock=String(e?.localTime||value||"").match(/(\\d{1,2}):(\\d{2})/);
  if(localDate&&localClock){const [y,mo,d]=String(localDate).split("-").map(Number);if([y,mo,d].every(Number.isFinite))return Date.UTC(y,mo-1,d,Number(localClock[1]),Number(localClock[2]))-(Number(utcOffsetSeconds)||3600)*1000;}
  const parsed=Date.parse(value??"");
