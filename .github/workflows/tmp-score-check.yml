@@ -16,13 +16,13 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-            .filter(([, attrs]) => !/\\bsrc\\s*=/i.test(attrs))
-            .filter(([, attrs]) => !/\\btype\\s*=\\s*["']?application\\/(?:ld\\+json|json|importmap)/i.test(attrs))
+          const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+            .filter(([, attrs]) => !/\bsrc\s*=/i.test(attrs))
+            .filter(([, attrs]) => !/\btype\s*=\s*["']?application\/(?:ld\+json|json|importmap)/i.test(attrs))
             .map(([, , code]) => code.trim())
             .filter(Boolean);
           if (!blocks.length) throw new Error('No executable inline scripts found');
-          fs.writeFileSync('/tmp/mar-pesca-inline.js', blocks.join('\\n;\\n'));
+          fs.writeFileSync('/tmp/mar-pesca-inline.js', blocks.join('\n;\n'));
           console.log('Inline script blocks:', blocks.length);
           NODE
       - name: Check JavaScript syntax
