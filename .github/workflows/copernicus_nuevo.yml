@@ -28,6 +28,12 @@ jobs:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUS_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUS_PASSWORD }}
         run: |
+          START_DATETIME=$(date -u -d "6 hours ago" "+%Y-%m-%d %H:%M:%S")
+          END_DATETIME=$(date -u -d "5 days" "+%Y-%m-%d %H:%M:%S")
+
+          echo "Inicio UTC: $START_DATETIME"
+          echo "Final UTC: $END_DATETIME"
+
           copernicusmarine subset \
             --dataset-id cmems_mod_glo_wav_anfc_0.083deg_PT3H-i \
             --variable VHM0 \
@@ -37,8 +43,8 @@ jobs:
             --maximum-longitude -15.70 \
             --minimum-latitude 23.50 \
             --maximum-latitude 23.90 \
-            --start-datetime "2026-11-05 12:00:00" \
-            --end-datetime "2026-11-05 18:00:00" \
+            --start-datetime "$START_DATETIME" \
+            --end-datetime "$END_DATETIME" \
             --output-directory . \
             --output-filename prueba_dakhla_global \
             --file-format netcdf
