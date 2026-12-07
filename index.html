@@ -446,6 +446,31 @@ let lang="es",forecast=null,tidePayload=null,wavePayload=null,selectedDate="";
 const AUTO_REFRESH_MS=30*60*1000; // Actualiza al expirar la caché meteorológica del Worker.
 let refreshInFlight=false,lastSuccessfulLoad=0,activeLocationId="",loadSequence=0;
 const $=id=>document.getElementById(id);
+const mpPathLocation=location.pathname.match(/^\/localidades\/([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase()||"";
+function mpMoroccoDateOffset(date){
+ const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ if(!date)return null;
+ const a=today.split("-").map(Number),b=String(date).split("-").map(Number);
+ if(a.length!==3||b.length!==3||a.some(v=>!Number.isFinite(v))||b.some(v=>!Number.isFinite(v)))return null;
+ return Math.round((Date.UTC(b[0],b[1]-1,b[2])-Date.UTC(a[0],a[1]-1,a[2]))/86400000);
+}
+function mpDayToken(offset){return ["hoy","manana","pasado-manana"][offset]||offset+"-dias";}
+function mpDateFromUrl(days){
+ const token=new URLSearchParams(location.search).get("dia");
+ if(!token)return "";
+ const fixed={"hoy":0,"manana":1,"pasado-manana":2};
+ const offset=Object.prototype.hasOwnProperty.call(fixed,token)?fixed[token]:(/^[3-6]-dias$/.test(token)?Number(token[0]):-1);
+ return offset>=0&&offset<7?(days.find(day=>mpMoroccoDateOffset(day.date)===offset)?.date||""):"";
+}
+function mpSyncDayUrl(){
+ const offset=mpMoroccoDateOffset(selectedDate);
+ if(offset===null||offset<0||offset>6)return;
+ const url=new URL(location.href);
+ url.searchParams.set("dia",mpDayToken(offset));
+ if(mpPathLocation)url.searchParams.delete("location");
+ else url.searchParams.set("location",$("location").value);
+ history.replaceState(null,"",url.pathname+url.search+url.hash);
+}
 function tr(k){return I18N[lang][k]||I18N.es[k]||k}
 function setStatus(msg,type=""){const e=$("status");e.textContent=msg;e.className="status "+type}
 function first(obj,paths){for(const p of paths){let v=obj;for(const k of p.split("."))v=v==null?undefined:v[k];if(v!==undefined&&v!==null)return v}return undefined}
@@ -593,7 +618,7 @@ function renderDays(){
  days.forEach(d=>{
   const el=document.createElement("div");el.className="day"+(d.date===selectedDate?" active":"");
   el.innerHTML=`<strong>${new Date(d.date+"T12:00:00").toLocaleDateString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":lang==="en"?"en-US":"es-ES",{weekday:"short"})}</strong><small>${d.date}</small><span class="icon">${weatherIcon(d.code,d.rain,d.cloud)}</span><b>${d.tmin==null&&d.tmax==null?tr("noData"):`${mpUnit(d.tmin,"temp",0)} / ${mpUnit(d.tmax,"temp",0)}`}</b><small>${d.wind==null?tr("noData"):`${mpUnit(d.wind,"wind",0)}`}</small><small>${d.rain==null?tr("noData"):`${mpUnit(d.rain,"rain",1)}`}</small>`;
-  el.onclick=()=>{selectedDate=d.date;renderAll()};host.appendChild(el);
+  el.onclick=()=>{selectedDate=d.date;mpSyncDayUrl();renderAll()};host.appendChild(el);
  });
 }
 function renderWeather(){
@@ -1000,7 +1025,7 @@ async function load({silent=false}={}){
   else if(locationChanged)wavePayload=null;
   if(results[3].status==="fulfilled")window.sstPayload=normalizeSST(results[3].value);
   else if(locationChanged)window.sstPayload=null;
-  if(!selectedDate||!(forecast?.days||[]).some(d=>d.date===selectedDate))selectedDate=forecast?.days?.[0]?.date||new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const urlRequestedDate=mpDateFromUrl(forecast?.days||[]);if(urlRequestedDate)selectedDate=urlRequestedDate;else if(!selectedDate||!(forecast?.days||[]).some(d=>d.date===selectedDate))selectedDate=forecast?.days?.[0]?.date||new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   try{renderAll();}catch(renderError){console.error("Mar & Pesca display error:",renderError);}
   // El mapa solo consulta todas las localidades cuando está cerca de entrar en pantalla.
    if(mapNearViewport||mapHasLoaded)loadFishingMap({silent:true});
@@ -1302,8 +1327,15 @@ if(fishingMapElement&&"IntersectionObserver" in window){
 }else{mapNearViewport=true;}
 $("mapRefresh").addEventListener("click",()=>loadFishingMap());
 $("language").addEventListener("change",e=>{const next=e.target.value;const target=new URL(next==="es"?"/":`/${next}/`,location.origin);const selected=$("location").value;if(selected)target.searchParams.set("location",selected);location.href=target.pathname+target.search;});
-$("location").addEventListener("change",()=>{selectedDate="";load()});
-const requestedLocation=new URLSearchParams(location.search).get("location");
+$("location").addEventListener("change",()=>{
+ selectedDate="";
+ if(mpPathLocation&&LOCATIONS[$("location").value]){
+  const next=new URL(location.href);next.pathname="/localidades/"+$("location").value+"/";next.searchParams.delete("location");location.href=next.pathname+next.search+next.hash;return;
+ }
+ const next=new URL(location.href);next.searchParams.set("location",$("location").value);history.replaceState(null,"",next.pathname+next.search+next.hash);
+ load();
+});
+const requestedLocation=mpPathLocation||new URLSearchParams(location.search).get("location");
 if(requestedLocation&&Object.prototype.hasOwnProperty.call(LOCATIONS,requestedLocation))$("location").value=requestedLocation;
 const pathLocale=location.pathname.match(/^\/(fr|en|ar)(?:\/|$)/)?.[1];
 $("language").value=pathLocale||"es";
