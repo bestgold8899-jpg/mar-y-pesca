@@ -27,7 +27,7 @@ function localityDescription(name) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const match = url.pathname.match(/^\\/localidades\\/([a-z0-9-]+)\\/?$/i);
+    const match = url.pathname.match(/^\/localidades\/([a-z0-9-]+)\/?$/i);
     const slug = match?.[1]?.toLowerCase();
     const locality = slug ? LOCALITIES[slug] : null;
 
