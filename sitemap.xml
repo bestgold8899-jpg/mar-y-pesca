@@ -1046,11 +1046,87 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/casablanca/" />
   </url>
   <url>
     <loc>https://marypesca.com/localidades/agadir/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/agadir/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/agadir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/agadir/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/agadir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/agadir/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/fr/localites/casablanca/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/casablanca/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/en/locations/casablanca/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/casablanca/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/ar/mawaqie/casablanca/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/casablanca/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/casablanca/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/fr/localites/agadir/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/agadir/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/agadir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/agadir/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/agadir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/agadir/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/en/locations/agadir/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/agadir/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/agadir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/agadir/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/agadir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/agadir/" />
+  </url>
+  <url>
+    <loc>https://marypesca.com/ar/mawaqie/agadir/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/agadir/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marypesca.com/fr/localites/agadir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://marypesca.com/en/locations/agadir/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://marypesca.com/ar/mawaqie/agadir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/agadir/" />
   </url>
 </urlset>
