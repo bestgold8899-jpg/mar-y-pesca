@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b132b">
+<title>Estado de conexiones | Mar & Pesca</title>
+<style>
+:root{color-scheme:dark;--bg:#0b132b;--panel:#1c2541;--line:#304363;--text:#f8fafc;--muted:#a0aec0;--blue:#38bdf8;--green:#4ade80;--red:#f87171;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 16px;margin-bottom:18px}
+h1{font-size:22px;color:var(--blue);margin:0}p{color:var(--muted);line-height:1.55}
+select,button{font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:11px}
+button{background:#2563eb;border:0;font-weight:700;cursor:pointer}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.controls select{flex:1;min-width:180px}
+#overall{padding:12px;border:1px solid var(--line);border-radius:10px;background:#151d36;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+.card h2{font-size:16px;margin:0 0 8px}.status{font-size:13px;font-weight:800}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.value{font-size:21px;font-weight:800;margin:9px 0 3px}.meta{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+footer{font-size:12px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<header><div><h1>Mar &amp; Pesca</h1><div class="meta">Panel privado de estado de las conexiones</div></div><a href="/">Volver a la web</a></header>
+<p>Consulta directamente las cuatro fuentes de M'diq o de otra localidad. El panel muestra si cada respuesta llega correctamente y si la API la marca como antigua.</p>
+<div class="controls">
+<select id="location" aria-label="Localidad">
+<option value="mdiq">M'diq</option><option value="martil">Martil</option><option value="fnideq">Fnideq</option><option value="tanger">Tánger</option><option value="al-hoceima">Al Hoceima</option><option value="nador">Nador</option><option value="casablanca">Casablanca</option><option value="agadir">Agadir</option><option value="dakhla">Dakhla</option><option value="asilah">Asilah</option><option value="larache">Larache</option><option value="mehdia">Mehdia</option><option value="el-jadida">El Jadida</option><option value="safi">Safi</option><option value="essaouira">Essaouira</option><option value="sidi-ifni">Sidi Ifni</option><option value="tan-tan-plage">Tan-Tan Plage</option><option value="tarfaya">Tarfaya</option><option value="laayoune-plage">Laayoune Plage</option>
+</select>
+<button id="refresh">Actualizar consultas</button>
+</div>
+<div id="overall" role="status">Preparado para consultar las fuentes.</div>
+<div class="cards" id="cards">
+<div class="card"><h2>Tiempo y presión</h2><div class="meta">Esperando consulta…</div></div>
+<div class="card"><h2>Mareas</h2><div class="meta">Esperando consulta…</div></div>
+<div class="card"><h2>Oleaje</h2><div class="meta">Esperando consulta…</div></div>
+<div class="card"><h2>Temperatura del mar (OSTIA)</h2><div class="meta">Esperando consulta…</div></div>
+</div>
+<footer>Este panel es informativo y consulta las mismas respuestas de la API que utiliza Mar &amp; Pesca. Una fuente puede responder correctamente y, aun así, devolver datos marcados como antiguos. Última comprobación: <span id="checked">—</span>.</footer>
+<script>
+const API="https://mar-pesca-api.bestgold8899.workers.dev";
+const places={
+"mdiq":[35.684,-5.326],"martil":[35.617,-5.275],"fnideq":[35.849,-5.357],"tanger":[35.779,-5.813],"al-hoceima":[35.249,-3.937],"nador":[35.168,-2.928],"casablanca":[33.599,-7.620],"agadir":[30.427,-9.598],"dakhla":[23.684,-15.958],"asilah":[35.465,-6.034],"larache":[35.193,-6.156],"mehdia":[34.256,-6.672],"el-jadida":[33.256,-8.508],"safi":[32.299,-9.237],"essaouira":[31.513,-9.770],"sidi-ifni":[29.379,-10.173],"tan-tan-plage":[28.493,-11.337],"tarfaya":[27.937,-12.927],"laayoune-plage":[27.100,-13.430]};
+const names=["Tiempo y presión","Mareas","Oleaje","Temperatura del mar (OSTIA)"];
+const esc=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function time(v){if(!v)return "No indicado";const d=new Date(v);return Number.isNaN(d.getTime())?esc(v):d.toLocaleString("es-MA",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Casablanca"})+" (hora Marruecos)";}
+async function get(url){const r=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});const j=await r.json();if(!r.ok||j.ok===false||j.error)throw Error(j.error||"HTTP "+r.status);return j;}
+function card(name,j,extra){const isStale=j.stale===true;const failed=j.__error;const state=failed?'<span class="bad">ERROR DE CONSULTA</span>':isStale?'<span class="warn">RESPUESTA ANTIGUA</span>':'<span class="ok">RESPUESTA CORRECTA · NO MARCADA COMO ANTIGUA</span>';const saved=j.savedAt||j.updatedAt||null;return '<section class="card"><h2>'+name+'</h2><div class="status">'+state+'</div><div class="value">'+esc(extra||j.source||"Conexión recibida")+'</div><div class="meta">Fuente: '+esc(j.source||"No indicada")+'<br>Último guardado: '+time(saved)+'<br>Fecha del dato: '+esc(j.date||"No indicada")+'<br>stale: '+esc(j.stale===undefined?"no informado":j.stale)+'<br>Advertencia: '+esc(j.warning||"Ninguna")+'<br>Error: '+esc(failed||j.error||"Ninguno")+'</div></section>';}
+async function run(){const id=document.getElementById("location").value,[lat,lng]=places[id];const urls=[
+API+"/api/forecast?location="+encodeURIComponent(id)+"&lat="+lat+"&lng="+lng+"&days=7",
+API+"/api/tides/month?location="+encodeURIComponent(id)+"&lat="+lat+"&lng="+lng+"&days=37",
+API+"/api/oleaje?location="+encodeURIComponent(id),
+API+"/api/temperatura-mar?location="+encodeURIComponent(id)];
+document.getElementById("overall").textContent="Consultando las cuatro fuentes para "+document.getElementById("location").selectedOptions[0].text+"…";
+document.getElementById("refresh").disabled=true;
+const results=await Promise.all(urls.map(async u=>{try{return await get(u)}catch(e){return {__error:e.message}}}));
+document.getElementById("cards").innerHTML=results.map((j,i)=>card(names[i],j,i===3&&j.temperature_c!=null?Number(j.temperature_c).toFixed(2)+" °C":i===0&&j.data?.current?.pressure_msl!=null?Number(j.data.current.pressure_msl).toFixed(1)+" hPa":j.message||j.source)).join("");
+const failures=results.filter(x=>x.__error).length,old=results.filter(x=>x.stale===true).length;
+document.getElementById("overall").innerHTML=failures?'<span class="bad">'+failures+' consulta(s) con error.</span>':old?'<span class="warn">Las cuatro consultas respondieron; '+old+' fuente(s) marcada(s) como antigua(s).</span>':'<span class="ok">Las cuatro consultas respondieron y ninguna está marcada como antigua.</span>';
+document.getElementById("checked").textContent=new Date().toLocaleString("es-MA",{timeZone:"Africa/Casablanca"});
+document.getElementById("refresh").disabled=false;}
+document.getElementById("refresh").addEventListener("click",run);run();
+</script>
+</body></html>
