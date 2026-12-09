@@ -1111,7 +1111,7 @@ async function load({silent=false}={}){
    const label=String(value.source||"").toLowerCase().includes("visual crossing")?"Visual Crossing":fallbackLabel;
    const time=value.savedAt?new Intl.DateTimeFormat(locale,{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Casablanca"}).format(new Date(value.savedAt)):"—";
    sourceTimes.push(`${label}: ${time}`);
-   if(value.stale)staleNames.push(label);
+   if(value.stale&&result!==results[3])staleNames.push(label); // La SST OSTIA puede publicarse con retraso; no marca como antigua la conexión global.
   });
   const message=success===4?tr("ok"):success>0?tr("partial"):tr("failed");
   const details=sourceTimes.length?` · ${tr("freshness")}: ${sourceTimes.join(" · ")}`:"";
