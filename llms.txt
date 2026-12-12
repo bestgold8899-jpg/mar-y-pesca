@@ -1,0 +1,65 @@
+# Mar & Pesca
+
+> Mar & Pesca is an independent multilingual website that helps anglers plan fishing trips along the coast of Morocco. It provides locality-based weather and marine forecasts, tide information, wave conditions, observed sea-surface temperature when available, and an indicative fishing-activity assessment.
+
+The main site languages are Spanish, French, English, and Arabic. Forecast values are dynamic and depend on the availability and freshness of the underlying data providers. Missing measurements must be treated as unavailable, not as zero or as an estimate.
+
+## Main pages
+
+- [Spanish forecast dashboard](https://marypesca.com/)
+- [French forecast dashboard](https://marypesca.com/fr/)
+- [English forecast dashboard](https://marypesca.com/en/)
+- [Arabic forecast dashboard](https://marypesca.com/ar/)
+- [Fishing locations directory](https://marypesca.com/localidades/)
+- [Fishing guides in Spanish](https://marypesca.com/guias)
+- [Fishing guides in French](https://marypesca.com/fr/guias/)
+- [Fishing guides in English](https://marypesca.com/en/guias/)
+- [Fishing guides in Arabic](https://marypesca.com/ar/guias/)
+- [About Mar & Pesca](https://marypesca.com/sobre-nosotros.html)
+- [Contact Mar & Pesca](https://marypesca.com/contacto.html)
+
+## Locality forecast pages
+
+The following Spanish locality URLs provide local coastal context and link to the forecast application:
+
+- [M’diq](https://marypesca.com/localidades/mdiq/)
+- [Martil](https://marypesca.com/localidades/martil/)
+- [Fnideq](https://marypesca.com/localidades/fnideq/)
+- [Tangier](https://marypesca.com/localidades/tanger/)
+- [Al Hoceima](https://marypesca.com/localidades/al-hoceima/)
+- [Nador](https://marypesca.com/localidades/nador/)
+- [Casablanca](https://marypesca.com/localidades/casablanca/)
+- [Agadir](https://marypesca.com/localidades/agadir/)
+- [Dakhla](https://marypesca.com/localidades/dakhla/)
+- [Asilah](https://marypesca.com/localidades/asilah/)
+- [Larache](https://marypesca.com/localidades/larache/)
+- [Mehdia](https://marypesca.com/localidades/mehdia/)
+- [Rabat](https://marypesca.com/localidades/rabat/)
+- [El Jadida](https://marypesca.com/localidades/el-jadida/)
+- [Safi](https://marypesca.com/localidades/safi/)
+- [Essaouira](https://marypesca.com/localidades/essaouira/)
+- [Sidi Ifni](https://marypesca.com/localidades/sidi-ifni/)
+- [Tan-Tan Plage](https://marypesca.com/localidades/tan-tan-plage/)
+- [Tarfaya](https://marypesca.com/localidades/tarfaya/)
+- [Laayoune Plage](https://marypesca.com/localidades/laayoune-plage/)
+
+## Fishing guides
+
+- [Baits for gilthead seabream](https://marypesca.com/guias/cebos-para-pescar-doradas/)
+- [How to bait a tita worm](https://marypesca.com/guias/como-cebar-tita/)
+- [Gilthead seabream surfcasting guide](https://marypesca.com/guias/como-pescar-doradas-surfcasting/)
+- [Surfcasting rigs for different seabeds](https://marypesca.com/guias/montajes-surfcasting-fondos/)
+
+## Data interpretation and limitations
+
+- Weather, wind, gusts, rainfall, pressure, waves, and tides refer to the selected place and date only when those fields are supplied by the relevant source.
+- The latest sea-surface temperature is an observation, not necessarily a forecast for the selected date. Its measurement date and source should be shown whenever available.
+- Fishing-activity scores are indicative assessments based on available inputs. They do not guarantee fish presence or catches.
+- Tide and moon information is contextual unless the displayed fishing assessment explicitly states otherwise.
+- Local coastal conditions can vary between beaches, bays, harbours, river mouths, and exposed headlands. A locality-wide forecast is not a substitute for checking the exact fishing spot and official safety guidance.
+
+## Discovery
+
+- [XML sitemap](https://marypesca.com/sitemap.xml)
+- [Robots policy](https://marypesca.com/robots.txt)
+
