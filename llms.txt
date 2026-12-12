@@ -34,7 +34,6 @@ The following Spanish locality URLs provide local coastal context and link to th
 - [Asilah](https://marypesca.com/localidades/asilah/)
 - [Larache](https://marypesca.com/localidades/larache/)
 - [Mehdia](https://marypesca.com/localidades/mehdia/)
-- [Rabat](https://marypesca.com/localidades/rabat/)
 - [El Jadida](https://marypesca.com/localidades/el-jadida/)
 - [Safi](https://marypesca.com/localidades/safi/)
 - [Essaouira](https://marypesca.com/localidades/essaouira/)
