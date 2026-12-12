@@ -1270,10 +1270,10 @@ function assistantResolveDate(question){
  return assistantLastDate||selectedDate||today;
 }
 function assistantBuildContext(source={}){
- const sourceForecast=source.forecastData!==undefined?source.forecastData:forecast,sourceTides=source.tideData!==undefined?source.tideData:tidePayload,sourceWaves=source.waveData!==undefined?source.waveData:wavePayload;
+ const sourceForecast=source.forecastData!==undefined?source.forecastData:forecast,sourceTides=source.tideData!==undefined?source.tideData:tidePayload,sourceWaves=source.waveData!==undefined?source.waveData:wavePayload,seaTemperatureObservation=source.seaTemperature!==undefined?source.seaTemperature:window.sstPayload;
  const locationCode=source.locationCode||$("location").value,targetDate=dateOnly(source.targetDate||selectedDate);
  const days=sourceForecast?.days||[];
- if(!days.length&&!sourceTides&&!sourceWaves)return null;
+ if(!days.length&&!sourceTides&&!sourceWaves&&num(seaTemperatureObservation?.temperature)===null)return null;
  const index=days.findIndex(day=>dateOnly(day.date)===targetDate);
  const relevantDays=index<0?[]:[days[index]],relevantDates=new Set(relevantDays.map(day=>day.date).filter(Boolean));
  if(targetDate)relevantDates.add(targetDate);
@@ -1282,7 +1282,7 @@ function assistantBuildContext(source={}){
   const date=day.date;if(!date)return;
   dailyForecastByDate[date]={temperature_min_c:num(day.tmin),temperature_max_c:num(day.tmax),wind_max_kmh:num(day.wind),gust_min_kmh:num(day.gustMin),gust_max_kmh:num(day.gustMax),precipitation_mm:num(day.rain),pressure_hpa:num(day.pressure),weather_code:day.code??null};
   const rows=allHours.filter(hour=>dateOnly(hour.time)===date);
-  if(rows.length)hourlyForecastByDate[date]=rows.slice(0,24).map(hour=>({time:hour.time,temperature_c:num(hour.temp),wind_kmh:num(hour.wind),gust_kmh:num(hour.gust),rain_mm:num(hourlyPrecipitation(hour)),wind_direction_deg:num(hour.dir)}));
+  if(rows.length)hourlyForecastByDate[date]=rows.slice(0,24).map(hour=>({time:hour.time,temperature_c:num(hour.temp),wind_kmh:num(hour.wind),gust_kmh:num(hour.gust),rain_mm:num(hourlyPrecipitation(hour)),wind_direction_deg:num(hour.dir),pressure_hpa:num(hour.pressure)}));
  });
  const offset=(sourceForecast?.utcOffsetSeconds??3600)*1000,waveRecords=sourceWaves?.records||[],wavesByDate={};
  for(const date of relevantDates){
@@ -1322,9 +1322,11 @@ function assistantBuildContext(source={}){
    // de evaluaciones horarias que inflan el contexto sin aportar al día seleccionado.
    if(date===targetDate)hourlyActivityAssessmentByDate[date]=hourlyAssessments;
   });
-  const hasData=Object.keys(dailyForecastByDate).length||Object.keys(hourlyForecastByDate).length||Object.keys(wavesByDate).length||Object.keys(tidesByDate).length||Object.keys(moonByDate).length;
+  const hasData=Object.keys(dailyForecastByDate).length||Object.keys(hourlyForecastByDate).length||Object.keys(wavesByDate).length||Object.keys(tidesByDate).length||Object.keys(moonByDate).length||num(seaTemperatureObservation?.temperature)!==null;
  if(!hasData)return null;
- return {selected_location:LOCATIONS[locationCode]?.name||locationCode,selected_location_code:locationCode,selected_date:targetDate||relevantDays[0]?.date||null,forecast_dates:relevantDays.map(day=>day.date).filter(Boolean),daily_forecast_by_date:dailyForecastByDate,hourly_forecast_by_date:hourlyForecastByDate,daily_activity_assessment_by_date:dailyActivityAssessmentByDate,hourly_activity_assessment_by_date:hourlyActivityAssessmentByDate,waves_by_date:wavesByDate,tides_by_date:tidesByDate,moon_by_date:moonByDate,tide_station:sourceTides?.station?.name||null,moon_current_phase:sourceTides?.conditions?.moonPhase||null,moon_current_illumination_percent:num(sourceTides?.conditions?.moonIllumination)};
+ const seaTemperature=num(seaTemperatureObservation?.temperature);
+ const seaTemperatureDate=dateOnly(seaTemperatureObservation?.date);
+ return {selected_location:LOCATIONS[locationCode]?.name||locationCode,selected_location_code:locationCode,selected_date:targetDate||relevantDays[0]?.date||null,forecast_dates:relevantDays.map(day=>day.date).filter(Boolean),daily_forecast_by_date:dailyForecastByDate,hourly_forecast_by_date:hourlyForecastByDate,daily_activity_assessment_by_date:dailyActivityAssessmentByDate,hourly_activity_assessment_by_date:hourlyActivityAssessmentByDate,waves_by_date:wavesByDate,tides_by_date:tidesByDate,moon_by_date:moonByDate,sea_temperature_observation:seaTemperature===null?null:{temperature_c:seaTemperature,date:seaTemperatureDate,source:seaTemperatureObservation?.source||null},tide_station:sourceTides?.station?.name||null,moon_current_phase:sourceTides?.conditions?.moonPhase||null,moon_current_illumination_percent:num(sourceTides?.conditions?.moonIllumination)};
 }
 function assistantLimitContext(context,maxChars=8500){
  if(!context||typeof context!=="object")return context;
