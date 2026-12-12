@@ -262,6 +262,7 @@ jobs:
           asilah|35.465|-6.034
           larache|35.193|-6.156
           mehdia|34.256|-6.672
+          rabat|34.0209|-6.8416
           el-jadida|33.256|-8.508
           safi|32.299|-9.237
           essaouira|31.513|-9.77
@@ -282,6 +283,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: oleaje-diecinueve-localidades
+          name: oleaje-veinte-localidades
           path: oleaje_*.json
           if-no-files-found: warn
