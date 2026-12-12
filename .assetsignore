@@ -1,1 +1,11 @@
+# Worker runtime and deployment configuration
 worker.js
+wrangler.jsonc
+
+# Backend code and data-processing scripts: keep in Git, not public assets
+assistant-worker/
+scripts/
+.github/
+
+# Diagnostic panel is not part of the public website
+estado-conexiones.html
