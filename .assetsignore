@@ -9,3 +9,12 @@ scripts/
 
 # Diagnostic panel is not part of the public website
 estado-conexiones.html
+
+# Local dependencies, credentials and development state
+**/node_modules
+**/.git
+**/.DS_Store
+.wrangler/
+.env
+.env.*
+.dev.vars*
