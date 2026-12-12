@@ -30,6 +30,8 @@ function getAllowedOrigins(env) {
     env.ALLOWED_ORIGIN || "https://mar-y-pesca.bestgold8899.workers.dev"
   );
   return new Set([
+    "https://marypesca.com",
+    "https://mar-y-pesca.bestgold8899.workers.dev",
     ...configured.split(",").map((value) => value.trim()).filter(Boolean),
     "http://localhost:3000",
     "http://127.0.0.1:5500"
