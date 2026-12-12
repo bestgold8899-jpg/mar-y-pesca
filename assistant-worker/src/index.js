@@ -1,18 +1,19 @@
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const DEFAULT_CACHE_TTL_SECONDS = 1800;
 const MAX_QUESTION_CHARS = 700;
+const MAX_REQUEST_BODY_BYTES = 65536;
 const MAX_CONTEXT_CHARS = 12000;
 const MAX_OUTPUT_TOKENS = 760;
 const MAX_HISTORY_MESSAGES = 12;
 const MAX_HISTORY_MESSAGE_CHARS = 1200;
-const CACHE_VERSION = 8;
+const CACHE_VERSION = 12;
 
 const ALLOWED_LANGUAGES = new Set(["es", "en", "fr", "ar"]);
 const ALLOWED_LOCATIONS = new Set([
   "mdiq", "martil", "fnideq", "tanger", "al-hoceima", "nador",
   "casablanca", "agadir", "dakhla", "asilah", "larache", "mehdia",
   "el-jadida", "safi", "essaouira", "sidi-ifni", "tan-tan-plage",
-  "tarfaya", "laayoune-plage", "rabat"
+  "tarfaya", "laayoune-plage"
 ]);
 
 const LANGUAGE_NAMES = {
@@ -23,14 +24,17 @@ const LANGUAGE_NAMES = {
 };
 
 const LIVE_QUESTION_PATTERN =
-  /weather|forecast|wind|gust|wave|swell|tide|sea state|moon|lunar|today|tomorrow|tonight|conditions|fishing activity|fishing score|best time|sea temperature|sst|viento|rachas|oleaje|olas|mareas|marea|luna|fase lunar|actividad de pesca|puntuacion|nota|mejor hora|mejores horas|temperatura del mar|condiciones|mañana|hoy|esta noche|tiempo|meteo|previsión|pronóstico|vent|houle|vagues|marée|lune|phase lunaire|activité de pêche|meilleure heure|température de la mer|demain|aujourd'hui|météo|طقس|رياح|أمواج|مد|قمر|حالة البحر|نشاط الصيد|أفضل وقت|درجة حرارة البحر|غدا|اليوم/i;
+  /weather|forecast|wind|gust|wave|swell|tide|sea state|moon|lunar|today|tomorrow|tonight|conditions|fishing activity|fishing score|activity score|score|best time|sea temperature|sst|pressure|atmospheric pressure|barometric|barometer|viento|rachas|oleaje|olas|mareas|marea|luna|fase lunar|actividad de pesca|puntuacion|nota|mejor hora|mejores horas|temperatura del mar|presion|barometrica|condiciones|manana|hoy|esta noche|tiempo|meteo|prevision|pronostico|vent|rafale|houle|vagues|maree|lune|phase lunaire|activite de peche|meilleure heure|temperature de la mer|pression|demain|aujourd.?hui|meteo|طقس|رياح|أمواج|مد|قمر|ضغط|الضغط الجوي|حالة البحر|نشاط الصيد|أفضل وقت|درجة حرارة البحر|غدا|اليوم/i;
+
+function isLiveQuestion(question) {
+  return LIVE_QUESTION_PATTERN.test(normalizeQuestion(question));
+}
 
 function getAllowedOrigins(env) {
-  const configured = String(
-    env.ALLOWED_ORIGIN || "https://mar-y-pesca.bestgold8899.workers.dev"
-  );
+  const configured = String(env.ALLOWED_ORIGIN || "");
   return new Set([
     "https://marypesca.com",
+    "https://www.marypesca.com",
     "https://mar-y-pesca.bestgold8899.workers.dev",
     ...configured.split(",").map((value) => value.trim()).filter(Boolean),
     "http://localhost:3000",
@@ -66,10 +70,52 @@ function json(data, status, headers = {}) {
 }
 
 function normalizeQuestion(value) {
-  return value.normalize("NFKC").toLocaleLowerCase()
+  const input = typeof value === "string" ? value : String(value ?? "");
+  return input.normalize("NFKC").toLocaleLowerCase()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ").trim();
+}
+
+function detectLanguage(question, fallback = "es") {
+  const normalized = normalizeQuestion(question);
+  const words = normalized.split(/\s+/).filter(Boolean);
+  const wordSet = new Set(words);
+
+  if (!normalized) return ALLOWED_LANGUAGES.has(fallback) ? fallback : "es";
+  if (/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/u.test(question)) return "ar";
+
+  const exactGreetings = {
+    en: ["hello", "hi", "hey", "hello there", "good morning", "good afternoon", "good evening", "how are you", "thank you", "thanks"],
+    fr: ["bonjour", "salut", "bonsoir", "bonne nuit", "merci", "comment allez vous", "ca va", "s il vous plait"],
+    es: ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "que tal", "como estas", "gracias"],
+    ar: ["salam", "assalamu alaikum", "marhaba"]
+  };
+  for (const [language, greetings] of Object.entries(exactGreetings)) {
+    if (greetings.includes(normalized)) return language;
+  }
+
+  const vocabulary = {
+    en: ["hello", "hi", "hey", "please", "thanks", "thank", "what", "where", "when", "why", "how", "who", "the", "you", "your", "are", "is", "was", "were", "can", "could", "would", "should", "do", "does", "did", "have", "has", "my", "me", "we", "they", "and", "but", "with", "for", "from", "today", "tomorrow", "yesterday", "fishing", "fish", "sea", "wind", "waves", "tide", "weather", "forecast", "best", "time", "conditions", "good", "morning", "afternoon", "evening", "tell", "explain"],
+    fr: ["bonjour", "salut", "bonsoir", "merci", "svp", "comment", "pourquoi", "quand", "quel", "quelle", "quels", "quelles", "qui", "quoi", "je", "tu", "vous", "nous", "mon", "ma", "mes", "le", "la", "les", "des", "une", "un", "et", "est", "sont", "pour", "avec", "dans", "sur", "mais", "pas", "peux", "peut", "faire", "fait", "aujourd hui", "demain", "hier", "peche", "poisson", "mer", "vent", "vagues", "maree", "meteo", "previsions", "meilleur", "meilleure", "heure", "conditions", "explique", "donne"],
+    es: ["hola", "buenas", "buenos", "gracias", "por", "favor", "como", "donde", "cuando", "porque", "que", "quien", "cual", "cuales", "quiero", "puedes", "puedo", "necesito", "tengo", "tienes", "esta", "estan", "es", "son", "para", "con", "una", "uno", "unos", "unas", "los", "las", "del", "pero", "hoy", "manana", "ayer", "pesca", "pescado", "pez", "mar", "viento", "olas", "mareas", "marea", "tiempo", "prevision", "mejor", "hora", "condiciones", "explica", "dime", "quieres", "hacer"]
+  };
+
+  const scores = { en: 0, fr: 0, es: 0 };
+  for (const [language, terms] of Object.entries(vocabulary)) {
+    for (const term of terms) {
+      if (term.includes(" ")) {
+        if (normalized.includes(term)) scores[language] += 2;
+      } else if (wordSet.has(term)) {
+        scores[language] += 1;
+      }
+    }
+  }
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const best = ranked[0];
+  const second = ranked[1];
+  if (best[1] > 0 && best[1] > second[1]) return best[0];
+  return ALLOWED_LANGUAGES.has(fallback) ? fallback : "es";
 }
 
 function stableStringify(value) {
@@ -133,9 +179,11 @@ function buildContextDigest(context, date) {
   const availability = {
     weather: hasNumericField(dailyWeather, [
       "temperature_min_c", "temperature_max_c", "wind_max_kmh",
-      "gust_min_kmh", "gust_max_kmh", "precipitation_mm", "pressure_hpa"
+      "gust_min_kmh", "gust_max_kmh", "precipitation_mm",
+      "pressure_hpa", "pressure_msl", "pressure", "pressure_msl_hpa", "surface_pressure_hpa"
     ]) || hourlyWeather.some((row) => hasNumericField(row, [
-      "temperature_c", "wind_kmh", "gust_kmh", "rain_mm", "wind_direction_deg"
+      "temperature_c", "wind_kmh", "gust_kmh", "rain_mm", "wind_direction_deg",
+      "pressure_hpa", "pressure_msl", "pressure", "pressure_msl_hpa", "surface_pressure_hpa"
     ])),
     waves: hasNumericField(waves, [
       "height_min_m", "height_max_m", "period_min_s", "period_max_s", "mean_direction_deg"
@@ -335,7 +383,25 @@ export default {
 
     let body;
     try {
-      body = await request.json();
+      const declaredLength = Number(request.headers.get("Content-Length") || 0);
+      if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BODY_BYTES) {
+        return json({
+          ok: false,
+          code: "REQUEST_TOO_LARGE",
+          error: "Request body is too large."
+        }, 413, headers);
+      }
+
+      const rawBody = await request.text();
+      const bodyBytes = new TextEncoder().encode(rawBody).byteLength;
+      if (bodyBytes > MAX_REQUEST_BODY_BYTES) {
+        return json({
+          ok: false,
+          code: "REQUEST_TOO_LARGE",
+          error: "Request body is too large."
+        }, 413, headers);
+      }
+      body = JSON.parse(rawBody);
     } catch {
       return json({ ok: false, code: "INVALID_JSON", error: "Request body must be valid JSON." }, 400, headers);
     }
@@ -345,7 +411,8 @@ export default {
     }
 
     const question = typeof body.question === "string" ? body.question.trim() : "";
-    const language = ALLOWED_LANGUAGES.has(body.language) ? body.language : "es";
+    const requestedLanguage = ALLOWED_LANGUAGES.has(body.language) ? body.language : "es";
+    const language = detectLanguage(question, requestedLanguage);
     const location = typeof body.location === "string" && ALLOWED_LOCATIONS.has(body.location)
       ? body.location : "";
     const date = typeof body.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.date)
@@ -369,23 +436,13 @@ export default {
       }, 400, headers);
     }
 
-    let contextText = "";
-    try {
-      contextText = context ? stableStringify(context) : "";
-    } catch (error) {
-      console.error("Assistant context serialization failed:", error);
-      return json({ ok: false, code: "INVALID_CONTEXT", error: "Forecast context could not be read." }, 400, headers);
-    }
-
-    if (contextText.length > MAX_CONTEXT_CHARS) {
-      return json({ ok: false, code: "CONTEXT_TOO_LARGE", error: "Forecast context is too large." }, 413, headers);
-    }
-
     const contextMatchesRequest = !context || (
       context.selected_date === date &&
       context.selected_location_code === location
     );
-    if (!contextMatchesRequest && LIVE_QUESTION_PATTERN.test(question)) {
+    const liveQuestion = isLiveQuestion(question);
+
+    if (!contextMatchesRequest && liveQuestion) {
       return json({
         ok: false,
         code: "CONTEXT_MISMATCH",
@@ -393,10 +450,19 @@ export default {
       }, 409, headers);
     }
     const safeContext = contextMatchesRequest ? context : null;
-
     const digest = safeContext ? buildContextDigest(safeContext, date) : null;
+    const digestText = digest ? stableStringify(digest) : "";
+
+    if (digestText.length > MAX_CONTEXT_CHARS) {
+      return json({
+        ok: false,
+        code: "CONTEXT_TOO_LARGE",
+        error: "The summarized forecast context is too large."
+      }, 413, headers);
+    }
+
     const liveDataAvailable = digest ? hasAnyDigestData(digest) : false;
-    if (!liveDataAvailable && LIVE_QUESTION_PATTERN.test(question)) {
+    if (!liveDataAvailable && liveQuestion) {
       return json({
         ok: true,
         answer: getMissingDataAnswer(language),
@@ -413,7 +479,7 @@ export default {
       language,
       location,
       date,
-      context: safeContext || null,
+      context: digest,
       history
     });
     const cacheKey = "assistant:v" + CACHE_VERSION + ":" + await sha256(cacheMaterial);
