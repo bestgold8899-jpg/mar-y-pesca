@@ -7,7 +7,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/localidades/*"]
+    "run_worker_first": ["/localidades/*", "/fr/localites/*", "/en/locations/*", "/ar/mawaqie/*"]
   },
   "previews": {}
 }
