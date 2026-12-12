@@ -25,6 +25,43 @@ function localityDescription(name) {
   return `Consulta la previsión de pesca en ${name}, Marruecos: viento, rachas, oleaje, mareas y actividad de pesca para planificar tu salida.`;
 }
 
+
+async function buildLocalitySeoSection(env, request, slug, locality) {
+  try {
+    // The standalone locality page contains human-written local context.
+    // Reuse that same public content in the forecast app response so users
+    // and crawlers receive the same location-specific HTML.
+    const detailUrl = new URL(`/localidades/${slug}/index.html`, request.url);
+    const detailResponse = await env.ASSETS.fetch(
+      new Request(detailUrl.toString(), { method: "GET" })
+    );
+
+    if (!detailResponse.ok ||
+        !detailResponse.headers.get("content-type")?.includes("text/html")) {
+      return "";
+    }
+
+    const detailHtml = await detailResponse.text();
+    const lead = detailHtml.match(/<p class="lead">([\\s\\S]*?)<\\/p>/i)?.[1]?.trim() || "";
+    const localSection = detailHtml.match(
+      /<section class="panel">\\s*<h2>Información local para planificar tu salida<\\/h2>([\\s\\S]*?)<\\/section>/i
+    )?.[1] || "";
+    const localParagraph = localSection.match(/<p>([\\s\\S]*?)<\\/p>/i)?.[1]?.trim() || "";
+
+    if (!lead && !localParagraph) return "";
+
+    const heading = `Información local para planificar tu salida en ${locality}`;
+    return `<section class="seo-content" aria-labelledby="localitySeoHeading">
+      <h2 id="localitySeoHeading">${heading}</h2>
+      ${lead ? `<p>${lead}</p>` : ""}
+      ${localParagraph ? `<p>${localParagraph}</p>` : ""}
+    </section>`;
+  } catch (error) {
+    console.error("Locality content could not be loaded:", error?.message || error);
+    return "";
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -48,6 +85,7 @@ export default {
     const canonical = `https://marypesca.com/localidades/${slug}/`;
     const title = `Previsión de pesca en ${locality} | Mar & Pesca`;
     const description = localityDescription(locality);
+    const localitySeoSection = await buildLocalitySeoSection(env, request, slug, locality);
     const schema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -77,6 +115,11 @@ export default {
       .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", canonical); } })
       .on('meta[name="twitter:title"]', { element(element) { element.setAttribute("content", title); } })
       .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", description); } })
+      .on(".faq", { element(element) {
+        if (localitySeoSection) {
+          element.after(localitySeoSection, { html: true });
+        }
+      } })
       .on("head", { element(element) { element.append(
         `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
         { html: true }
