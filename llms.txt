@@ -42,6 +42,105 @@ The following Spanish locality URLs provide local coastal context and link to th
 - [Tarfaya](https://marypesca.com/localidades/tarfaya/)
 - [Laayoune Plage](https://marypesca.com/localidades/laayoune-plage/)
 
+## Localized locality forecast pages
+
+Locality pages are available in Spanish, French, English and Arabic. When supported source data is available, the first HTML response includes a dated weather summary and a separately labelled observed sea-temperature value.
+
+### M’diq
+- [Français](https://marypesca.com/fr/localites/mdiq/)
+- [English](https://marypesca.com/en/locations/mdiq/)
+- [العربية](https://marypesca.com/ar/mawaqie/mdiq/)
+
+### Martil
+- [Français](https://marypesca.com/fr/localites/martil/)
+- [English](https://marypesca.com/en/locations/martil/)
+- [العربية](https://marypesca.com/ar/mawaqie/martil/)
+
+### Fnideq
+- [Français](https://marypesca.com/fr/localites/fnideq/)
+- [English](https://marypesca.com/en/locations/fnideq/)
+- [العربية](https://marypesca.com/ar/mawaqie/fnideq/)
+
+### Tangier
+- [Français](https://marypesca.com/fr/localites/tanger/)
+- [English](https://marypesca.com/en/locations/tanger/)
+- [العربية](https://marypesca.com/ar/mawaqie/tanger/)
+
+### Al Hoceima
+- [Français](https://marypesca.com/fr/localites/al-hoceima/)
+- [English](https://marypesca.com/en/locations/al-hoceima/)
+- [العربية](https://marypesca.com/ar/mawaqie/al-hoceima/)
+
+### Nador
+- [Français](https://marypesca.com/fr/localites/nador/)
+- [English](https://marypesca.com/en/locations/nador/)
+- [العربية](https://marypesca.com/ar/mawaqie/nador/)
+
+### Casablanca
+- [Français](https://marypesca.com/fr/localites/casablanca/)
+- [English](https://marypesca.com/en/locations/casablanca/)
+- [العربية](https://marypesca.com/ar/mawaqie/casablanca/)
+
+### Agadir
+- [Français](https://marypesca.com/fr/localites/agadir/)
+- [English](https://marypesca.com/en/locations/agadir/)
+- [العربية](https://marypesca.com/ar/mawaqie/agadir/)
+
+### Dakhla
+- [Français](https://marypesca.com/fr/localites/dakhla/)
+- [English](https://marypesca.com/en/locations/dakhla/)
+- [العربية](https://marypesca.com/ar/mawaqie/dakhla/)
+
+### Asilah
+- [Français](https://marypesca.com/fr/localites/asilah/)
+- [English](https://marypesca.com/en/locations/asilah/)
+- [العربية](https://marypesca.com/ar/mawaqie/asilah/)
+
+### Larache
+- [Français](https://marypesca.com/fr/localites/larache/)
+- [English](https://marypesca.com/en/locations/larache/)
+- [العربية](https://marypesca.com/ar/mawaqie/larache/)
+
+### Mehdia
+- [Français](https://marypesca.com/fr/localites/mehdia/)
+- [English](https://marypesca.com/en/locations/mehdia/)
+- [العربية](https://marypesca.com/ar/mawaqie/mehdia/)
+
+### El Jadida
+- [Français](https://marypesca.com/fr/localites/el-jadida/)
+- [English](https://marypesca.com/en/locations/el-jadida/)
+- [العربية](https://marypesca.com/ar/mawaqie/el-jadida/)
+
+### Safi
+- [Français](https://marypesca.com/fr/localites/safi/)
+- [English](https://marypesca.com/en/locations/safi/)
+- [العربية](https://marypesca.com/ar/mawaqie/safi/)
+
+### Essaouira
+- [Français](https://marypesca.com/fr/localites/essaouira/)
+- [English](https://marypesca.com/en/locations/essaouira/)
+- [العربية](https://marypesca.com/ar/mawaqie/essaouira/)
+
+### Sidi Ifni
+- [Français](https://marypesca.com/fr/localites/sidi-ifni/)
+- [English](https://marypesca.com/en/locations/sidi-ifni/)
+- [العربية](https://marypesca.com/ar/mawaqie/sidi-ifni/)
+
+### Tan-Tan Plage
+- [Français](https://marypesca.com/fr/localites/tan-tan-plage/)
+- [English](https://marypesca.com/en/locations/tan-tan-plage/)
+- [العربية](https://marypesca.com/ar/mawaqie/tan-tan-plage/)
+
+### Tarfaya
+- [Français](https://marypesca.com/fr/localites/tarfaya/)
+- [English](https://marypesca.com/en/locations/tarfaya/)
+- [العربية](https://marypesca.com/ar/mawaqie/tarfaya/)
+
+### Laayoune Plage
+- [Français](https://marypesca.com/fr/localites/laayoune-plage/)
+- [English](https://marypesca.com/en/locations/laayoune-plage/)
+- [العربية](https://marypesca.com/ar/mawaqie/laayoune-plage/)
+
 ## Fishing guides
 
 - [Baits for gilthead seabream](https://marypesca.com/guias/cebos-para-pescar-doradas/)
