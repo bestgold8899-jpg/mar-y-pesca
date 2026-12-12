@@ -83,7 +83,9 @@ export default {
     const canonical = `https://marypesca.com/localidades/${slug}/`;
     const title = `Previsión de pesca en ${locality} | Mar & Pesca`;
     const description = localityDescription(locality);
-    const localitySeoSection = await buildLocalitySeoSection(env, request, slug, locality);
+    const localitySeoSection = request.method === "GET"
+      ? await buildLocalitySeoSection(env, request, slug, locality)
+      : "";
     const schema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -96,6 +98,13 @@ export default {
         "@type": "Place",
         "name": locality,
         "address": { "@type": "PostalAddress", "addressLocality": locality, "addressCountry": "MA" }
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://marypesca.com/" },
+          { "@type": "ListItem", "position": 2, "name": locality, "item": canonical }
+        ]
       }
     };
 
