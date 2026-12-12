@@ -1,4 +1,4 @@
-name: Prueba Copernicus Marine
+name: Actualizar oleaje Copernicus Marine
 
 on:
   workflow_dispatch:
