@@ -12,7 +12,7 @@ const ALLOWED_LOCATIONS = new Set([
   "mdiq", "martil", "fnideq", "tanger", "al-hoceima", "nador",
   "casablanca", "agadir", "dakhla", "asilah", "larache", "mehdia",
   "el-jadida", "safi", "essaouira", "sidi-ifni", "tan-tan-plage",
-  "tarfaya", "laayoune-plage"
+  "tarfaya", "laayoune-plage", "rabat"
 ]);
 
 const LANGUAGE_NAMES = {
