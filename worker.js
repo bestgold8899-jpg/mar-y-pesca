@@ -104,7 +104,7 @@ function extractSeaTemperature(raw) {
   return {temperature,date,source:typeof p?.source==="string"?p.source:typeof p?.fuente==="string"?p.fuente:null};
 }
 async function fetchJsonWithTimeout(url) {
-  const response=await fetch(url,{method:"GET",headers:{Accept:"application/json"},signal:AbortSignal.timeout(4500)});
+  const response=await fetch(url,{method:"GET",headers:{Accept:"application/json"},signal:AbortSignal.timeout(3000)});
   if(!response.ok)throw new Error("API request failed with HTTP "+response.status);
   const data=await response.json();
   if(!data||typeof data!=="object"||data.ok===false||data.error)throw new Error("API returned no usable data");
@@ -113,7 +113,7 @@ async function fetchJsonWithTimeout(url) {
 async function loadLocalityData(slug) {
   const coordinates=LOCALITY_COORDINATES[slug];
   if(!coordinates)return null;
-  const key=new Request("https://marypesca.com/__mp_internal_cache/locality-forecast/"+slug+"/v1");
+  const key=new Request("https://marypesca.com/__mp_internal_cache/locality-forecast/"+slug+"/v2");
   const cache=typeof caches!=="undefined"?caches.default:null;
   if(cache) {
     try {
@@ -134,7 +134,7 @@ async function loadLocalityData(slug) {
   if(!forecast&&!seaTemperature)return null;
   if(cache) {
     try {
-      await cache.put(key,new Response(JSON.stringify(result),{headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"public, max-age=900"}}));
+      await cache.put(key,new Response(JSON.stringify(result),{headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"public, max-age=3600"}}));
     } catch(error) { console.error("Locality SSR cache write failed:",error?.message||error); }
   }
   return result;
@@ -166,7 +166,7 @@ function buildLocalityDataSection(data,locality) {
   const sstNote=s?"<p>Medición realizada el <time datetime=\""+escapeHtml(s.date)+"\">"+escapeHtml(s.date)+"</time>"+(s.source?". Fuente: "+escapeHtml(s.source):".")+" Esta es una observación, no una previsión para la fecha seleccionada.</p>":"";
   const html='<section class="seo-content" aria-labelledby="liveForecastHeading"><h2 id="liveForecastHeading">Datos disponibles de '+escapeHtml(locality)+'</h2>'+(items.length?'<h3>Previsión meteorológica</h3><dl>'+makeList(items)+'</dl>'+forecastNote:"")+(measured.length?'<h3>Observación de temperatura del mar</h3><dl>'+makeList(measured)+'</dl>'+sstNote:"")+'<p>Los datos se muestran únicamente cuando la fuente devuelve un valor válido. La previsión es orientativa y puede actualizarse; comprueba siempre las condiciones antes de salir.</p></section>';
   const variables=[...items,...measured].map(item=>({"@type":"PropertyValue",name:item.schemaName,value:item.schemaValue,unitText:item.unit}));
-  const schema={"@context":"https://schema.org","@type":"Dataset","name":"Datos meteorológicos y marítimos de "+locality+" — Mar & Pesca","description":"Resumen de datos disponibles para "+locality+", Marruecos. Las mediciones observadas y los valores de previsión se identifican por separado.","spatialCoverage":{"@type":"Place","name":locality,"address":{"@type":"PostalAddress","addressLocality":locality,"addressCountry":"MA"}},"variableMeasured":variables,...(f?{temporalCoverage:f.date}:{})};
+  const schema={"@context":"https://schema.org","@type":"Dataset","name":"Datos meteorológicos y marítimos de "+locality+" — Mar & Pesca","description":"Resumen de datos disponibles para "+locality+", Marruecos. Las mediciones observadas y los valores de previsión se identifican por separado.","spatialCoverage":{"@type":"Place","name":locality,"address":{"@type":"PostalAddress","addressLocality":locality,"addressCountry":"MA"}},"variableMeasured":variables,...(f&&(!s||s.date===f.date)?{temporalCoverage:f.date}:{})};
   return {html,schema};
 }
 
