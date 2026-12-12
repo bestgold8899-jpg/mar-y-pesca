@@ -145,28 +145,42 @@ function escapeHtml(value) {
 function formatMetric(value,decimals=1) {
   return Number(value).toLocaleString("en-US",{maximumFractionDigits:decimals,useGrouping:false});
 }
-function buildLocalityDataSection(data,locality) {
+function buildLocalityDataSection(data,locality,language="es") {
   if(!data||(!data.forecast&&!data.seaTemperature))return {html:"",schema:null};
+  const copy={
+    es:{title:"Datos disponibles de ",forecastHeading:"Previsión meteorológica",seaHeading:"Observación de temperatura del mar",temperature:"Temperatura del aire",wind:"Viento máximo previsto",gust:"Racha máxima prevista",rain:"Precipitación prevista",pressure:"Presión atmosférica media",seaTemp:"Última temperatura del mar observada",forecastDate:"Fecha de la previsión: ",source:"Fuente: ",stale:" La fuente indica que esta respuesta procede de datos en caché.",updated:" Última actualización registrada: ",measured:"Medición realizada el ",observation:" Esta es una observación, no una previsión para la fecha seleccionada.",disclaimer:"Los datos se muestran únicamente cuando la fuente devuelve un valor válido. La previsión es orientativa y puede actualizarse; comprueba siempre las condiciones antes de salir.",schemaName:"Datos meteorológicos y marítimos de ",schemaDescription:"Resumen de datos disponibles para "},
+    fr:{title:"Données disponibles pour ",forecastHeading:"Prévisions météorologiques",seaHeading:"Observation de la température de la mer",temperature:"Température de l’air",wind:"Vent maximal prévu",gust:"Rafale maximale prévue",rain:"Précipitations prévues",pressure:"Pression atmosphérique moyenne",seaTemp:"Dernière température de la mer observée",forecastDate:"Date de prévision : ",source:"Source : ",stale:" La source indique que cette réponse provient de données en cache.",updated:" Dernière mise à jour enregistrée : ",measured:"Mesure effectuée le ",observation:" Il s’agit d’une observation, et non d’une prévision pour la date sélectionnée.",disclaimer:"Les données sont affichées uniquement lorsque la source fournit une valeur valide. Les prévisions sont indicatives et peuvent être mises à jour ; vérifiez toujours les conditions avant de partir.",schemaName:"Données météo et marines de ",schemaDescription:"Résumé des données disponibles pour "},
+    en:{title:"Available data for ",forecastHeading:"Weather forecast",seaHeading:"Sea-temperature observation",temperature:"Air temperature",wind:"Maximum forecast wind",gust:"Maximum forecast gust",rain:"Forecast precipitation",pressure:"Mean atmospheric pressure",seaTemp:"Latest observed sea temperature",forecastDate:"Forecast date: ",source:"Source: ",stale:" The source indicates that this response comes from cached data.",updated:" Last recorded update: ",measured:"Measurement made on ",observation:" This is an observation, not a forecast for the selected date.",disclaimer:"Values are shown only when the source returns a valid value. Forecasts are indicative and may be updated; always check conditions before setting out.",schemaName:"Weather and marine data for ",schemaDescription:"Summary of available data for "},
+    ar:{title:"البيانات المتاحة في ",forecastHeading:"توقعات الطقس",seaHeading:"رصد درجة حرارة البحر",temperature:"درجة حرارة الهواء",wind:"أقصى سرعة متوقعة للرياح",gust:"أقصى هبّة رياح متوقعة",rain:"الأمطار المتوقعة",pressure:"متوسط الضغط الجوي",seaTemp:"أحدث درجة حرارة مرصودة للبحر",forecastDate:"تاريخ التوقعات: ",source:"المصدر: ",stale:" تشير جهة المصدر إلى أن هذه البيانات مسترجعة من ذاكرة التخزين المؤقت.",updated:" آخر تحديث مسجل: ",measured:"تم القياس في ",observation:" هذه قراءة مرصودة وليست توقعاً لتاريخ التوقعات المحدد.",disclaimer:"تُعرض القيم فقط عندما يوفر المصدر قيمة صالحة. التوقعات إرشادية وقد تتغير؛ تحقق دائماً من الظروف قبل الانطلاق.",schemaName:"بيانات الطقس والبحر في ",schemaDescription:"ملخص البيانات المتاحة في "}
+  };
+  const t=copy[language]||copy.es;
   const f=data.forecast,s=data.seaTemperature,items=[],measured=[];
   if(f) {
     if(f.temperatureMin!==null||f.temperatureMax!==null) {
       const min=f.temperatureMin===null?"—":formatMetric(f.temperatureMin)+" °C";
       const max=f.temperatureMax===null?"—":formatMetric(f.temperatureMax)+" °C";
-      items.push({label:"Temperatura del aire",value:min+" – "+max,schemaValue:[f.temperatureMin,f.temperatureMax].filter(v=>v!==null).join("–"),unit:"°C",schemaName:"Air temperature"});
+      items.push({label:t.temperature,value:min+" – "+max,schemaValue:[f.temperatureMin,f.temperatureMax].filter(v=>v!==null).join("–"),unit:"°C",schemaName:t.temperature});
     }
-    if(f.windMax!==null)items.push({label:"Viento máximo previsto",value:formatMetric(f.windMax)+" km/h",schemaValue:f.windMax,unit:"km/h",schemaName:"Maximum forecast wind speed"});
-    if(f.gustMax!==null)items.push({label:"Racha máxima prevista",value:formatMetric(f.gustMax)+" km/h",schemaValue:f.gustMax,unit:"km/h",schemaName:"Maximum forecast wind gust"});
-    if(f.precipitation!==null)items.push({label:"Precipitación prevista",value:formatMetric(f.precipitation)+" mm",schemaValue:f.precipitation,unit:"mm",schemaName:"Forecast precipitation"});
-    if(f.pressure!==null)items.push({label:"Presión atmosférica media",value:formatMetric(f.pressure)+" hPa",schemaValue:f.pressure,unit:"hPa",schemaName:"Mean atmospheric pressure"});
+    if(f.windMax!==null)items.push({label:t.wind,value:formatMetric(f.windMax)+" km/h",schemaValue:f.windMax,unit:"km/h",schemaName:t.wind});
+    if(f.gustMax!==null)items.push({label:t.gust,value:formatMetric(f.gustMax)+" km/h",schemaValue:f.gustMax,unit:"km/h",schemaName:t.gust});
+    if(f.precipitation!==null)items.push({label:t.rain,value:formatMetric(f.precipitation)+" mm",schemaValue:f.precipitation,unit:"mm",schemaName:t.rain});
+    if(f.pressure!==null)items.push({label:t.pressure,value:formatMetric(f.pressure)+" hPa",schemaValue:f.pressure,unit:"hPa",schemaName:t.pressure});
   }
-  if(s)measured.push({label:"Última temperatura del mar observada",value:formatMetric(s.temperature)+" °C",schemaValue:s.temperature,unit:"°C",schemaName:"Observed sea surface temperature"});
+  if(s)measured.push({label:t.seaTemp,value:formatMetric(s.temperature)+" °C",schemaValue:s.temperature,unit:"°C",schemaName:t.seaTemp});
   if(!items.length&&!measured.length)return {html:"",schema:null};
   const makeList=list=>list.map(item=>"<div><dt>"+escapeHtml(item.label)+"</dt><dd>"+escapeHtml(item.value)+"</dd></div>").join("");
-  const forecastNote=f?"<p>Fecha de la previsión: <time datetime=\""+escapeHtml(f.date)+"\">"+escapeHtml(f.date)+"</time>. Fuente: "+escapeHtml(f.source)+"."+(f.stale?" La fuente indica que esta respuesta procede de datos en caché.":"")+(f.savedAt&&Number.isFinite(Date.parse(f.savedAt))?" Última actualización registrada: <time datetime=\""+escapeHtml(f.savedAt)+"\">"+escapeHtml(f.savedAt)+"</time>.":"")+"</p>":"";
-  const sstNote=s?"<p>Medición realizada el <time datetime=\""+escapeHtml(s.date)+"\">"+escapeHtml(s.date)+"</time>"+(s.source?". Fuente: "+escapeHtml(s.source):".")+" Esta es una observación, no una previsión para la fecha seleccionada.</p>":"";
-  const html='<section class="seo-content" aria-labelledby="liveForecastHeading"><h2 id="liveForecastHeading">Datos disponibles de '+escapeHtml(locality)+'</h2>'+(items.length?'<h3>Previsión meteorológica</h3><dl>'+makeList(items)+'</dl>'+forecastNote:"")+(measured.length?'<h3>Observación de temperatura del mar</h3><dl>'+makeList(measured)+'</dl>'+sstNote:"")+'<p>Los datos se muestran únicamente cuando la fuente devuelve un valor válido. La previsión es orientativa y puede actualizarse; comprueba siempre las condiciones antes de salir.</p></section>';
+  const forecastNote=f
+    ?"<p>"+t.forecastDate+"<time datetime=\""+escapeHtml(f.date)+"\">"+escapeHtml(f.date)+"</time>. "+t.source+escapeHtml(f.source)+"."+(f.stale?t.stale:"")+(f.savedAt&&Number.isFinite(Date.parse(f.savedAt))?t.updated+"<time datetime=\""+escapeHtml(f.savedAt)+"\">"+escapeHtml(f.savedAt)+"</time>.":"")+"</p>"
+    :"";
+  const sstNote=s
+    ?"<p>"+t.measured+"<time datetime=\""+escapeHtml(s.date)+"\">"+escapeHtml(s.date)+"</time>"+(s.source?". "+t.source+escapeHtml(s.source):".")+t.observation+"</p>"
+    :"";
+  const html='<section class="seo-content panel" aria-labelledby="liveForecastHeading"'+(language==="ar"?' dir="rtl" lang="ar"':'')+'><h2 id="liveForecastHeading">'+escapeHtml(t.title+locality)+'</h2>'+
+    (items.length?'<h3>'+escapeHtml(t.forecastHeading)+'</h3><dl>'+makeList(items)+'</dl>'+forecastNote:"")+
+    (measured.length?'<h3>'+escapeHtml(t.seaHeading)+'</h3><dl>'+makeList(measured)+'</dl>'+sstNote:"")+
+    '<p>'+escapeHtml(t.disclaimer)+'</p></section>';
   const variables=[...items,...measured].map(item=>({"@type":"PropertyValue",name:item.schemaName,value:item.schemaValue,unitText:item.unit}));
-  const schema={"@context":"https://schema.org","@type":"Dataset","name":"Datos meteorológicos y marítimos de "+locality+" — Mar & Pesca","description":"Resumen de datos disponibles para "+locality+", Marruecos. Las mediciones observadas y los valores de previsión se identifican por separado.","spatialCoverage":{"@type":"Place","name":locality,"address":{"@type":"PostalAddress","addressLocality":locality,"addressCountry":"MA"}},"variableMeasured":variables,...(f&&(!s||s.date===f.date)?{temporalCoverage:f.date}:{})};
+  const schema={"@context":"https://schema.org","@type":"Dataset","name":t.schemaName+locality+" — Mar & Pesca","description":t.schemaDescription+locality+", Morocco. Forecast values and observations are identified separately.","inLanguage":language,"spatialCoverage":{"@type":"Place","name":locality,"address":{"@type":"PostalAddress","addressLocality":locality,"addressCountry":"MA"}},"variableMeasured":variables,...(f&&(!s||s.date===f.date)?{temporalCoverage:f.date}:{})};
   return {html,schema};
 }
 
@@ -207,15 +221,41 @@ async function buildLocalitySeoSection(env, request, slug, locality) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const match = url.pathname.match(/^\/localidades\/([a-z0-9-]+)\/?$/i);
-    const slug = match?.[1]?.toLowerCase();
+    const match = url.pathname.match(/^\/(?:(localidades)|(fr\/localites)|(en\/locations)|(ar\/mawaqie))\/([a-z0-9-]+)\/?$/i);
+    const slug = match?.[5]?.toLowerCase();
     const locality = slug ? LOCALITIES[slug] : null;
+    const language = match?.[1] ? "es" : match?.[2] ? "fr" : match?.[3] ? "en" : "ar";
 
     if (!locality || !["GET", "HEAD"].includes(request.method)) {
       return env.ASSETS.fetch(request);
     }
 
-    // Serve the main forecast application while keeping the clean locality URL in the browser.
+    if (language !== "es") {
+      const response = await env.ASSETS.fetch(new Request(url.toString(), request));
+      if (!response.ok || !response.headers.get("content-type")?.includes("text/html") ||
+          request.method !== "GET" || slug === "rabat") {
+        return response;
+      }
+
+      const localityData = await loadLocalityData(slug);
+      const dataSection = buildLocalityDataSection(localityData, locality, language);
+      if (!dataSection.html && !dataSection.schema) return response;
+
+      return new HTMLRewriter()
+        .on("footer", { element(element) {
+          if (dataSection.html) element.before(dataSection.html, { html: true });
+        } })
+        .on("head", { element(element) {
+          if (dataSection.schema) {
+            element.append(
+              '<script type="application/ld+json">' + JSON.stringify(dataSection.schema) + '</script>',
+              { html: true }
+            );
+          }
+        } })
+        .transform(response);
+    }
+
     const appUrl = new URL(request.url);
     appUrl.pathname = "/";
     const appRequest = new Request(appUrl.toString(), request);
@@ -224,8 +264,8 @@ export default {
       return response;
     }
 
-    const canonical = `https://marypesca.com/localidades/${slug}/`;
-    const title = `Previsión de pesca en ${locality} | Mar & Pesca`;
+    const canonical = "https://marypesca.com/localidades/" + slug + "/";
+    const title = "Previsión de pesca en " + locality + " | Mar & Pesca";
     const description = localityDescription(locality);
     const localitySeoSection = request.method === "GET"
       ? await buildLocalitySeoSection(env, request, slug, locality)
@@ -233,7 +273,7 @@ export default {
     const localityData = request.method === "GET" && slug !== "rabat"
       ? await loadLocalityData(slug)
       : null;
-    const localityDataSection = buildLocalityDataSection(localityData, locality);
+    const localityDataSection = buildLocalityDataSection(localityData, locality, "es");
     const combinedSeoSections = [localitySeoSection, localityDataSection.html].filter(Boolean).join("");
     const schema = {
       "@context": "https://schema.org",
@@ -261,9 +301,9 @@ export default {
       .on("title", { element(element) { element.setInnerContent(title); } })
       .on('link[rel="canonical"]', { element(element) { element.setAttribute("href", canonical); } })
       .on('link[rel="alternate"][hreflang="es"]', { element(element) { element.setAttribute("href", canonical); } })
-      .on('link[rel="alternate"][hreflang="fr"]', { element(element) { element.setAttribute("href", `https://marypesca.com/fr/localites/${slug}/`); } })
-      .on('link[rel="alternate"][hreflang="en"]', { element(element) { element.setAttribute("href", `https://marypesca.com/en/locations/${slug}/`); } })
-      .on('link[rel="alternate"][hreflang="ar"]', { element(element) { element.setAttribute("href", `https://marypesca.com/ar/mawaqie/${slug}/`); } })
+      .on('link[rel="alternate"][hreflang="fr"]', { element(element) { element.setAttribute("href", "https://marypesca.com/fr/localites/" + slug + "/"); } })
+      .on('link[rel="alternate"][hreflang="en"]', { element(element) { element.setAttribute("href", "https://marypesca.com/en/locations/" + slug + "/"); } })
+      .on('link[rel="alternate"][hreflang="ar"]', { element(element) { element.setAttribute("href", "https://marypesca.com/ar/mawaqie/" + slug + "/"); } })
       .on('link[rel="alternate"][hreflang="x-default"]', { element(element) { element.setAttribute("href", canonical); } })
       .on('meta[name="description"]', { element(element) { element.setAttribute("content", description); } })
       .on('meta[property="og:title"]', { element(element) { element.setAttribute("content", title); } })
@@ -272,18 +312,16 @@ export default {
       .on('meta[name="twitter:title"]', { element(element) { element.setAttribute("content", title); } })
       .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", description); } })
       .on("section.faq", { element(element) {
-        if (combinedSeoSections) {
-          element.after(combinedSeoSections, { html: true });
-        }
+        if (combinedSeoSections) element.after(combinedSeoSections, { html: true });
       } })
       .on("head", { element(element) {
         element.append(
-          `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
+          '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>',
           { html: true }
         );
         if (localityDataSection.schema) {
           element.append(
-            `<script type="application/ld+json">${JSON.stringify(localityDataSection.schema)}</script>`,
+            '<script type="application/ld+json">' + JSON.stringify(localityDataSection.schema) + '</script>',
             { html: true }
           );
         }
