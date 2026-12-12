@@ -25,6 +25,7 @@ LOCATIONS = {
     "asilah": {"name": "Asilah", "lat": 35.465, "lng": -6.034},
     "larache": {"name": "Larache", "lat": 35.193, "lng": -6.156},
     "mehdia": {"name": "Mehdia", "lat": 34.256, "lng": -6.672},
+    "rabat": {"name": "Rabat", "lat": 34.0209, "lng": -6.8416},
     "el-jadida": {"name": "El Jadida", "lat": 33.256, "lng": -8.508},
     "safi": {"name": "Safi", "lat": 32.299, "lng": -9.237},
     "essaouira": {"name": "Essaouira", "lat": 31.513, "lng": -9.770},
