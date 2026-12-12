@@ -1,0 +1,18 @@
+# Cloudflare Wrangler local state and credentials
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+
+# Environment files (keep only explicit examples)
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Python local environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
