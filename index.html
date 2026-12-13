@@ -473,7 +473,9 @@ let lang="es",forecast=null,tidePayload=null,wavePayload=null,selectedDate="";
 const AUTO_REFRESH_MS=30*60*1000; // Actualiza al expirar la caché meteorológica del Worker.
 let refreshInFlight=false,lastSuccessfulLoad=0,activeLocationId="",loadSequence=0;
 const $=id=>document.getElementById(id);
-const mpPathLocation=location.pathname.match(/^\/localidades\/([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase()||"";
+const mpRouteMatch=location.pathname.match(/^\/(?:localidades|fr\/localites|en\/locations|ar\/mawaqie)\/([a-z0-9-]+)\/?$/i);
+const mpPathLocation=mpRouteMatch?.[1]?.toLowerCase()||"";
+const mpPathLocale=location.pathname.startsWith("/fr/")?"fr":location.pathname.startsWith("/en/")?"en":location.pathname.startsWith("/ar/")?"ar":"es";
 function mpMoroccoDateOffset(date){
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  if(!date)return null;
@@ -1423,7 +1425,8 @@ $("language").addEventListener("change",e=>{const next=e.target.value;const targ
 $("location").addEventListener("change",()=>{
  selectedDate="";
  if(mpPathLocation&&LOCATIONS[$("location").value]){
-  const next=new URL(location.href);next.pathname="/localidades/"+$("location").value+"/";next.searchParams.delete("location");location.href=next.pathname+next.search+next.hash;return;
+  const prefixes={es:"/localidades/",fr:"/fr/localites/",en:"/en/locations/",ar:"/ar/mawaqie/"};
+  const next=new URL(location.href);next.pathname=prefixes[mpPathLocale]+$("location").value+"/";next.searchParams.delete("location");location.href=next.pathname+next.search+next.hash;return;
  }
  const next=new URL(location.href);next.searchParams.set("location",$("location").value);history.replaceState(null,"",next.pathname+next.search+next.hash);
  load();
