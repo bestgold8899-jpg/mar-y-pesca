@@ -230,29 +230,82 @@ export default {
     }
 
     if (language !== "es") {
-      const response = await env.ASSETS.fetch(new Request(url.toString(), request));
-      if (!response.ok || !response.headers.get("content-type")?.includes("text/html") ||
-          request.method !== "GET" || slug === "rabat") {
-        return response;
-      }
+      if (request.method === "GET" || request.method === "HEAD") {
+        const appUrl = new URL(request.url);
+        appUrl.pathname = "/";
+        const appRequest = new Request(appUrl.toString(), request);
+        const response = await env.ASSETS.fetch(appRequest);
+        if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) {
+          return response;
+        }
+        if (request.method === "HEAD") return response;
 
-      const localityData = await loadLocalityData(slug);
-      const dataSection = buildLocalityDataSection(localityData, locality, language);
-      if (!dataSection.html && !dataSection.schema) return response;
-
-      return new HTMLRewriter()
-        .on("footer", { element(element) {
-          if (dataSection.html) element.before(dataSection.html, { html: true });
-        } })
-        .on("head", { element(element) {
-          if (dataSection.schema) {
-            element.append(
-              '<script type="application/ld+json">' + JSON.stringify(dataSection.schema) + '</script>',
-              { html: true }
-            );
+        const routePrefixes = {
+          es: "/localidades/",
+          fr: "/fr/localites/",
+          en: "/en/locations/",
+          ar: "/ar/mawaqie/"
+        };
+        const canonical = "https://marypesca.com" + routePrefixes[language] + slug + "/";
+        const names = {
+          es: { title: "Previsión de pesca en " + locality + " | Mar & Pesca", description: "Consulta la previsión de pesca en " + locality + ", Marruecos: viento, rachas, oleaje, mareas y actividad de pesca." },
+          fr: { title: "Prévisions de pêche à " + locality + " | Mar & Pesca", description: "Consultez les prévisions météo et marines à " + locality + ", au Maroc : vent, rafales, houle, marées et activité de pêche." },
+          en: { title: "Fishing forecast for " + locality + " | Mar & Pesca", description: "Check the fishing forecast for " + locality + ", Morocco: wind, gusts, waves, tides and fishing activity." },
+          ar: { title: "توقعات الصيد في " + locality + " | Mar & Pesca", description: "اطّلع على توقعات الصيد والطقس والبحر في " + locality + " بالمغرب، بما في ذلك الرياح والأمواج والمد والجزر." }
+        };
+        const meta = names[language];
+        const localityData = await loadLocalityData(slug);
+        const dataSection = buildLocalityDataSection(localityData, locality, language);
+        const schema = {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": meta.title,
+          "description": meta.description,
+          "url": canonical,
+          "inLanguage": language,
+          "isPartOf": { "@type": "WebSite", "name": "Mar & Pesca", "url": "https://marypesca.com/" },
+          "about": {
+            "@type": "Place",
+            "name": locality,
+            "address": { "@type": "PostalAddress", "addressLocality": locality, "addressCountry": "MA" }
+          },
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": language === "fr" ? "Accueil" : language === "en" ? "Home" : "الرئيسية", "item": "https://marypesca.com/" },
+              { "@type": "ListItem", "position": 2, "name": locality, "item": canonical }
+            ]
           }
-        } })
-        .transform(response);
+        };
+
+        return new HTMLRewriter()
+          .on("html", { element(element) {
+            element.setAttribute("lang", language);
+            element.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
+          } })
+          .on("title", { element(element) { element.setInnerContent(meta.title); } })
+          .on('link[rel="canonical"]', { element(element) { element.setAttribute("href", canonical); } })
+          .on('link[rel="alternate"][hreflang="es"]', { element(element) { element.setAttribute("href", "https://marypesca.com/localidades/" + slug + "/"); } })
+          .on('link[rel="alternate"][hreflang="fr"]', { element(element) { element.setAttribute("href", "https://marypesca.com/fr/localites/" + slug + "/"); } })
+          .on('link[rel="alternate"][hreflang="en"]', { element(element) { element.setAttribute("href", "https://marypesca.com/en/locations/" + slug + "/"); } })
+          .on('link[rel="alternate"][hreflang="ar"]', { element(element) { element.setAttribute("href", "https://marypesca.com/ar/mawaqie/" + slug + "/"); } })
+          .on('link[rel="alternate"][hreflang="x-default"]', { element(element) { element.setAttribute("href", "https://marypesca.com/localidades/" + slug + "/"); } })
+          .on('meta[name="description"]', { element(element) { element.setAttribute("content", meta.description); } })
+          .on('meta[property="og:title"]', { element(element) { element.setAttribute("content", meta.title); } })
+          .on('meta[property="og:description"]', { element(element) { element.setAttribute("content", meta.description); } })
+          .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", canonical); } })
+          .on('meta[name="twitter:title"]', { element(element) { element.setAttribute("content", meta.title); } })
+          .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", meta.description); } })
+          .on("section.faq", { element(element) {
+            if (dataSection.html) element.after(dataSection.html, { html: true });
+          } })
+          .on("head", { element(element) {
+            element.append('<script type="application/ld+json">' + JSON.stringify(schema) + '</script>', { html: true });
+            if (dataSection.schema) element.append('<script type="application/ld+json">' + JSON.stringify(dataSection.schema) + '</script>', { html: true });
+          } })
+          .transform(response);
+      }
+      return env.ASSETS.fetch(request);
     }
 
     const appUrl = new URL(request.url);
