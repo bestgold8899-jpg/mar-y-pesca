@@ -1421,7 +1421,17 @@ if(fishingMapElement&&"IntersectionObserver" in window){
  fishingMapObserver.observe(fishingMapElement);
 }else{mapNearViewport=true;}
 $("mapRefresh").addEventListener("click",()=>loadFishingMap());
-$("language").addEventListener("change",e=>{const next=e.target.value;const target=new URL(next==="es"?"/":`/${next}/`,location.origin);const selected=$("location").value;if(selected)target.searchParams.set("location",selected);location.href=target.pathname+target.search;});
+$("language").addEventListener("change",e=>{
+ const next=e.target.value,selected=$("location").value;
+ if(mpPathLocation&&LOCATIONS[selected]){
+  const prefixes={es:"/localidades/",fr:"/fr/localites/",en:"/en/locations/",ar:"/ar/mawaqie/"};
+  location.href=prefixes[next]+selected+"/";
+  return;
+ }
+ const target=new URL(next==="es"?"/":`/${next}/`,location.origin);
+ if(selected)target.searchParams.set("location",selected);
+ location.href=target.pathname+target.search;
+});
 $("location").addEventListener("change",()=>{
  selectedDate="";
  if(mpPathLocation&&LOCATIONS[$("location").value]){
