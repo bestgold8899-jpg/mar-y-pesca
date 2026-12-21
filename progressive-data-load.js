@@ -17,6 +17,7 @@
       partial: "Carga parcial: alguna fuente no respondió. Se conserva la última información válida disponible.",
       failed: "No se pudieron actualizar los datos. Comprueba tu conexión e inténtalo de nuevo.",
       loading: "Consultando las fuentes de datos…",
+      sourceStale: "Una o varias fuentes indican que la información guardada puede estar desactualizada.",
       ageMin: n => `copia más antigua: hace ${n} min`,
       ageHour: n => `copia más antigua: hace ${n} h`,
       ageDay: n => `copia más antigua: hace ${n} días`
@@ -26,6 +27,7 @@
       partial: "Chargement partiel : une source n’a pas répondu. Les dernières données valides disponibles sont conservées.",
       failed: "Impossible d’actualiser les données. Vérifiez votre connexion et réessayez.",
       loading: "Consultation des sources de données…",
+      sourceStale: "Une ou plusieurs sources indiquent que les données enregistrées peuvent être anciennes.",
       ageMin: n => `copie la plus ancienne : il y a ${n} min`,
       ageHour: n => `copie la plus ancienne : il y a ${n} h`,
       ageDay: n => `copie la plus ancienne : il y a ${n} jours`
@@ -35,6 +37,7 @@
       partial: "Partial load: one or more sources did not respond. The last valid available data is retained.",
       failed: "The data could not be refreshed. Check your connection and try again.",
       loading: "Checking data sources…",
+      sourceStale: "One or more sources indicate that the saved data may be outdated.",
       ageMin: n => `oldest copy: ${n} min ago`,
       ageHour: n => `oldest copy: ${n} h ago`,
       ageDay: n => `oldest copy: ${n} days ago`
@@ -44,6 +47,7 @@
       partial: "تحميل جزئي: لم تستجب بعض المصادر. تم الاحتفاظ بآخر البيانات الصحيحة المتاحة.",
       failed: "تعذر تحديث البيانات. تحقق من الاتصال وحاول مرة أخرى.",
       loading: "جارٍ الاتصال بمصادر البيانات…",
+      sourceStale: "تشير بعض المصادر إلى أن البيانات المحفوظة قد تكون قديمة.",
       ageMin: n => `أقدم نسخة: منذ ${n} دقيقة`,
       ageHour: n => `أقدم نسخة: منذ ${n} ساعة`,
       ageDay: n => `أقدم نسخة: منذ ${n} يومًا`
@@ -76,9 +80,13 @@
       const cache = readCache(locationId);
       cache.version = 2;
       cache.locationId = locationId;
+      const saved = raw && raw.savedAt;
+      const savedAt = typeof saved === "number"
+        ? (saved < 1e12 ? saved * 1000 : saved)
+        : Date.parse(saved || "");
       cache[key] = {
         data,
-        fetchedAt: Date.now(),
+        fetchedAt: Number.isFinite(savedAt) && savedAt <= Date.now() ? savedAt : Date.now(),
         sourceSavedAt: raw && raw.savedAt ? raw.savedAt : null,
         source: raw && raw.source ? raw.source : null,
         stale: Boolean(raw && raw.stale)
@@ -132,7 +140,9 @@
 
     if (restored.length) {
       const oldestAge = Math.max(...restored.map(entry => entry.age));
-      const message = copy().cached + " " + cacheAgeText(oldestAge) + ".";
+      const sourceStale = restored.some(entry => entry.stale);
+      const message = copy().cached + " " + cacheAgeText(oldestAge) + "."
+        + (sourceStale ? " " + copy().sourceStale : "");
       setStatus(message, "warning");
     }
 
@@ -226,6 +236,7 @@
 
     let succeeded = 0;
     let failed = 0;
+    let staleSources = [];
 
     await Promise.all(requests.map(async request => {
       try {
@@ -234,6 +245,7 @@
         const normalized = request.normalize(raw);
         if (!request.valid(normalized)) throw new Error("The source returned no usable data.");
         request.apply(normalized);
+        if (raw && raw.stale) staleSources.push(request.key);
         writeCache(locationId, request.key, normalized, raw);
         succeeded += 1;
         try {
@@ -255,7 +267,10 @@
     const hasVisibleData = Boolean(forecast || tidePayload || wavePayload || window.sstPayload);
 
     if (failed > 0) {
-      setStatus(hasVisibleData ? copy().partial : copy().failed, hasVisibleData ? "warning" : "error");
+      const message = copy().partial + (staleSources.length ? " " + copy().sourceStale : "");
+      setStatus(hasVisibleData ? message : copy().failed, hasVisibleData ? "warning" : "error");
+    } else if (staleSources.length > 0) {
+      setStatus(copy().sourceStale, "warning");
     } else if (succeeded === requests.length) {
       setStatus(tr("ok"), "ok");
     } else if (!hasVisibleData) {
