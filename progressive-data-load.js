@@ -267,11 +267,8 @@
     const hasVisibleData = Boolean(forecast || tidePayload || wavePayload || window.sstPayload);
 
     if (failed > 0) {
-      const message = copy().partial + (staleSources.length ? " " + copy().sourceStale : "");
-      setStatus(hasVisibleData ? message : copy().failed, hasVisibleData ? "warning" : "error");
-    } else if (staleSources.length > 0) {
-      setStatus(copy().sourceStale, "warning");
-    } else if (succeeded === requests.length) {
+      setStatus(hasVisibleData ? copy().partial : copy().failed, hasVisibleData ? "warning" : "error");
+    } else if (succeeded === requests.length || staleSources.length > 0) {
       setStatus(tr("ok"), "ok");
     } else if (!hasVisibleData) {
       setStatus(copy().failed, "error");
