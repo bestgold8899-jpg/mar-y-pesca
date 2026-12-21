@@ -56,7 +56,7 @@
 </script>
 <title>Morocco Fishing Forecast: Tides &amp; Sea | Mar &amp; Pesca</title>
 <style>
-#status{display:none!important}
+#status{display:none!important}#status.error,#status.warning{display:block!important}
 
 :root{--bg:#0b132b;--card:#1c2541;--card2:#151d36;--accent:#38bdf8;--blue:#3a86ff;--orange:#f59e0b;--text:#f8fafc;--muted:#a0aec0;--border:#2a3a5e;--good:#4ade80;--bad:#f87171}
 *{box-sizing:border-box}body{margin:0;padding:14px;max-width:1000px;margin-inline:auto;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1303,7 +1303,7 @@ const requestedLocation=new URLSearchParams(location.search).get("location");
 if(requestedLocation&&Object.prototype.hasOwnProperty.call(LOCATIONS,requestedLocation))$("location").value=requestedLocation;
 const pathLocale=location.pathname.match(/^\/(fr|en|ar)(?:\/|$)/)?.[1];
 $("language").value=pathLocale||"es";
-lang=$("language").value;applyLanguage();load();
+lang=$("language").value;applyLanguage();
 // Actualización automática cada 30 minutos, alineada con la caché meteorológica del Worker.
 // Si la pestaña estuvo en segundo plano, actualiza al volver a estar visible.
 setInterval(()=>{if(!document.hidden)load({silent:true});},AUTO_REFRESH_MS);
@@ -1311,6 +1311,7 @@ document.addEventListener("visibilitychange",()=>{
  if(!document.hidden&&Date.now()-lastSuccessfulLoad>=AUTO_REFRESH_MS)load({silent:true});
 });
 </script>
+<script src="/progressive-data-load.js"></script>
 <script src="/enhancements.js"></script>
 </body>
 </html>
