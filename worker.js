@@ -27,7 +27,7 @@ function localityDescription(name) {
 
 
 
-const API_BASE = "https://mar-pesca-api.bestgold8899.workers.dev";
+const API_BASE = "https://api.marypesca.com";
 const LOCALITY_COORDINATES = {
   "mdiq":[35.684,-5.326],"martil":[35.617,-5.275],"fnideq":[35.849,-5.357],
   "tanger":[35.779,-5.813],"al-hoceima":[35.249,-3.937],"nador":[35.168,-2.928],
