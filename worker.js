@@ -32,6 +32,7 @@ const LOCALITY_COORDINATES = {
   "tanger":[35.779,-5.813],"al-hoceima":[35.249,-3.937],"nador":[35.168,-2.928],
   "casablanca":[33.599,-7.620],"agadir":[30.427,-9.598],"dakhla":[23.684,-15.958],
   "asilah":[35.465,-6.034],"larache":[35.193,-6.156],"mehdia":[34.256,-6.672],
+  "rabat":[34.0209,-6.8416],
   "el-jadida":[33.256,-8.508],"safi":[32.299,-9.237],"essaouira":[31.513,-9.770],
   "sidi-ifni":[29.379,-10.173],"tan-tan-plage":[28.493,-11.337],
   "tarfaya":[27.937,-12.927],"laayoune-plage":[27.100,-13.430]
@@ -322,7 +323,7 @@ export default {
     const localitySeoSection = request.method === "GET"
       ? await buildLocalitySeoSection(env, request, slug, locality)
       : "";
-    const localityData = request.method === "GET" && slug !== "rabat"
+    const localityData = request.method === "GET"
       ? await loadLocalityData(slug)
       : null;
     const localityDataSection = buildLocalityDataSection(localityData, locality, "es");
