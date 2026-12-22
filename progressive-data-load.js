@@ -121,6 +121,7 @@
     ];
 
     for (const [key, apply] of fields) {
+      if (locationId === "rabat" && key === "sst") continue;
       const entry = validEntry(cache, key);
       if (entry) {
         const current = key === "forecast" ? forecast
@@ -229,14 +230,18 @@
         apply: value => { wavePayload = value; },
         valid: value => value.records.length > 0
       },
-      {
+    ];
+    if (locationId !== "rabat") {
+      requests.push({
         key: "sst",
         url: `${base}/api/temperatura-mar?location=${encodeURIComponent(locationId)}`,
         normalize: normalizeSST,
         apply: value => { window.sstPayload = value; },
         valid: value => value.temperature !== null
-      }
-    ];
+      });
+    } else {
+      window.sstPayload = null;
+    }
 
     let succeeded = 0;
     let failed = 0;
