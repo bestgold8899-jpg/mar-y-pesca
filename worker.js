@@ -222,6 +222,15 @@ async function buildLocalitySeoSection(env, request, slug, locality) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Serve the same app shell for the translated home routes.
+    // The browser keeps /fr/, /en/ or /ar/, so index.html selects the right language.
+    if (/^\/(?:fr|en|ar)\/?$/i.test(url.pathname) && ["GET", "HEAD"].includes(request.method)) {
+      const homeUrl = new URL(request.url);
+      homeUrl.pathname = "/";
+      return env.ASSETS.fetch(new Request(homeUrl.toString(), request));
+    }
+
     const match = url.pathname.match(/^\/(?:(localidades)|(fr\/localites)|(en\/locations)|(ar\/mawaqie))\/([a-z0-9-]+)\/?$/i);
     const slug = match?.[5]?.toLowerCase();
     const locality = slug ? LOCALITIES[slug] : null;
