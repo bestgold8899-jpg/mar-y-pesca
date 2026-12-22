@@ -693,8 +693,8 @@ function renderWeather(){
  const pressureRating=pressureMean===null?tr("noData"):(pressureMean>=1013?tr("pressureGood"):pressureMean>=1000?tr("pressureFair"):tr("pressureLow"));
  $("pressureNote").textContent=pressureMean===null?(mpUnitPrefs().pressure==="inhg"?"inHg":tr("hPa")):pressureRating+" · "+(mpUnitPrefs().pressure==="inhg"?"inHg":tr("hPa"));
  const sst=window.sstPayload;
- const hideSeaTemp=$("location").value==="rabat";
- $("seaTempValue").closest(".metric")?.toggleAttribute("hidden",hideSeaTemp);
+ const seaTempMetric=$("seaTempValue").parentElement;
+ if(seaTempMetric)seaTempMetric.style.display=$("location").value==="rabat"?"none":"";
  $("seaTempValue").textContent=sst?.temperature==null?tr("noData"):`${mpUnit(sst.temperature,"temp",1)}`;
  $("seaTempNote").textContent=sst?.date?`${tr("measured")}: ${sst.date}`:tr("measured")+": —";
  const tbody=$("hourly");tbody.innerHTML="";
@@ -1097,7 +1097,7 @@ function renderVisualSnapshot(){
  $("visualSeaTempLabel").textContent=copy.seaTemp;$("visualSeaTempNote").textContent=copy.seaTempNote;$("visualPressureLabel").textContent=copy.pressure;$("visualPressureNote").textContent=copy.pressureNote;$("visualWeatherLabel").textContent=copy.weather;$("visualWeatherNote").textContent=copy.weatherNote;
  const no=tr("noData"),wind=$("windMaxValue").textContent,wave=$("waveValue").textContent,moon=$("moonValue").textContent,illum=$("illumValue").textContent;
  $("visualWind").textContent=wind&&wind!=="—"?wind:no;$("visualWave").textContent=wave&&wave!=="—"?wave:no;$("visualMoon").textContent=moon&&moon!=="—"?moon:no;$("visualIllum").textContent=copy.illumPrefix+(illum&&illum!=="—"?illum:no);
- const hideSeaTemp=$("location").value==="rabat";$("visualSeaTemp")?.closest(".visual-tile")?.toggleAttribute("hidden",hideSeaTemp);const sst=window.sstPayload?.temperature;$("visualSeaTemp").textContent=sst==null?no:mpUnit(sst,"temp",1);
+ const visualSeaTemp=$("visualSeaTemp");if(visualSeaTemp?.parentElement)visualSeaTemp.parentElement.style.display=$("location").value==="rabat"?"none":"";const sst=window.sstPayload?.temperature;visualSeaTemp.textContent=sst==null?no:mpUnit(sst,"temp",1);
  const pressure=$("pressureValue").textContent;$("visualPressure").textContent=pressure&&pressure!=="—"?pressure:no;
  const current=forecast?.current||{};
  const code=current.weather_code??current.weathercode??current.weatherCode??current.icon??current.conditions;
