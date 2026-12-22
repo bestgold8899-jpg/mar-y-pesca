@@ -513,14 +513,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/" />
   </url>
   <url>
-    <loc>https://marypesca.com/localidades/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://marypesca.com/localidades/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marypesca.com/localidades/" />
-  </url>
-  <url>
     <loc>https://marypesca.com/localidades/fnideq/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
