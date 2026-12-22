@@ -11,6 +11,7 @@ const LOCALITIES = {
   "asilah": "Asilah",
   "larache": "Larache",
   "mehdia": "Mehdia",
+  "rabat": "Rabat",
   "el-jadida": "El Jadida",
   "safi": "Safi",
   "essaouira": "Essaouira",
