@@ -18,6 +18,7 @@
       failed: "No se pudieron actualizar los datos. Comprueba tu conexión e inténtalo de nuevo.",
       loading: "Consultando las fuentes de datos…",
       sourceStale: "Una o varias fuentes indican que la información guardada puede estar desactualizada.",
+      sourceNames: { forecast: "previsión meteorológica", tides: "mareas", waves: "oleaje", sst: "temperatura del mar" },
       ageMin: n => `copia más antigua: hace ${n} min`,
       ageHour: n => `copia más antigua: hace ${n} h`,
       ageDay: n => `copia más antigua: hace ${n} días`
@@ -28,6 +29,7 @@
       failed: "Impossible d’actualiser les données. Vérifiez votre connexion et réessayez.",
       loading: "Consultation des sources de données…",
       sourceStale: "Une ou plusieurs sources indiquent que les données enregistrées peuvent être anciennes.",
+      sourceNames: { forecast: "prévisions météo", tides: "marées", waves: "houle", sst: "température de la mer" },
       ageMin: n => `copie la plus ancienne : il y a ${n} min`,
       ageHour: n => `copie la plus ancienne : il y a ${n} h`,
       ageDay: n => `copie la plus ancienne : il y a ${n} jours`
@@ -38,6 +40,7 @@
       failed: "The data could not be refreshed. Check your connection and try again.",
       loading: "Checking data sources…",
       sourceStale: "One or more sources indicate that the saved data may be outdated.",
+      sourceNames: { forecast: "weather forecast", tides: "tides", waves: "waves", sst: "sea temperature" },
       ageMin: n => `oldest copy: ${n} min ago`,
       ageHour: n => `oldest copy: ${n} h ago`,
       ageDay: n => `oldest copy: ${n} days ago`
@@ -48,6 +51,7 @@
       failed: "تعذر تحديث البيانات. تحقق من الاتصال وحاول مرة أخرى.",
       loading: "جارٍ الاتصال بمصادر البيانات…",
       sourceStale: "تشير بعض المصادر إلى أن البيانات المحفوظة قد تكون قديمة.",
+      sourceNames: { forecast: "توقعات الطقس", tides: "المد والجزر", waves: "الأمواج", sst: "درجة حرارة البحر" },
       ageMin: n => `أقدم نسخة: منذ ${n} دقيقة`,
       ageHour: n => `أقدم نسخة: منذ ${n} ساعة`,
       ageDay: n => `أقدم نسخة: منذ ${n} يومًا`
@@ -236,6 +240,7 @@
 
     let succeeded = 0;
     let failed = 0;
+    const failedSources = [];
     let staleSources = [];
 
     await Promise.all(requests.map(async request => {
@@ -256,6 +261,7 @@
       } catch (error) {
         if (sequence === loadSequence && locationId === $("location").value) {
           failed += 1;
+          failedSources.push(request.key);
           console.warn(`Mar & Pesca ${request.key} request failed:`, error);
         }
       }
@@ -267,7 +273,9 @@
     const hasVisibleData = Boolean(forecast || tidePayload || wavePayload || window.sstPayload);
 
     if (failed > 0) {
-      setStatus(hasVisibleData ? copy().partial : copy().failed, hasVisibleData ? "warning" : "error");
+      const failedLabels = failedSources.map(key => copy().sourceNames[key] || key).join(", ");
+      const partialMessage = copy().partial + (failedLabels ? " (" + failedLabels + ")" : "");
+      setStatus(hasVisibleData ? partialMessage : copy().failed, hasVisibleData ? "warning" : "error");
     } else if (succeeded === requests.length || staleSources.length > 0) {
       setStatus(tr("ok"), "ok");
     } else if (!hasVisibleData) {
