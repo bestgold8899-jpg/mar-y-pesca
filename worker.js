@@ -121,16 +121,16 @@ async function loadLocalityData(slug) {
       const cached=await cache.match(key);
       if(cached) {
         const value=await cached.json();
-        if(value&&(value.forecast||value.seaTemperature))return value;
+        if(value&&(value.forecast||(slug!=="rabat"&&value.seaTemperature)))return slug==="rabat"?{...value,seaTemperature:null}:value;
       }
     } catch(error) { console.error("Locality SSR cache read failed:",error?.message||error); }
   }
   const [lat,lng]=coordinates;
   const forecastUrl=API_BASE+"/api/forecast?location="+encodeURIComponent(slug)+"&lat="+lat+"&lng="+lng+"&days=7";
   const sstUrl=API_BASE+"/api/temperatura-mar?location="+encodeURIComponent(slug);
-  const results=await Promise.allSettled([fetchJsonWithTimeout(forecastUrl),fetchJsonWithTimeout(sstUrl)]);
+  const results=await Promise.allSettled(slug==="rabat"?[fetchJsonWithTimeout(forecastUrl)]:[fetchJsonWithTimeout(forecastUrl),fetchJsonWithTimeout(sstUrl)]);
   const forecast=results[0].status==="fulfilled"?extractForecastSummary(results[0].value):null;
-  const seaTemperature=results[1].status==="fulfilled"?extractSeaTemperature(results[1].value):null;
+  const seaTemperature=slug==="rabat"?null:(results[1].status==="fulfilled"?extractSeaTemperature(results[1].value):null);
   const result={forecast,seaTemperature};
   if(!forecast&&!seaTemperature)return null;
   if(cache) {
