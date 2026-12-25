@@ -71,12 +71,28 @@ jobs:
         run: |
           RESPONSE="$(curl --fail-with-body --silent --show-error \
             --request POST \
-            --url 'https://mar-pesca-api.bestgold8899.workers.dev/api/temperatura-mar/ingest' \
+            --url 'https://api.marypesca.com/api/temperatura-mar/ingest' \
             --header "Authorization: Bearer ${MAR_PESCA_INGEST_TOKEN}" \
             --header 'Content-Type: application/json' \
             --data-binary @sst_mar.json)"
           echo "$RESPONSE"
           echo "$RESPONSE" | jq -e '.ok == true' >/dev/null
+
+      - name: Verificar que Rabat se puede leer desde el dominio público
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4 5; do
+            RESPONSE="$(curl --fail-with-body --silent --show-error \
+              --url 'https://api.marypesca.com/api/temperatura-mar?location=rabat')" && {
+              echo "$RESPONSE"
+              echo "$RESPONSE" | jq -e '.ok == true and .location == "rabat" and (.temperature_c | type == "number")' >/dev/null
+              exit 0
+            }
+            echo "Intento $attempt: Rabat aún no se puede leer; reintentando."
+            sleep 3
+          done
+          echo "::error::La ingesta finalizó, pero la API pública no devuelve una temperatura numérica para Rabat."
+          exit 1
 
       - name: Resumen de la observación enviada
         run: |
