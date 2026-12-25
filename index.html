@@ -596,10 +596,12 @@ function normalizeForecast(raw){
  const hourly=response?.hourly??root?.hourly??{};
  const current=response?.current??root?.current??{};
  const d=(...keys)=>pickArray(daily,keys),h=(...keys)=>pickArray(hourly,keys);
+ const pressureDaily = ["pressure_mean","pressure_msl_mean","pressure_mean_msl","pressure","pressure_msl","pressure_hpa"].map(key=>daily?.[key]).find(values=>Array.isArray(values)&&values.some(value=>num(value)!==null))||[];
+ const pressureHourly = ["pressure","pressure_msl","pressure_msl_hpa","pressure_hpa","surface_pressure"].map(key=>hourly?.[key]).find(values=>Array.isArray(values)&&values.some(value=>num(value)!==null))||[];
  const time=d("time","date","dates");
- const days=time.map((date,i)=>({date:dateOnly(date),tmin:d("temperature_2m_min","tempmin")[i],tmax:d("temperature_2m_max","tempmax")[i],wind:d("wind_speed_10m_max","windspeed")[i],gustMin:d("wind_gusts_10m_min","windgustmin","windgust_min")[i],gustMax:d("wind_gusts_10m_max","windgustmax","windgust_max","windgust")[i],gust:d("wind_gusts_10m_max","windgustmax","windgust_max","windgust")[i],code:d("weather_code","weathercode","weatherCode","icon","conditions")[i],cloud:d("cloud_cover_mean","cloudcover","cloud_cover")[i],rain:d("precipitation_sum","precip")[i],rainProbability:d("precipitation_probability_max","precipitation_probability","precipprob","precip_probability")[i],pressure:d("pressure_mean","pressure")[i]}));
+ const days=time.map((date,i)=>({date:dateOnly(date),tmin:d("temperature_2m_min","tempmin")[i],tmax:d("temperature_2m_max","tempmax")[i],wind:d("wind_speed_10m_max","windspeed")[i],gustMin:d("wind_gusts_10m_min","windgustmin","windgust_min")[i],gustMax:d("wind_gusts_10m_max","windgustmax","windgust_max","windgust")[i],gust:d("wind_gusts_10m_max","windgustmax","windgust_max","windgust")[i],code:d("weather_code","weathercode","weatherCode","icon","conditions")[i],cloud:d("cloud_cover_mean","cloudcover","cloud_cover")[i],rain:d("precipitation_sum","precip")[i],rainProbability:d("precipitation_probability_max","precipitation_probability","precipprob","precip_probability")[i],pressure:pressureDaily[i]}));
  const htime=h("time","datetime");
- const hours=htime.map((t,i)=>({time:t,temp:h("temperature_2m","temp")[i],rain:h("precipitation","precip")[i],rainProbability:h("precipitation_probability","precipprob","precip_probability")[i],showers:h("showers")[i],wind:h("wind_speed_10m","windspeed")[i],dir:h("wind_direction_10m","winddir")[i],gust:h("wind_gusts_10m","windgust")[i],code:h("weather_code","weathercode","weatherCode","icon","conditions")[i],cloud:h("cloud_cover","cloudcover")[i],pressure:h("pressure","pressure_msl","pressure_msl_hpa")[i]}));
+ const hours=htime.map((t,i)=>({time:t,temp:h("temperature_2m","temp")[i],rain:h("precipitation","precip")[i],rainProbability:h("precipitation_probability","precipprob","precip_probability")[i],showers:h("showers")[i],wind:h("wind_speed_10m","windspeed")[i],dir:h("wind_direction_10m","winddir")[i],gust:h("wind_gusts_10m","windgust")[i],code:h("weather_code","weathercode","weatherCode","icon","conditions")[i],cloud:h("cloud_cover","cloudcover")[i],pressure:pressureHourly[i]}));
  return {days,hours,current,utcOffsetSeconds:num(response?.utc_offset_seconds??root?.utc_offset_seconds)??3600};
 }
 function normalizeTides(raw){
@@ -688,13 +690,16 @@ function renderWeather(){
  } else {$("waveValue").textContent=tr("noData");}
  $("rainDayValue").textContent=day?.rain==null?tr("noData"):`${mpUnit(day.rain,"rain",1)}`;
  const pressureValues=rows.map(h=>num(h.pressure)).filter(v=>v!==null);
- const pressureMean=day?.pressure!=null?num(day.pressure):(pressureValues.length?pressureValues.reduce((a,b)=>a+b,0)/pressureValues.length:null);
+ const hourlyPressureMean=pressureValues.length?pressureValues.reduce((a,b)=>a+b,0)/pressureValues.length:null;
+ const dailyPressureMean=num(day?.pressure);
+ const currentPressure=isMoroccoToday(selectedDate)?num(forecast?.current?.pressure??forecast?.current?.pressure_msl??forecast?.current?.pressure_msl_hpa):null;
+ const pressureMean=dailyPressureMean??hourlyPressureMean??currentPressure;
  $("pressureValue").textContent=pressureMean===null?tr("noData"):`${mpUnit(pressureMean,"pressure",1)}`;
  const pressureRating=pressureMean===null?tr("noData"):(pressureMean>=1013?tr("pressureGood"):pressureMean>=1000?tr("pressureFair"):tr("pressureLow"));
  $("pressureNote").textContent=pressureMean===null?(mpUnitPrefs().pressure==="inhg"?"inHg":tr("hPa")):pressureRating+" · "+(mpUnitPrefs().pressure==="inhg"?"inHg":tr("hPa"));
  const sst=window.sstPayload;
  const seaTempMetric=$("seaTempValue").parentElement;
- if(seaTempMetric)seaTempMetric.style.display=$("location").value==="rabat"?"none":"";
+ if(seaTempMetric)seaTempMetric.style.display="";
  $("seaTempValue").textContent=sst?.temperature==null?tr("noData"):`${mpUnit(sst.temperature,"temp",1)}`;
  $("seaTempNote").textContent=sst?.date?`${tr("measured")}: ${sst.date}`:tr("measured")+": —";
  const tbody=$("hourly");tbody.innerHTML="";
