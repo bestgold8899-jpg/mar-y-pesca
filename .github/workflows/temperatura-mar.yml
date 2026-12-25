@@ -76,7 +76,7 @@ jobs:
             --header 'Content-Type: application/json' \
             --data-binary @sst_mar.json)"
           echo "$RESPONSE"
-          echo "$RESPONSE" | jq -e '.ok == true' >/dev/null
+          echo "$RESPONSE" | jq -e '.ok == true and .received == 20 and ((.rejectedLocations // {}) | length == 0)' >/dev/null
 
       - name: Verificar que Rabat se puede leer desde el dominio público
         shell: bash
