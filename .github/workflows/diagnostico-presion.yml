@@ -134,3 +134,5 @@ jobs:
             process.exitCode = 1;
           });
           NODE
+
+# Temporary audit only: read production responses; no secrets or writes.
