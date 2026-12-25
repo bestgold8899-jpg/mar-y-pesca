@@ -621,8 +621,21 @@ function weatherIcon(code,precip=null,cloud=null){
 }
 function pickArray(obj,keys){for(const key of keys){const value=obj?.[key];if(Array.isArray(value))return value;}return [];}
 function normalizeForecast(raw){
- const root=raw?.data??raw;
- const response=root?.response??root?.data?.response??root;
+ // La API puede envolver el pronóstico en data y, en algunos respaldos, en data.data.
+ // Se desenvuelve hasta encontrar los bloques meteorológicos reales.
+ let response=raw;
+ for(let depth=0;depth<4;depth++){
+  if(response?.response&&typeof response.response==="object"){
+   response=response.response;
+   continue;
+  }
+  if(response?.data&&typeof response.data==="object"&&!response.daily&&!response.hourly&&!response.current){
+   response=response.data;
+   continue;
+  }
+  break;
+ }
+ const root=response;
  const daily=response?.daily??root?.daily??{};
  const hourly=response?.hourly??root?.hourly??{};
  const current=response?.current??root?.current??{};
@@ -633,7 +646,7 @@ function normalizeForecast(raw){
  const days=time.map((date,i)=>({date:dateOnly(date),tmin:d("temperature_2m_min","tempmin")[i],tmax:d("temperature_2m_max","tempmax")[i],wind:d("wind_speed_10m_max","windspeed")[i],gustMin:d("wind_gusts_10m_min","windgustmin","windgust_min")[i],gustMax:d("wind_gusts_10m_max","windgustmax","windgust_max","windgust")[i],gust:d("wind_gusts_10m_max","windgustmax","windgust_max","windgust")[i],code:d("weather_code","weathercode","weatherCode","icon","conditions")[i],cloud:d("cloud_cover_mean","cloudcover","cloud_cover")[i],rain:d("precipitation_sum","precip")[i],rainProbability:d("precipitation_probability_max","precipitation_probability","precipprob","precip_probability")[i],pressure:pressureDaily[i]}));
  const htime=h("time","datetime");
  const hours=htime.map((t,i)=>({time:t,temp:h("temperature_2m","temp")[i],rain:h("precipitation","precip")[i],rainProbability:h("precipitation_probability","precipprob","precip_probability")[i],showers:h("showers")[i],wind:h("wind_speed_10m","windspeed")[i],dir:h("wind_direction_10m","winddir")[i],gust:h("wind_gusts_10m","windgust")[i],code:h("weather_code","weathercode","weatherCode","icon","conditions")[i],cloud:h("cloud_cover","cloudcover")[i],pressure:pressureHourly[i]}));
- return {days,hours,current,utcOffsetSeconds:num(response?.utc_offset_seconds??root?.utc_offset_seconds)??3600};
+ return {days,hours,current,utcOffsetSeconds:num(response?.utc_offset_seconds??raw?.utc_offset_seconds??raw?.data?.utc_offset_seconds)??3600};
 }
 function normalizeTides(raw){
  const root=raw?.data??raw;
