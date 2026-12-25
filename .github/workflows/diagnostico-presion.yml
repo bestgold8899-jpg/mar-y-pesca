@@ -1,0 +1,136 @@
+name: Diagnose atmospheric pressure across all locations
+
+on:
+  push:
+    paths:
+      - ".github/workflows/diagnostico-presion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Query the exact production forecast endpoints used by the website
+        shell: bash
+        run: |
+          node <<'NODE'
+          const locations = {
+            "mdiq": [35.684, -5.326],
+            "martil": [35.617, -5.275],
+            "fnideq": [35.849, -5.357],
+            "tanger": [35.779, -5.813],
+            "asilah": [35.465, -6.034],
+            "larache": [35.193, -6.156],
+            "al-hoceima": [35.249, -3.937],
+            "nador": [35.168, -2.928],
+            "rabat": [34.0209, -6.8416],
+            "mehdia": [34.256, -6.672],
+            "casablanca": [33.599, -7.620],
+            "el-jadida": [33.256, -8.508],
+            "safi": [32.299, -9.237],
+            "essaouira": [31.513, -9.770],
+            "agadir": [30.427, -9.598],
+            "sidi-ifni": [29.379, -10.173],
+            "tan-tan-plage": [28.493, -11.337],
+            "tarfaya": [27.937, -12.927],
+            "laayoune-plage": [27.100, -13.430],
+            "dakhla": [23.684, -15.958]
+          };
+
+          const numeric = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
+          function findWeatherObject(root) {
+            const queue = [root];
+            const seen = new Set();
+            while (queue.length) {
+              const value = queue.shift();
+              if (!value || typeof value !== "object" || seen.has(value)) continue;
+              seen.add(value);
+              if (value.hourly || value.daily || value.current) return value;
+              for (const key of ["response", "data", "forecast", "weather"]) {
+                if (value[key] && typeof value[key] === "object") queue.push(value[key]);
+              }
+            }
+            return root;
+          }
+          function inspectSeries(object, keys) {
+            for (const key of keys) {
+              const value = object?.[key];
+              if (Array.isArray(value)) {
+                const samples = value.filter(numeric).slice(0, 3).map(Number);
+                if (samples.length) return { field: key, numericCount: value.filter(numeric).length, samples };
+              }
+            }
+            return { field: null, numericCount: 0, samples: [] };
+          }
+          function inspectScalar(object, keys) {
+            for (const key of keys) {
+              if (numeric(object?.[key])) return { field: key, value: Number(object[key]) };
+            }
+            return { field: null, value: null };
+          }
+
+          async function check([location, [lat, lng]]) {
+            const url = new URL("https://api.marypesca.com/api/forecast");
+            url.searchParams.set("location", location);
+            url.searchParams.set("lat", String(lat));
+            url.searchParams.set("lng", String(lng));
+            url.searchParams.set("days", "7");
+            try {
+              const response = await fetch(url, {
+                headers: { "Accept": "application/json", "Cache-Control": "no-cache", "Pragma": "no-cache" },
+                signal: AbortSignal.timeout(30000)
+              });
+              const raw = await response.json();
+              const data = findWeatherObject(raw);
+              const hourly = data?.hourly || {};
+              const daily = data?.daily || {};
+              const current = data?.current || {};
+              const item = {
+                location,
+                httpStatus: response.status,
+                ok: raw?.ok,
+                source: raw?.source || null,
+                pressureSource: raw?.pressureSource || raw?.pressure_source || data?.pressure_source || null,
+                cached: raw?.cached ?? null,
+                stale: raw?.stale ?? null,
+                savedAt: raw?.savedAt || null,
+                current: inspectScalar(current, ["pressure", "pressure_msl", "pressure_msl_hpa", "pressure_hpa", "surface_pressure"]),
+                hourly: inspectSeries(hourly, ["pressure", "pressure_msl", "pressure_msl_hpa", "pressure_hpa", "surface_pressure"]),
+                daily: inspectSeries(daily, ["pressure_mean", "pressure_msl_mean", "pressure_mean_msl", "pressure", "pressure_msl", "pressure_hpa"]),
+                providerErrors: raw?.providerErrors || null,
+                warning: raw?.warning || null
+              };
+              item.hasAnyPressure = item.current.value !== null || item.hourly.numericCount > 0 || item.daily.numericCount > 0;
+              console.log("PRESSURE_AUDIT " + JSON.stringify(item));
+              return item;
+            } catch (error) {
+              const item = { location, requestError: String(error?.message || error), hasAnyPressure: false };
+              console.log("PRESSURE_AUDIT " + JSON.stringify(item));
+              return item;
+            }
+          }
+
+          (async () => {
+            const entries = Object.entries(locations);
+            const results = [];
+            for (let i = 0; i < entries.length; i += 4) {
+              const batch = await Promise.all(entries.slice(i, i + 4).map(check));
+              results.push(...batch);
+            }
+            const present = results.filter(x => x.hasAnyPressure).length;
+            const absent = results.filter(x => !x.hasAnyPressure).map(x => x.location);
+            console.log("PRESSURE_AUDIT_SUMMARY " + JSON.stringify({
+              total: results.length,
+              withPressure: present,
+              withoutPressure: absent
+            }));
+            if (results.length !== entries.length) process.exitCode = 1;
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
